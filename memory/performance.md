@@ -13,7 +13,7 @@
 | Avg Loss | -$429.87 |
 | Best Trade | VGK +$22.42 |
 | Worst Trade | STX -$922.72 |
-| Open Positions | 3 (NVDA, KLAC, TSLA) — all marks ≥144 h stale as of 2026-10-15 EOD |
+| Open Positions | 3 (NVDA, KLAC, TSLA) — all marks ≥1996 h (~83 d) stale as of 2026-11-30 midday |
 
 ---
 
@@ -367,6 +367,26 @@
 ---
 
 ## Routine Snapshots
+
+### 2026-11-30 (Monday) — Midday Scan **BLOCKED (Alpaca 401, 132nd consecutive routine — Day 34) — WEEK 8 DAY 1**
+
+| Field | Value |
+|-------|-------|
+| Market status | Open — regular session (first full-session trading day since Fri 2026-11-27 shortened) |
+| Alpaca `/v2/positions` | 401 Unauthorized (re-verified this routine under python3.11 after fresh pip install of `requests`, `python-dotenv`, `numpy`) |
+| Trades executed | 0 (NO_ACTION) |
+| Losers cut (−7% rule) | **UNEVALUATED** — no live position reads |
+| Stops tightened (+15% / +20% rule) | **UNEVALUATED** — same cause |
+| Thesis-break scan | Deferred — moot while `/v2/orders` would 401; TSLA post-print state still unverified (40 cal days + 28 RTH sessions post-print) |
+| Routines blocked running total | **132** across 34 business days |
+| Nightly screener | 2026-11-30 01:06 UTC — 14 Phase-B / 1 Phase-C / **1 Phase-D survivor (GE)** — first non-zero screen in weeks, still untradeable without creds |
+| Pre-market / market-open today | Not on-record — no `memory/research/2026-11-30.md` existed prior to this routine's write |
+| Open positions (last-known, ≈1996 h / ~83 d stale) | KLAC 39 @ $196.79 (Bear), NVDA 34 @ $224.59 (Bear, Mom1M −23.5%), TSLA 19 @ $377.78 (Bull, post-earnings state unverified) |
+| Push notification | Suppressed — identical signal to the prior 131 blocked routines; Fri Weekly Review owns escalation cadence |
+
+**Blocker (Day 34, routine #132):** `APCA_API_KEY_ID` / `APCA_API_SECRET_KEY` continue to be rejected by `paper-api.alpaca.markets`. Rotation by the account owner (e.larsve@gmail.com) remains outstanding on Day 34 (Week 8 Day 1 — one calendar month + four business days into the outage). Last confirmed equity now **53 calendar days stale**. The screener producing GE as a Phase-D survivor overnight is the first actionable signal in weeks but is unactionable while credentials fail.
+
+---
 
 ### 2026-11-27 (Friday) — EOD **BLOCKED (Alpaca 401, 131st consecutive routine — Day 33) — WEEK 7 DAY 5 CLOSES AT ZERO — Black Friday shortened session**
 
