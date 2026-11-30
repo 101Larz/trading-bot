@@ -1,7 +1,7 @@
 {
-  "last_routine": "nightly-screener",
-  "last_run_utc": "2026-11-30T01:06:00Z",
-  "status": "success",
+  "last_routine": "market-open",
+  "last_run_utc": "2026-11-30T14:45:00Z",
+  "status": "blocked_alpaca_401",
   "screener_candidates": 1,
   "screener_run_date": "2026-11-30",
   "screener_top": ["GE"],
@@ -10,9 +10,11 @@
   "phase_d_survivors": 1,
   "data_source_note": "Alpaca 401 outage Day 34 — all bars fetched via yfinance fallback",
   "alpaca_outage_day": 34,
-  "routines_blocked_total": 131,
+  "routines_blocked_total": 132,
   "zero_trade_week_streak": 7,
   "nov_mtd_trades": 0,
-  "next_session": "2026-11-30 regular session (Week 8 Day 1 — pre-market 09:00 ET)",
-  "action_required": "Rotate APCA_API_KEY_ID / APCA_API_SECRET_KEY at app.alpaca.markets/paper — screener found GE but trading still blocked by 401"
+  "trades_executed_today": 0,
+  "trades_this_week": 0,
+  "next_session": "2026-11-30 midday scan 12:30 ET",
+  "action_required": "Rotate APCA_API_KEY_ID / APCA_API_SECRET_KEY at app.alpaca.markets/paper — GE is lone Phase-D survivor but trading still blocked by 401 + no catalyst in RESEARCH-LOG"
 }

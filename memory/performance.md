@@ -368,6 +368,28 @@
 
 ## Routine Snapshots
 
+### 2026-11-30 (Monday) — Market-Open **BLOCKED (Alpaca 401, 132nd consecutive routine — Day 34) — WEEK 8 DAY 1**
+
+| Field | Value |
+|-------|-------|
+| Market state | Open — regular session 9:30–16:00 ET |
+| Alpaca `/v2/account` | 401 Unauthorized (re-verified under python3.11 after fresh pip install of `requests`, `python-dotenv`, `numpy`) |
+| Alpaca `/v2/positions` | 401 Unauthorized |
+| Trades placed | 0 (NO_TRADE) |
+| Trades this week | 0 of 3 (Week 8 Day 1 Mon market-open — first routine of week to log) |
+| Trades this month (Nov MTD) | 0 (all 20 of 20 Nov business days closed zero fills — Nov ends today) |
+| Routines blocked running total | **132** across 34 business days |
+| Screener Phase-D survivors | **1 — GE** (Sharpe +0.52, bullish MA alignment, +3.5% 1M mom, RSI 50.4) — first Phase-D survivor since mid-October |
+| Catalyst in today's RESEARCH-LOG | None — pre-market did not produce a GE catalyst block |
+| Open positions (last-known, ≈1990 h / ~83 d stale) | KLAC 39 @ $196.79 (Bear), NVDA 34 @ $224.59 (Bear, Mom1M −23.5%), TSLA 19 @ $377.78 (Bull, post-earnings state unverified — 40 cal days / 27 RTH sessions post-print) |
+| Push notification | Suppressed — compound block unchanged vs prior 131 routines; GE single-candidate signal does not change trading outcome |
+
+**Blocker (Day 34, routine #132):** Compound block — `APCA_API_KEY_ID` / `APCA_API_SECRET_KEY` continue to be rejected by `paper-api.alpaca.markets` + no catalyst in today's RESEARCH-LOG for GE (pre-market did not log catalyst research). Even if credentials cleared this moment, buying GE without a documented catalyst would violate the market-open checklist. NO_TRADE on either ground alone.
+
+**Note:** Screener produced its first Phase-D survivor in ~6 weeks (GE). If credentials clear before midday, catalyst research on GE becomes the first action item after the standard `/v2/account` + `/v2/positions` + TSLA-reconciliation sequence.
+
+---
+
 ### 2026-11-27 (Friday) — EOD **BLOCKED (Alpaca 401, 131st consecutive routine — Day 33) — WEEK 7 DAY 5 CLOSES AT ZERO — Black Friday shortened session**
 
 | Field | Value |
