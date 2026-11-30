@@ -13,7 +13,7 @@
 | Avg Loss | -$429.87 |
 | Best Trade | VGK +$22.42 |
 | Worst Trade | STX -$922.72 |
-| Open Positions | 3 (NVDA, KLAC, TSLA) — all marks ≥144 h stale as of 2026-10-15 EOD |
+| Open Positions | 3 (NVDA, KLAC, TSLA) — all marks ≥2003 h (~83 d) stale as of 2026-11-30 EOD (Day 34 credential outage) |
 
 ---
 
@@ -367,6 +367,54 @@
 ---
 
 ## Routine Snapshots
+
+### 2026-11-30 (Monday) — EOD **BLOCKED (Alpaca 401, 132nd consecutive routine — Day 34) — WEEK 8 DAY 1 CLOSES AT ZERO — November MTD closes 0/21**
+
+| Field | Value |
+|-------|-------|
+| Market status | **Closed — regular session** (equity close 4:00 PM ET / 21:00 UTC; EOD fires 16:15 ET for bookkeeping) |
+| Portfolio value | **UNKNOWN** — `/v2/account` 401 Unauthorized (re-verified EOD under python3.11 after fresh pip install of `requests`, `python-dotenv`, `numpy`) |
+| Cash | **UNKNOWN** (last-known ≈ 76.2%) |
+| Last confirmed equity | $96,384.02 (Thu 2026-10-08 EOD, now **53 calendar days stale**) |
+| Day P&L ($) | **UNCOMPUTABLE** — no live equity read possible on Day 34 |
+| Day P&L (%) | **UNCOMPUTABLE** — same cause |
+| Trades today | 0 (NO_ACTION — only EOD #132 fired today per heartbeat; pre-market / market-open / midday either skipped or unlogged) |
+| Trades this week | 0 (Week 8 Day 1 closes at zero) |
+| Trades this month (Nov MTD) | **0 of 21 business days** — November closes at zero fills; first full zero-trade calendar month in portfolio history |
+| Zero-trade week streak | **7 full weeks closed + Day 1 of Week 8** (10/12–11/27 + 11/30) |
+| Routines blocked today | 1 confirmed (EOD #132); 3 earlier routines unaccounted for in heartbeat (last entry is nightly-screener 2026-11-30 01:06 UTC) |
+| Routines blocked running total | **132** across 34 business days (conservative — may be higher if silent fires occurred today) |
+| Screener Phase-D survivors | **1 — GE** (from 2026-11-30 01:06 UTC nightly run: 14 Phase B / 1 Phase C / 1 Phase D). First Phase-D survivor since the outage began — but untradeable while credentials 401. |
+| Open positions (last-known, ≈2003 h / ~83 d stale) | KLAC 39 @ $196.79 (Bear), NVDA 34 @ $224.59 (Bear, Mom1M −23.5%), TSLA 19 @ $377.78 (Bull, post-earnings state unverified — 40 cal days + 27 RTH sessions post-print) |
+| TSLA post-earnings status | Print 2026-10-21 ~17:30 ET AMC; **27 post-print RTH sessions + 40 calendar days elapsed**; bot still blind to final position/P&L |
+| Push notification | **Sent** — Month-end escalation: November MTD closes 0/21, Week 8 opens at zero, first Phase-D survivor (GE) is untradeable, Day 34 of credential outage |
+
+**Open positions table (last-known marks — not refreshable):**
+
+| Symbol | Qty | Avg Entry | Last Mark | Unreal % | Hard Stop |
+|--------|----:|----------:|----------:|---------:|----------:|
+| KLAC | 39 | $196.79 | $201.46 | +2.37% | $181.10 |
+| NVDA | 34 | $224.59 | $233.87 | +4.13% | $206.62 |
+| TSLA | 19 | $377.78 | $379.36 (pre-earnings) | +0.42% (pre-earnings) | $347.56 (pre-earnings; current state unverified post-print) |
+
+**Blocker (Day 34, routine #132):** `APCA_API_KEY_ID` / `APCA_API_SECRET_KEY` continue to be rejected by `paper-api.alpaca.markets`. Credential rotation by the account owner (e.larsve@gmail.com) outstanding 53 calendar days after the last confirmed equity read (2026-10-08). Nightly screener found its first Phase-D survivor (GE) in multiple weeks — the trade is actionable in principle but blocked by 401.
+
+**Trades executed today:** _None — NO_TRADE (credentials 401)_
+**Positions closed today:** _None visible to the bot_
+
+**End-of-Day reflection (Week 8 Day 1 — Nov MTD closes 0/21; Day 34 of credential outage):**
+- November 2026 closes with **zero fills across all 21 business days** — a new portfolio record for a zero-trade calendar month. Open positions (KLAC/NVDA/TSLA) have not been touched in 53+ calendar days from the bot's side.
+- Week 8 Day 1 closes at zero trades; this is the start of the 8th consecutive zero-trade week.
+- **Material regime change in the screener:** 2026-11-30 nightly run surfaced 1 Phase-D survivor (GE) — the first non-zero Phase-D output since the outage began. The bot now has a tradeable candidate but cannot act on it while credentials are rejected. This elevates the cost of continued inaction: prior to today, the screener was providing an independent "nothing to do anyway" shield; that shield is now gone.
+- TSLA print is now 27 post-print RTH sessions and 40 calendar days in the past; the bot has still never read the resulting state.
+- EOD push notification **sent** (not suppressed): the combination of (a) month-end 0/21, (b) Week 8 opening at zero, and (c) screener regime-change to a tradeable survivor is a material signal change versus prior routines.
+
+**Carry-forward to Tue 2026-12-01 (Week 8 Day 2 — December begins):**
+- **Operator action overnight (urgent):** rotate `APCA_API_KEY_ID` / `APCA_API_SECRET_KEY` at app.alpaca.markets/paper and update cloud session env; confirm TSLA state via Alpaca web UI. Cost of inaction has risen now that the screener has a live candidate.
+- Tue pre-market fires 9:00 ET; market-open 9:45 ET; midday 12:30 ET; EOD 16:15 ET (full regular session).
+- First credential-cleared routine priority (updated): (a) `/v2/account` + `/v2/positions` snapshot, (b) TSLA state reconciliation + performance.md backfill, (c) regime-break / hard-stop exit review on KLAC/NVDA, (d) re-run Phase B/C/D screen on fresh universe, (e) if GE still a Phase-D survivor with intact momentum/catalyst profile, evaluate as top candidate subject to risk rules.
+
+---
 
 ### 2026-11-27 (Friday) — EOD **BLOCKED (Alpaca 401, 131st consecutive routine — Day 33) — WEEK 7 DAY 5 CLOSES AT ZERO — Black Friday shortened session**
 
