@@ -368,6 +368,41 @@
 
 ## Routine Snapshots
 
+### 2026-12-01 (Tuesday) — Market-Open **BLOCKED (Alpaca 401, 132nd consecutive trading-routine — Day 35) — WEEK 8 DAY 2 — scheduler gap skipped Mon 2026-11-30**
+
+| Field | Value |
+|-------|-------|
+| Market state | **Pre-market** — fire time 13:47 UTC = 08:47 AM ET; regular open 09:30 ET (routine fired ~43 min before its 09:45 ET scheduled time, likely EDT→EST cron drift) |
+| Alpaca `/v2/account` | 401 Unauthorized (re-verified under python3.11 after fresh pip install) |
+| Alpaca `/v2/positions` | 401 Unauthorized |
+| Trades placed | 0 (NO_TRADE) |
+| Trades this week | 0 (Week 8 Day 2 — Mon 2026-11-30 trading routines produced no logs; scheduler gap) |
+| Trades last week (Week 7 final) | 0 of 4 sessions (M/T/W regular + Thu Thanksgiving + Fri Black Friday early close) |
+| Trades this month (Dec MTD) | 0 (Day 1 of December) |
+| Trades last month (Nov MTD final) | 0 (all 20 Nov business days closed at zero fills) |
+| Zero-trade week streak | **7 full weeks closed + Days 1–2 of Week 8** |
+| Routines blocked running total | **132** across 34 unique business days (Mon 2026-11-30 trading routines did not fire; the Mon nightly screener ran, which does not count toward the trading-routine block total) |
+| Screener Phase-D survivors | **1** — TSLA (from 2026-12-01 00:08 UTC nightly run: 10 Phase B / 1 Phase C / 1 Phase D) — first Phase-D survivor in multiple consecutive nightly runs |
+| Catalyst in today's RESEARCH-LOG | **None actionable** — no pre-market research ran today; sole screener survivor (TSLA) is already a last-known open position so there is no new-entry candidate |
+| Open positions (last-known, ≈1945 h / ~81 d stale) | KLAC 39 @ $196.79 (Bear), NVDA 34 @ $224.59 (Bear, Mom1M −23.5%), TSLA 19 @ $377.78 (Bull, post-earnings state unverified — 37 cal days / 26 RTH sessions post-print) |
+| Push notification | **SENT — Week 8 opening escalation.** Four calendar days since the last trade-routine push (Fri 2026-11-27 midday #130); Mon 2026-11-30 trading routines produced no logs (scheduler gap); credential outage reaches Day 35 / 7 full zero-trade weeks closed; first Phase-D screener survivor in multiple nightly runs. Combined signal is materially different from prior routine suppressions. |
+
+**Blocker (Day 35, routine #132):** Triple block carries into Week 8 —
+1. `APCA_API_KEY_ID` / `APCA_API_SECRET_KEY` continue to be rejected by `paper-api.alpaca.markets` (verified both `/v2/account` and `/v2/positions`);
+2. Sole Phase-D screener survivor (TSLA) is already a last-known held position and sits in the same semi/tech sector cluster as KLAC + NVDA — opening a second TSLA leg would violate CLAUDE.md §8 sector-concentration rule even if credentials cleared;
+3. Routine fired pre-market (08:47 ET vs. 09:30 ET regular open) — no live trading window at fire time regardless.
+
+**Trades executed today:** _None — NO_TRADE_
+**Positions closed today:** _None visible to the bot_
+
+**Carry-forward to midday (12:30 ET) / EOD (16:15 ET):**
+- Midday routine will re-verify 401 and skip steps 3/4/5 (position-based); push notification suppressed (owned by this market-open fire).
+- EOD routine fires 16:15 ET — Day 35 close snapshot.
+- **Operator action remains:** rotate `APCA_API_KEY_ID` / `APCA_API_SECRET_KEY` at app.alpaca.markets/paper; confirm TSLA post-earnings state via Alpaca web UI; update cloud session env; separately investigate why Mon 2026-11-30 trading routines (pre-market, market-open, midday, EOD) produced no log entries.
+- First credential-cleared routine priority (unchanged): (a) `/v2/account` + `/v2/positions` snapshot, (b) TSLA state reconciliation + performance.md backfill, (c) regime-break / hard-stop exit review on KLAC/NVDA, (d) fresh 95-ticker Phase B/C/D screen, (e) only then consider the top ranked candidate from the fresh screen.
+
+---
+
 ### 2026-11-27 (Friday) — EOD **BLOCKED (Alpaca 401, 131st consecutive routine — Day 33) — WEEK 7 DAY 5 CLOSES AT ZERO — Black Friday shortened session**
 
 | Field | Value |
