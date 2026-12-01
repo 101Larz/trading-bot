@@ -368,6 +368,63 @@
 
 ## Routine Snapshots
 
+### 2026-12-01 (Tuesday) — EOD **BLOCKED (Alpaca 401, 132nd consecutive routine — Day 35) — WEEK 8 DAY 2 — first routine-committed entry since 11/27 EOD**
+
+| Field | Value |
+|-------|-------|
+| Market status | Closed — regular session (09:30–16:00 ET); EOD fires 16:15 ET |
+| Portfolio value | **UNKNOWN** — `/v2/account` 401 Unauthorized (re-verified EOD under python3.11 after fresh pip install of `requests`, `python-dotenv`, `numpy`) |
+| Cash | **UNKNOWN** (last-known ≈ 76.2%) |
+| Last confirmed equity | $96,384.02 (Thu 2026-10-08 EOD, now **54 calendar days / ~37 business days stale**) |
+| Day P&L ($) | **UNCOMPUTABLE** — no live equity read possible on Day 35 |
+| Day P&L (%) | **UNCOMPUTABLE** — same cause |
+| Trades today | 0 (EOD is the only routine of today that committed; no pre-market / market-open / midday entry exists in git for 12/01) |
+| Trades this week | 0 (Week 8 Day 1 Mon + Day 2 Tue both closed at zero) |
+| Trades this month (Dec MTD) | 0 (first 2 business days of December both zero) |
+| Zero-trade week streak | **7 full weeks closed + Days 1–2 of Week 8** |
+| Routines blocked today | 1 (EOD #132 only — Mon 11/30's four routines + today's pre-market #/market-open #/midday # left no git trace and are treated as **missing-run**, not blocked-run) |
+| Routines blocked running total | **132** committed across 34 business days (Mon 11/30 + Tue 12/01 pre-/mo-/midday appear to have never fired or never committed — see "Missing routines" below) |
+| Screener Phase-D survivors (2026-12-01 run) | **1 — TSLA** (Bull regime, +0.547 Sharpe, bullish MA, +3.5% 1M mom). **TSLA is already an open position**, so even with credentials cleared the top-ranked candidate is not a buy. |
+| Data source for tonight's screen | yfinance fallback (Alpaca 401 outage Day 35 — all bars fetched via yfinance per heartbeat note) |
+| Catalyst in today's RESEARCH-LOG | **None** — no research file exists for 2026-12-01 |
+| Open positions (last-known, ≈2030 h / ~85 d stale) | KLAC 39 @ $196.79 (Bear), NVDA 34 @ $224.59 (Bear), TSLA 19 @ $377.78 (Bull, post-earnings state unverified — 41 cal days + 29 RTH sessions post-print) |
+| TSLA post-earnings status | Print 2026-10-21 ~17:30 ET AMC; **29 post-print RTH sessions + 41 calendar days elapsed**; bot still blind to final position/P&L |
+| Push notification | **Sent** — this EOD breaks the "identical signal" suppression chain: (a) 4 Monday routines + 3 Tuesday intraday routines appear not to have fired/committed, which is a new operational anomaly beyond the ongoing 401, and (b) tonight's screener produced a Phase-D survivor for the first time in weeks (TSLA — already held, but worth flagging). |
+
+**Open positions table (last-known marks — not refreshable):**
+
+| Symbol | Qty | Avg Entry | Last Mark | Unreal % | Hard Stop |
+|--------|----:|----------:|----------:|---------:|----------:|
+| KLAC | 39 | $196.79 | $201.46 | +2.37% | $181.10 |
+| NVDA | 34 | $224.59 | $233.87 | +4.13% | $206.62 |
+| TSLA | 19 | $377.78 | $379.36 (pre-earnings) | +0.42% (pre-earnings) | $347.56 (pre-earnings; current state unverified post-print) |
+
+**Blocker (Day 35, routine #132):** `APCA_API_KEY_ID` / `APCA_API_SECRET_KEY` continue to be rejected by `paper-api.alpaca.markets`. Credential rotation by the account owner (e.larsve@gmail.com) remains outstanding **54 calendar days** after the last confirmed equity read (2026-10-08) — one calendar week longer than the previous EOD entry.
+
+**Missing routines since 2026-11-27 EOD:**
+- Mon 2026-11-30 pre-market, market-open, midday, EOD — **no commit, no `memory/research/2026-11-30.md` file**
+- Tue 2026-12-01 pre-market, market-open, midday — **no commit, no `memory/research/2026-12-01.md` file**
+- Only committed activity in that window: two `chore: nightly screener results` commits (2026-11-30 and 2026-12-01, both from the server-side screener cron, not from a conversational routine)
+- This EOD is therefore the **first routine-committed entry in 4 calendar days** (since Fri 11/27 EOD @ `ebe4f90`)
+- Running-total of 132 blocked routines assumes those 7 missing firings did **not** execute; if they did fire and simply failed to commit, the true count would be 139
+
+**Trades executed today:** _None — NO_TRADE (credentials 401, no catalyst, only Phase-D survivor is already held)_
+**Positions closed today:** _None visible to the bot_
+
+**End-of-Day reflection (Week 8 Day 2, Day 35 of credential outage):**
+- The credential outage has now carried from October into December. Last confirmed equity ($96,384.02 on 10/08) is **~37 business days / 54 calendar days stale**.
+- Week 8 opens at 0/2 with no committed intraday coverage on either day. The silent-gap between 11/27 EOD and this EOD is itself a new signal — either the conversational routines stopped firing on Mon 11/30 / Tue 12/01 (scheduler/runtime issue), or they fired but failed to commit (git/push issue, or hit the same 401 and self-suppressed below the "commit threshold"). Worth operator investigation independent of the Alpaca credentials.
+- Tonight's nightly screener is the first run in 7 weeks to produce a Phase-D survivor (TSLA). But TSLA is already an open position, so this does not unblock a buy — it reinforces that the current book is in a Bull-regime name while the two Bear-regime holdings (KLAC, NVDA) still can't be exited without credentials.
+- TSLA is now 29 post-print RTH sessions and 41 calendar days post-earnings; bot has still never read the resulting state.
+- EOD push notification **sent** (first in multiple weeks) — see Push notification row above for rationale.
+
+**Carry-forward to Wed 2026-12-02 (Week 8 Day 3, regular session):**
+- **Operator action (unchanged, now Day 35):** rotate `APCA_API_KEY_ID` / `APCA_API_SECRET_KEY` at app.alpaca.markets/paper and update cloud session env; confirm TSLA state via Alpaca web UI.
+- **Operator action (new):** investigate why Mon 11/30 and Tue 12/01 pre-market / market-open / midday routines left no git trace — scheduler log review or re-check of the routine commit path.
+- First credential-cleared routine priority (unchanged): (a) `/v2/account` + `/v2/positions` snapshot, (b) TSLA reconciliation + performance.md backfill, (c) regime-break / hard-stop exit review on KLAC/NVDA (both Bear), (d) fresh 95-ticker Phase B/C/D screen, (e) only then consider TSLA add-on or any new buy from the fresh screen.
+
+---
+
 ### 2026-11-27 (Friday) — EOD **BLOCKED (Alpaca 401, 131st consecutive routine — Day 33) — WEEK 7 DAY 5 CLOSES AT ZERO — Black Friday shortened session**
 
 | Field | Value |
