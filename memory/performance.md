@@ -368,6 +368,25 @@
 
 ## Routine Snapshots
 
+### 2026-12-01 (Tuesday) — Midday Scan **BLOCKED (Alpaca 401, 132nd consecutive routine — Day 35) — WEEK 8 DAY 2**
+
+| Field | Value |
+|-------|-------|
+| Market status | Open — regular session |
+| Alpaca `/v2/positions` | 401 Unauthorized (re-verified this routine under python3.11 after fresh `pip install requests python-dotenv numpy`) |
+| Trades executed | 0 (NO_ACTION) |
+| Losers cut (−7% rule) | **UNEVALUATED** — no live position reads |
+| Stops tightened (+15% / +20% rule) | **UNEVALUATED** — same cause |
+| Thesis-break scan | Skipped — moot while `/v2/orders` would 401; TSLA post-print state still unverified (41 cal days + 29 RTH sessions post the 2026-10-21 AMC print) |
+| Routines blocked running total | **132** across 35 business days |
+| Nightly screener (2026-12-01 00:08 UTC, yfinance fallback) | 10 Phase-B → 1 Phase-C → **1 Phase-D survivor = TSLA** (already held; state unreadable) |
+| Open positions (last-known, ≈1988 h / ~83 d stale) | KLAC 39 @ $196.79 (Bear), NVDA 34 @ $224.59 (Bear, Mom1M −23.5%), TSLA 19 @ $377.78 (Bull, post-earnings state unverified) |
+| Push notification | Suppressed — identical signal to the 131 prior blocked routines; Fri Weekly Review owns next escalation |
+
+**Blocker (Day 35, routine #132):** `APCA_API_KEY_ID` / `APCA_API_SECRET_KEY` continue to be rejected by `paper-api.alpaca.markets`. Midday steps 3/4/5 all unevaluable without live marks. Credential rotation by the account owner (e.larsve@gmail.com) remains outstanding. Screener did produce one Phase-D survivor (TSLA) but it is already a held position and trading remains blocked regardless.
+
+---
+
 ### 2026-11-27 (Friday) — EOD **BLOCKED (Alpaca 401, 131st consecutive routine — Day 33) — WEEK 7 DAY 5 CLOSES AT ZERO — Black Friday shortened session**
 
 | Field | Value |
