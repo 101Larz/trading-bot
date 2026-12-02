@@ -368,6 +368,24 @@
 
 ## Routine Snapshots
 
+### 2026-12-02 (Wednesday) — Midday Scan **BLOCKED (Alpaca 401, 132nd consecutive routine — Day 35) — WEEK 8 DAY 3**
+
+| Field | Value |
+|-------|-------|
+| Alpaca `/v2/positions` | 401 Unauthorized (re-verified this routine under python3.11 after fresh pip install of `requests`, `python-dotenv`, `numpy`) |
+| Trades executed | 0 (NO_ACTION) |
+| Losers cut (−7% rule) | **UNEVALUATED** — no live position reads |
+| Stops tightened (+15% / +20% rule) | **UNEVALUATED** — same cause |
+| Thesis-break scan | Skipped — moot while `/v2/orders` would 401; TSLA post-print state still unverified (41 cal days post-print) |
+| Routines blocked running total | **132** across 35 business days |
+| Open positions (last-known, ~86 d stale) | KLAC 39 @ $196.79 (Bear), NVDA 34 @ $224.59 (Bear, Mom1M −23.5%), TSLA 19 @ $377.78 (Bull, post-earnings state unverified) |
+| Nightly screener (2026-12-01) | 1 Phase-D survivor (TSLA) — informational only; midday does not open new positions |
+| Push notification | Suppressed — identical signal to 131 prior blocked routines; Fri 2026-12-04 Weekly Review owns Week 8 retrospective escalation |
+
+**Blocker (Day 35, routine #132):** `APCA_API_KEY_ID` / `APCA_API_SECRET_KEY` continue to be rejected by `paper-api.alpaca.markets`. Midday steps 3/4/5 all unevaluable without live marks. Rotation by the account owner (e.larsve@gmail.com) remains outstanding into Week 8 Day 3. This is also the first routine commit of Week 8 — Mon 11/30, Tue 12/01, Wed 12/02 pre-market and market-open routines produced no commits (no state change versus prior blocked pattern).
+
+---
+
 ### 2026-11-27 (Friday) — EOD **BLOCKED (Alpaca 401, 131st consecutive routine — Day 33) — WEEK 7 DAY 5 CLOSES AT ZERO — Black Friday shortened session**
 
 | Field | Value |
