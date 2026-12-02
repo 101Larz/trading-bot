@@ -368,6 +368,56 @@
 
 ## Routine Snapshots
 
+### 2026-12-02 (Wednesday) — EOD **BLOCKED (Alpaca 401, 132nd consecutive routine — Day 36) — WEEK 8 DAY 3 — only EOD fired today; pre-market/market-open/midday did not run**
+
+| Field | Value |
+|-------|-------|
+| Market status | Regular session (9:30 AM – 4:00 PM ET). EOD routine fired at 15:34 ET — ~26 min before close bell; bookkeeping-only, no orders. |
+| Portfolio value | **UNKNOWN** — `/v2/account` returns 401 Unauthorized (re-verified EOD under python3.13) |
+| Cash | **UNKNOWN** (last-known ≈ 76.2%) |
+| Last confirmed equity | $96,384.02 (Thu 2026-10-08 EOD, now **55 calendar days stale**) |
+| Day P&L ($) | **UNCOMPUTABLE** — no live equity read possible on Day 36; no reference equity from any prior session either |
+| Day P&L (%) | **UNCOMPUTABLE** — same cause |
+| Trades today | 0 (EOD is the only routine that fired today; pre-market, market-open, and midday produced no commits) |
+| Trades this week (Mon–Wed) | 0 (Mon 11/30 and Tue 12/01 had no routine commits either — only nightly screener; today EOD is the first trading-routine fire of Week 8) |
+| Trades this month (Dec MTD) | 0 (first 2 business days all zero fills; today is Dec business day 3 and still zero) |
+| Zero-trade week streak | **7 full weeks closed** + Week 8 running (day 3 of 5, zero fills through midday) |
+| Routines fired today | 1 (EOD only). Pre-market #(skipped), market-open #(skipped), midday #(skipped) — no commits under session `claude/sleepy-goldberg-soz9xf` since Mon 11/30 nightly screener other than this EOD |
+| Routines blocked running total | **132** across 36 business days (131 through Fri 11/27 EOD + this EOD). Mon 11/30 and Tue 12/01 trading routines did not fire, so they are not counted in the blocked tally. |
+| Screener Phase-D survivors (latest nightly, 2026-12-01) | **1 — TSLA** (also 10 Phase B / 1 Phase C). TSLA is already in the portfolio at the last-known state, so this is not a new buy signal even if credentials cleared. |
+| Open positions (last-known, ≈1,311 h / ~55 d stale) | KLAC 39 @ $196.79 (Bear), NVDA 34 @ $224.59 (Bear), TSLA 19 @ $377.78 (Bull, post-earnings state unverified — 42 cal days + 29 RTH sessions post-print) |
+| TSLA post-earnings status | Print 2026-10-21 ~17:30 ET AMC; **29 post-print RTH sessions + 42 calendar days elapsed**; bot still blind to final position/P&L |
+| Push notification | Sending — Day 36 / Week 8 Day 3 operator escalation + anomaly that trading routines (pre-market/market-open/midday) have not been firing this week while nightly screener and EOD have. Both issues need operator attention. |
+
+**Open positions table (last-known marks — not refreshable):**
+
+| Symbol | Qty | Avg Entry | Last Mark | Unreal % | Hard Stop |
+|--------|----:|----------:|----------:|---------:|----------:|
+| KLAC | 39 | $196.79 | $201.46 | +2.37% | $181.10 |
+| NVDA | 34 | $224.59 | $233.87 | +4.13% | $206.62 |
+| TSLA | 19 | $377.78 | $379.36 (pre-earnings) | +0.42% (pre-earnings) | $347.56 (pre-earnings; current state unverified post-print) |
+
+**Blocker (Day 36, routine #132):** `APCA_API_KEY_ID` / `APCA_API_SECRET_KEY` continue to be rejected by `paper-api.alpaca.markets` (401 on `/v2/account` and `/v2/positions`). Credential rotation by the account owner (e.larsve@gmail.com) remains outstanding 55 calendar days after the last confirmed equity read (2026-10-08).
+
+**Second anomaly flagged today:** Since Fri 2026-11-27 EOD, only the nightly screener (yfinance-based, 2026-11-30 and 2026-12-01) and this EOD routine have produced commits on `claude/sleepy-goldberg-soz9xf`. The pre-market (09:00 ET), market-open (09:45 ET), and midday (12:30 ET) routines did not fire on Mon 11/30, Tue 12/01, or Wed 12/02. This is separate from the credential outage and needs operator verification of routine schedules.
+
+**Trades executed today:** _None_
+**Positions closed today:** _None visible to the bot_
+
+**End-of-Day reflection (Week 8 Day 3 — Day 36 of credential outage; routine-scheduling anomaly surfaced):**
+- Credential outage now Day 36 — 55 calendar days since the last valid `/v2/account` read on 2026-10-08. One full calendar month + 5 days of invisibility into portfolio equity and positions.
+- A second, separate anomaly is now live: trading-day routines (pre-market/market-open/midday) have not fired for 3 consecutive business days (Mon 11/30, Tue 12/01, Wed 12/02). Only the nightly screener and this EOD produced commits. The operator should verify cron/trigger health in addition to rotating credentials.
+- Last nightly screener (2026-12-01) surfaced TSLA as its only Phase-D survivor — but TSLA is already held, so this is not a new buy signal. There is no actionable new entry under current strategy rules.
+- TSLA post-earnings reconciliation remains outstanding 42 calendar days / 29 RTH sessions after the 2026-10-21 AMC print.
+- On any credential recovery, the priority chain is unchanged: (a) `/v2/account` + `/v2/positions` snapshot, (b) TSLA reconciliation + performance.md backfill, (c) regime-break / hard-stop exit review on KLAC/NVDA, (d) fresh 95-ticker Phase B/C/D screen, (e) only then consider any new entry.
+
+**Carry-forward to Thu 2026-12-03 (Week 8 Day 4):**
+- **Operator action (urgent, now two separate items):** (1) rotate `APCA_API_KEY_ID` / `APCA_API_SECRET_KEY` at app.alpaca.markets/paper and update cloud session env; (2) verify that pre-market / market-open / midday routine schedules are firing — they have not produced commits for 3 consecutive business days.
+- If routines resume and credentials remain 401, decision chain stays NO_TRADE across all four routines.
+- If routines resume and credentials clear, follow the priority chain above before any new entry.
+
+---
+
 ### 2026-11-27 (Friday) — EOD **BLOCKED (Alpaca 401, 131st consecutive routine — Day 33) — WEEK 7 DAY 5 CLOSES AT ZERO — Black Friday shortened session**
 
 | Field | Value |
