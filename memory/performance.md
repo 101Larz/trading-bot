@@ -368,6 +368,26 @@
 
 ## Routine Snapshots
 
+### 2026-12-02 (Wednesday) — Market-Open **BLOCKED (Alpaca 401, Day 35) — WEEK 8 DAY 3 — NO_TRADE**
+
+| Field | Value |
+|-------|-------|
+| Routine fire time | 2026-12-02 13:46 UTC (≈ 08:46 ET) — **~44 min before regular market open (9:30 ET)** |
+| Alpaca `/v2/account` | **401 Unauthorized** (re-verified under python3.11 after fresh pip install of `requests`, `python-dotenv`, `numpy`) |
+| Alpaca `/v2/positions` | **401 Unauthorized** |
+| Trades placed | 0 (NO_TRADE) |
+| Trades this week | 0 (Week 8 Day 3 — Mon/Tue both zero; Mon/Tue routine files missing) |
+| Trades this month (Dec MTD) | 0 (first 2 of ~22 business days of December) |
+| Routines blocked running total | **132+** (131 through 2026-11-27 EOD; Mon 11/30 and Tue 12/01 routine files absent) |
+| Screener Phase-D survivors (last nightly, 2026-12-01) | **1 — TSLA** (already a last-known open position; overlap, not a new entry) |
+| Catalyst in today's RESEARCH-LOG | **None** — today's file did not exist before this routine wrote it |
+| Open positions (last-known, ≈1958 h / ~82 d stale) | KLAC 39 @ $196.79 (Bear), NVDA 34 @ $224.59 (Bear, Mom1M −23.5%), TSLA 19 @ $377.78 (Bull, post-earnings state unverified — 42 cal days + ~30 RTH sessions post-print) |
+| Push notification | Suppressed — identical signal to 131+ prior blocked routines; Fri Weekly Review owns next escalation |
+
+**Blocker (Day 35):** `APCA_API_KEY_ID` / `APCA_API_SECRET_KEY` continue to be rejected by `paper-api.alpaca.markets`. Independent second blocker: no catalyst in today's RESEARCH-LOG (Step 3 gate fails). Third blocker: pre-9:30 ET fire time — no RTH bid/ask to anchor a limit buy. Fourth blocker: TSLA (the only Phase-D screener survivor) overlaps an existing last-known position whose current state is unverifiable. NO_TRADE on any ground alone.
+
+---
+
 ### 2026-11-27 (Friday) — EOD **BLOCKED (Alpaca 401, 131st consecutive routine — Day 33) — WEEK 7 DAY 5 CLOSES AT ZERO — Black Friday shortened session**
 
 | Field | Value |
