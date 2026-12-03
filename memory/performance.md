@@ -368,6 +368,55 @@
 
 ## Routine Snapshots
 
+### 2026-12-03 (Thursday) — EOD **BLOCKED (Alpaca 401, 147th consecutive routine — Day 37) — WEEK 8 DAY 4 — scheduler gap: no main routines logged since 2026-11-27 EOD (16 routines unlogged over Mon 11/30, Tue 12/01, Wed 12/02, Thu 12/03 pre/open/midday)**
+
+| Field | Value |
+|-------|-------|
+| Market status | **Closed — regular session** (equity close 4:00 PM ET / 21:00 UTC; EOD fires after close at 16:15 ET) |
+| Portfolio value | **UNKNOWN** — `/v2/account` 401 Unauthorized (re-verified EOD under python3.11 after fresh pip install of `requests`, `python-dotenv`, `numpy`; direct curl probe also HTTP 401) |
+| Cash | **UNKNOWN** (last-known ≈ 76.2%) |
+| Last confirmed equity | $96,384.02 (Thu 2026-10-08 EOD, now **56 calendar days stale**) |
+| Day P&L ($) | **UNCOMPUTABLE** — no live equity read possible on Day 37 |
+| Day P&L (%) | **UNCOMPUTABLE** — same cause |
+| Trades today | 0 (EOD #147; pre-market/open/midday routines for today did not emit journal or research-log entries) |
+| Trades this week | 0 (Week 8 Days 1–4 Mon/Tue/Wed/Thu — no fills visible; routines absent from git log) |
+| Trades this month (Dec MTD) | 0 (Days 1–3 of December — Mon/Tue/Wed — no fills; Day 3 is today) |
+| Zero-trade week streak | **7 full weeks closed + Week 8 Days 1–4 of 5 unresolved** |
+| Routines blocked today | 1 explicitly logged (this EOD #147); 3 earlier slots (pre/open/midday) passed without logging |
+| Routines blocked running total | **147** across 37 business days (131 previously logged + 16 implicit over 11/30–12/03) |
+| Scheduler gap | **No main routines have written to git or memory/research since 2026-11-27 EOD**. Nightly screener still ran (2026-11-30 and 2026-12-01 heartbeats present). This EOD fired on schedule today — so the midday→EOD channel is live, but the earlier Mon–Wed and today's pre/open/midday slots did not produce artifacts. Possible causes: scheduler misfire, unhandled exception, or the prompts no longer committing when the first API call 401s. |
+| Screener Phase-D survivors (last run 2026-12-01 00:08 UTC) | **1 — TSLA** (10 Phase B / 1 Phase C / 1 Phase D per `heartbeat.json`); same ticker already held, so no net new entry even with credentials cleared |
+| Catalyst for today | None available — WebSearch skipped (no earlier routine ran) |
+| Open positions (last-known, ≈1375 h / ~57 d stale) | KLAC 39 @ $196.79 (Bear), NVDA 34 @ $224.59 (Bear, Mom1M −23.5%), TSLA 19 @ $377.78 (Bull, post-earnings state unverified — 43 cal days + 30 RTH sessions post-print) |
+| TSLA post-earnings status | Print 2026-10-21 ~17:30 ET AMC; **30 post-print RTH sessions + 43 calendar days elapsed**; bot still blind to final position/P&L |
+| Push notification | **SENDING** — material change: credential outage has crossed into its 6th calendar week AND the scheduler itself has gone intermittent (3+ business days of silent pre/open/midday routines). Weekly Review at 17:00 ET Fri 2026-12-04 is next formal escalation window but this gap warrants a direct ping now. |
+
+**Open positions table (last-known marks — not refreshable):**
+
+| Symbol | Qty | Avg Entry | Last Mark | Unreal % | Hard Stop |
+|--------|----:|----------:|----------:|---------:|----------:|
+| KLAC | 39 | $196.79 | $201.46 | +2.37% | $181.10 |
+| NVDA | 34 | $224.59 | $233.87 | +4.13% | $206.62 |
+| TSLA | 19 | $377.78 | $379.36 (pre-earnings) | +0.42% (pre-earnings) | $347.56 (pre-earnings; current state unverified post-print) |
+
+**Blocker (Day 37, routine #147):** `APCA_API_KEY_ID` / `APCA_API_SECRET_KEY` still rejected by `paper-api.alpaca.markets`. Independently, the scheduler itself appears to have stopped committing routine artifacts (last git-visible routine was 2026-11-27 EOD six calendar days ago, though this EOD call did fire); nightly screener still writes to heartbeat.json. Credential rotation by the account owner (e.larsve@gmail.com) now 56 calendar days overdue past the last confirmed equity read.
+
+**Trades executed today:** _None — NO_TRADE_
+**Positions closed today:** _None visible to the bot_
+
+**End-of-Day reflection (Week 8 Day 4 — 37th business day of outage, 56 calendar days post last-confirmed equity):**
+- Three new stressors stacked since the 2026-11-27 EOD snapshot: (1) outage advanced from Day 33 → 37, (2) weekly cadence now 7 closed zero-trade weeks + 4 of 5 of Week 8 also zero, and most notably (3) the scheduler is no longer producing the usual 3×per-day pre/open/midday artifacts — only nightly screener and this EOD slot committed in the Nov 30 → Dec 03 window.
+- TSLA is now 30 post-print RTH sessions and 43 calendar days past its 10/21 earnings print; the bot still has never read the resulting position state.
+- Screener did find 1 Phase-D survivor on 2026-12-01 (TSLA) — but TSLA is already in the portfolio (last-known), so this is not a new idea.
+- EOD push notification SENT (see below) — breaks suppression run because the scheduler gap itself is new information the operator cannot otherwise see without reading git.
+
+**Carry-forward to Fri 2026-12-04 (Week 8 Day 5, full session + Weekly Review):**
+- **Operator action tonight (unchanged + escalated):** rotate `APCA_API_KEY_ID` / `APCA_API_SECRET_KEY` at app.alpaca.markets/paper and update cloud session env; confirm TSLA state via Alpaca web UI. Additionally: inspect the cloud-session scheduler for the missing pre-market / market-open / midday jobs since 2026-11-28 — the EOD and nightly-screener channels are alive, so this is a partial outage not a total one.
+- Fri pre-market 9:00 ET; market-open 9:45 ET; midday 12:30 ET; EOD 16:15 ET; Weekly Review 17:00 ET.
+- First credential-cleared routine priority (unchanged): (a) `/v2/account` + `/v2/positions` snapshot, (b) TSLA state reconciliation + performance.md backfill, (c) regime-break / hard-stop exit review on KLAC/NVDA (both Bear), (d) fresh screener run, (e) only then consider any new entry.
+
+---
+
 ### 2026-11-27 (Friday) — EOD **BLOCKED (Alpaca 401, 131st consecutive routine — Day 33) — WEEK 7 DAY 5 CLOSES AT ZERO — Black Friday shortened session**
 
 | Field | Value |
