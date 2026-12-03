@@ -368,6 +368,28 @@
 
 ## Routine Snapshots
 
+### 2026-12-03 (Thursday) — Midday Scan **BLOCKED (Alpaca 401, 132nd consecutive routine — Day 37) — WEEK 8 DAY 4**
+
+| Field | Value |
+|-------|-------|
+| Alpaca `/v2/positions` | 401 Unauthorized (re-verified this routine under python3.11 after fresh pip install of `requests`, `python-dotenv`, `numpy`) |
+| Trades executed | 0 (NO_ACTION) |
+| Losers cut (−7% rule) | **UNEVALUATED** — no live position reads |
+| Stops tightened (+15% / +20% rule) | **UNEVALUATED** — no live position reads |
+| Thesis-break scan | Skipped — moot while `/v2/orders` would 401; TSLA post-print state still unverified (43 cal days + ~31 RTH sessions post-print) |
+| Routines blocked running total | **132** across ~37 business days |
+| Last confirmed equity | $96,384.02 (Thu 2026-10-08 EOD, **56 calendar days stale**) |
+| Open positions (last-known, ≈1944 h / ~81 d stale) | KLAC 39 @ $196.79 (Bear), NVDA 34 @ $224.59 (Bear, Mom1M −23.5%), TSLA 19 @ $377.78 (Bull, post-earnings state unverified) |
+| Last nightly screener | 2026-12-01 00:08 UTC — **1 Phase-D survivor (TSLA)** (first non-zero since 2026-11-24) |
+| Dec MTD trades | 0 |
+| Zero-trade week streak | 7 full weeks closed + Week 8 Days 1–4 |
+| Commit-history gap | No routine commits since Fri 2026-11-27 EOD (ebe4f90); pre-market/market-open for 11-30 → 12-03 appear not to have fired or logged |
+| Push notification | Suppressed — identical signal to the 131 prior blocked routines; Fri Weekly Review owns the running escalation |
+
+**Blocker (Day 37, routine #132):** `APCA_API_KEY_ID` / `APCA_API_SECRET_KEY` continue to be rejected by `paper-api.alpaca.markets`. Midday steps 3/4/5 all unevaluable without live marks. Rotation by the account owner (e.larsve@gmail.com) remains outstanding into Week 8 Day 4. Notable regime shift: Dec 1 nightly screener produced 1 Phase-D survivor (TSLA) — first non-zero in over a week — but moot while trading is 401-blocked.
+
+---
+
 ### 2026-11-27 (Friday) — EOD **BLOCKED (Alpaca 401, 131st consecutive routine — Day 33) — WEEK 7 DAY 5 CLOSES AT ZERO — Black Friday shortened session**
 
 | Field | Value |
