@@ -368,6 +368,51 @@
 
 ## Routine Snapshots
 
+### 2026-12-04 (Friday) — EOD **BLOCKED (Alpaca 401, Day 40 of outage) — WEEK 8 DAY 5 CLOSES AT ZERO — 8th consecutive zero-trade week**
+
+| Field | Value |
+|-------|-------|
+| Market status | Closed — regular session (16:00 ET close); EOD fires 16:15 ET for bookkeeping |
+| Portfolio value | **UNKNOWN** — `/v2/account` 401 Unauthorized (re-verified EOD) |
+| Cash | **UNKNOWN** (last-known ≈ 76.2%) |
+| Last confirmed equity | $96,384.02 (Thu 2026-10-08 EOD, now **57 calendar days stale**) |
+| Day P&L ($) | **UNCOMPUTABLE** — no live equity read possible on Day 40 |
+| Day P&L (%) | **UNCOMPUTABLE** — same cause |
+| Trades today | 0 (NO_ACTION across pre-market, market-open, midday, EOD) |
+| Trades this week (Week 8) | 0 of 3 (Mon 11/30 + Tue 12/01 + Wed 12/02 + Thu 12/03 + Fri 12/04 all zero fills) |
+| Trades this month (Dec MTD) | 0 (first 5 of 5 business days of December all zero fills) |
+| Zero-trade week streak | **8 full weeks closed** (10/12–10/16, 10/19–10/23, 10/26–10/30, 11/02–11/06, 11/09–11/13, 11/16–11/20, 11/23–11/27, 11/30–12/04) |
+| Open positions (last-known, ≈85 d stale on marks) | KLAC 39 @ $196.79 (Bear), NVDA 34 @ $224.59 (Bear, Mom1M −23.5%), TSLA 19 @ $377.78 (Bull, post-earnings state unverified — 44 cal days + 32 RTH sessions post-print) |
+| TSLA post-earnings status | Print 2026-10-21 ~17:30 ET AMC; **32 post-print RTH sessions + 44 calendar days elapsed**; bot still blind to final position/P&L |
+| Push notification | Suppressed — identical signal to midday ~3.75 h ago and to every routine since 2026-10-15 EOD; Fri Weekly Review (17:00 ET, ~45 min out) owns Week 8 retrospective escalation |
+
+**Open positions table (last-known marks — not refreshable):**
+
+| Symbol | Qty | Avg Entry | Last Mark | Unreal % | Hard Stop |
+|--------|----:|----------:|----------:|---------:|----------:|
+| KLAC | 39 | $196.79 | $201.46 | +2.37% | $181.10 |
+| NVDA | 34 | $224.59 | $233.87 | +4.13% | $206.62 |
+| TSLA | 19 | $377.78 | $379.36 (pre-earnings) | +0.42% (pre-earnings) | $347.56 (pre-earnings; current state unverified post-print) |
+
+**Blocker (Day 40, EOD):** Triple block holds into the Dec 4 close — (1) `APCA_API_KEY_ID` / `APCA_API_SECRET_KEY` continue to be rejected by `paper-api.alpaca.markets`; (2) no today-dated catalyst in `memory/research/2026-12-04.md` beyond the three prior blocked-routine entries; (3) 2026-12-01 nightly screener's sole Phase-D survivor (TSLA) is already held. NO_TRADE on any axis alone. Credential rotation by the account owner (e.larsve@gmail.com) remains outstanding 57 calendar days after the last confirmed equity read.
+
+**Trades executed today:** _None — NO_TRADE across all four routines_
+**Positions closed today:** _None visible to the bot_
+
+**End-of-Day reflection (Week 8 Day 5 — closes 8th consecutive zero-trade week; Day 40 of credential outage):**
+- Week 8 closes at 0 trades across 5 full trading sessions. This is the 8th consecutive full zero-trade week — extending the longest dry streak in the portfolio's history by another week.
+- December closes its 5th business day today with zero fills; 17 business days remain before year-end.
+- TSLA print is now 32 post-print RTH sessions and 44 calendar days in the past; the bot has still never read the resulting state. If TSLA exited (either by stop-out or target), the P&L is already realised in Alpaca's books but invisible here; if it still holds, the thesis (robotaxi/EV momentum) is 44 days older with no refresh.
+- EOD push notification suppressed — no state change versus the hundreds of prior blocked routines; Fri Weekly Review at 17:00 ET (~45 min out) owns the Week 8 retrospective escalation push.
+- Nothing to execute on Monday 12/07 even if credentials cleared: only 1 Phase-D survivor on the last screener run (TSLA, already held). First priority on any credential recovery remains (a) `/v2/account` + `/v2/positions` snapshot, (b) TSLA reconciliation + performance.md backfill, (c) regime-break / hard-stop exit review on KLAC/NVDA, (d) fresh 95-ticker Phase B/C/D screen, (e) only then consider the top ranked candidate.
+
+**Carry-forward to Mon 2026-12-07 (Week 9 Day 1):**
+- **Operator action over the weekend (unchanged):** rotate `APCA_API_KEY_ID` / `APCA_API_SECRET_KEY` at app.alpaca.markets/paper and update cloud session env; confirm TSLA state via Alpaca web UI.
+- Mon pre-market fires 9:00 ET; market-open 9:45 ET; midday 12:30 ET; EOD 16:15 ET.
+- Fri Weekly Review at 17:00 ET owns the Week 8 escalation push.
+
+---
+
 ### 2026-12-04 (Friday) — Midday Scan **BLOCKED (Alpaca 401, Day ~40 of outage)**
 
 | Field | Value |
