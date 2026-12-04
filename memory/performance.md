@@ -368,6 +368,27 @@
 
 ## Routine Snapshots
 
+### 2026-12-04 (Friday) — Market-Open **BLOCKED (Alpaca 401, Day ~40 of outage) — no RESEARCH-LOG today**
+
+| Field | Value |
+|-------|-------|
+| Alpaca `/v2/account` | 401 Unauthorized (re-verified this routine) |
+| Alpaca `/v2/positions` | 401 Unauthorized |
+| Trades placed | 0 (NO_TRADE) |
+| Trades this week (Week 8) | 0 of 3 (zero-trade streak continues) |
+| Trades this month (Dec MTD) | 0 (first 4 business days of Dec all zero) |
+| Zero-trade week streak | 7 full weeks closed + Week 8 in progress |
+| Catalyst in today's RESEARCH-LOG | None — no pre-market research file exists for 2026-12-04 |
+| Last nightly screener | 2026-12-01 — 1 Phase-D survivor (TSLA, already held) |
+| Open positions (last-known, >84 d stale) | KLAC 39 @ $196.79, NVDA 34 @ $224.59, TSLA 19 @ $377.78 (post-earnings state unverified — 44 cal days post-print) |
+| Push notification | Suppressed — identical signal to the last ~130 routines; no new information for the operator |
+
+**Blocker (Day ~40, market-open):** Triple block holds: (1) `APCA_API_KEY_ID` / `APCA_API_SECRET_KEY` still rejected by `paper-api.alpaca.markets`; (2) no today-dated catalyst in `memory/research/` — latest research log is 2026-11-27; (3) even if credentials cleared, only the 2026-12-01 nightly screener's TSLA (already held) is on the current candidate list. NO_TRADE on any axis alone. Operator action (unchanged): rotate paper-API keys at app.alpaca.markets/paper.
+
+**Trades executed:** _None — NO_TRADE._
+
+---
+
 ### 2026-11-27 (Friday) — EOD **BLOCKED (Alpaca 401, 131st consecutive routine — Day 33) — WEEK 7 DAY 5 CLOSES AT ZERO — Black Friday shortened session**
 
 | Field | Value |
