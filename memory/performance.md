@@ -368,6 +368,22 @@
 
 ## Routine Snapshots
 
+### 2026-12-04 (Friday) — Midday Scan **BLOCKED (Alpaca 401, Day ~40 of outage)**
+
+| Field | Value |
+|-------|-------|
+| Alpaca `/v2/positions` | 401 Unauthorized (re-verified this routine) |
+| Trades executed | 0 (NO_ACTION) |
+| Losers cut (−7% rule) | **UNEVALUATED** — no live position reads |
+| Stops tightened (+15% / +20% rule) | **UNEVALUATED** — same cause |
+| Thesis-break scan | Skipped — moot while `/v2/orders` would 401 |
+| Open positions (last-known, >84 d stale on marks) | KLAC 39 @ $196.79, NVDA 34 @ $224.59, TSLA 19 @ $377.78 (post-earnings state unverified) |
+| Push notification | Suppressed — identical signal to market-open ~2.75 h ago and to ~130 prior routines |
+
+**Blocker (Day ~40, midday):** `APCA_API_KEY_ID` / `APCA_API_SECRET_KEY` still rejected by `paper-api.alpaca.markets`. Steps 3/4/5 all unevaluable without live marks. Operator ask (unchanged): rotate paper-API keys at app.alpaca.markets/paper.
+
+---
+
 ### 2026-12-04 (Friday) — Market-Open **BLOCKED (Alpaca 401, Day ~40 of outage) — no RESEARCH-LOG today**
 
 | Field | Value |
