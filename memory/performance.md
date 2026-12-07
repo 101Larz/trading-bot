@@ -368,6 +368,28 @@
 
 ## Routine Snapshots
 
+### 2026-12-07 (Monday) — Market-Open **BLOCKED (Alpaca 401, Day 43 of outage) — WEEK 9 DAY 1 — no catalyst, 0 Phase-D survivors**
+
+| Field | Value |
+|-------|-------|
+| Market state | Open — regular session |
+| Alpaca `/v2/account` | 401 Unauthorized (re-verified) |
+| Alpaca `/v2/positions` | 401 Unauthorized |
+| Trades placed | 0 (NO_TRADE) |
+| Trades this week (Week 9) | 0 of 3 |
+| Trades this month (Dec MTD) | 0 (5 of 5 prior Dec biz days all zero; today is Day 6) |
+| Zero-trade week streak | 8 full weeks closed + Week 9 Day 1 in progress |
+| Catalyst in today's RESEARCH-LOG | None — pre-market logged 0 Phase-D survivors + no WebSearch hits |
+| Last nightly screener (2026-12-07) | 1 Phase B / 1 Phase C / 0 Phase D; near-miss SNDK failed MA50 gate |
+| Open positions (last-known, >85 d stale) | KLAC 39 @ $196.79 (Bear), NVDA 34 @ $224.59 (Bear), TSLA 19 @ $377.78 (post-earnings state unverified — 47 cal days post-print) |
+| Push notification | Suppressed — identical signal to pre-market ~45 min ago; Fri Weekly Review owns next escalation |
+
+**Blocker (Day 43, market-open):** Triple block — credentials still 401 + 0 Phase-D survivors + no today-dated catalyst. NO_TRADE on any axis alone. Operator action (unchanged): rotate paper-API keys at app.alpaca.markets/paper.
+
+**Trades executed:** _None — NO_TRADE._
+
+---
+
 ### 2026-12-04 (Friday) — EOD **BLOCKED (Alpaca 401, Day 40 of outage) — WEEK 8 DAY 5 CLOSES AT ZERO — 8th consecutive zero-trade week**
 
 | Field | Value |
