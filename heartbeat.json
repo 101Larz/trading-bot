@@ -1,10 +1,10 @@
 {
-  "last_routine": "midday-scan",
-  "last_run_utc": "2026-12-07T16:34:00Z",
+  "last_routine": "end-of-day",
+  "last_run_utc": "2026-12-07T20:35:00Z",
   "status": "blocked",
   "trades_today": 0,
   "trades_this_week": 0,
-  "data_source_note": "Alpaca /v2/positions still 401 Day 43 — midday scan steps 3/4/5 all unevaluable",
+  "data_source_note": "Alpaca /v2/account and /v2/positions still 401 Day 43 — EOD snapshot steps 2/3 uncomputable; snapshot appended to memory/performance.md with last-known marks carried forward",
   "alpaca_outage_day": 43,
   "zero_trade_week_streak": 8,
   "week_9_day": 1,
@@ -20,12 +20,10 @@
   "last_confirmed_equity": 96384.02,
   "last_confirmed_equity_date": "2026-10-08",
   "last_confirmed_equity_calendar_days_stale": 60,
-  "midday_losers_cut": 0,
-  "midday_losers_cut_note": "UNEVALUATED — 401 on /v2/positions; no live P&L visible",
-  "midday_stops_tightened": 0,
-  "midday_stops_tightened_note": "UNEVALUATED — same cause",
-  "midday_thesis_break_scan": "skipped — orders write would 401; TSLA 47 d post-print still unreconciled",
+  "eod_day_pnl_dollars": null,
+  "eod_day_pnl_pct": null,
+  "eod_day_pnl_note": "UNCOMPUTABLE — no live equity read today; Alpaca 401",
   "action_required": "Rotate APCA_API_KEY_ID / APCA_API_SECRET_KEY at app.alpaca.markets/paper",
   "push_notification_sent": false,
-  "push_notification_suppressed_reason": "Identical signal to pre-market #132 ~2.5 h ago and to ~130+ prior blocked routines; Fri Weekly Review owns next escalation"
+  "push_notification_suppressed_reason": "Identical signal to midday #134 ~4 h ago and pre-market #132 ~11.5 h ago; Friday Weekly Review owns next escalation"
 }
