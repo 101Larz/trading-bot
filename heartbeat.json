@@ -1,13 +1,13 @@
 {
-  "last_routine": "nightly-screener",
-  "last_run_utc": "2026-12-07T00:07:20Z",
-  "status": "success",
+  "last_routine": "pre-market",
+  "last_run_utc": "2026-12-07T14:00:00Z",
+  "status": "blocked",
   "trades_today": 0,
   "trades_this_week": 0,
-  "data_source_note": "Alpaca /v2/stocks data endpoint still 401 Day 43 — screener fell back to yfinance for all tickers; MMC yahoo-direct 404 (likely delisted/renamed)",
+  "data_source_note": "Alpaca /v2/account and /v2/positions still 401 Day 43 — pre-market research blocked",
   "alpaca_outage_day": 43,
   "zero_trade_week_streak": 8,
-  "week_8_closed_at_zero": true,
+  "week_9_day": 1,
   "dec_mtd_trades": 0,
   "catalyst_in_research_log": false,
   "last_screener_date": "2026-12-07",
@@ -20,5 +20,7 @@
   "last_confirmed_equity": 96384.02,
   "last_confirmed_equity_date": "2026-10-08",
   "last_confirmed_equity_calendar_days_stale": 60,
-  "action_required": "Rotate APCA_API_KEY_ID / APCA_API_SECRET_KEY at app.alpaca.markets/paper"
+  "action_required": "Rotate APCA_API_KEY_ID / APCA_API_SECRET_KEY at app.alpaca.markets/paper",
+  "push_notification_sent": false,
+  "push_notification_suppressed_reason": "Identical signal to the prior ~130+ blocked routines; Fri Weekly Review owns next escalation"
 }
