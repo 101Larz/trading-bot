@@ -3239,3 +3239,37 @@ Candidates (informational): AVGO (Sharpe 1.33), AMD (0.75), TSLA (0.44) — none
 - TSLA post-earnings state still unverified; operator confirmation via Alpaca web UI outstanding (35 calendar days post-print).
 - Nightly screener: continues to produce 0 Phase D survivors — nothing to buy under current strategy rules even with valid credentials.
 - Friday 2026-11-27 schedule: pre-market + market-open + midday + EOD + Weekly Review all compressed into the half-session (9:30 AM–1:00 PM ET); Weekly Review owns Week 7 retrospective + any operator re-escalation push.
+
+### 2026-12-07 (Monday) — EOD **BLOCKED (Alpaca 401, Day 43, Week 9 Day 1)**
+
+| Field | Value |
+|-------|-------|
+| Portfolio value | **UNKNOWN** — live `/v2/account` returns 401 Unauthorized (re-verified at EOD under python3.13) |
+| Cash | **UNKNOWN** (last-known ≈ 76.2%) |
+| Day P&L ($) | **UNCOMPUTABLE** — no live equity read today; no reference equity from prior session |
+| Day P&L (%) | **UNCOMPUTABLE** |
+| Trades today | 0 (all four routines blocked on credentials: pre-market #132, market-open #133 implied, midday #134, EOD this run) |
+| Trades this week (Mon EOD) | 0 of 1 session complete |
+| Trades this month (Dec MTD) | 0 (first 5 business days all zero fills) |
+| Routines blocked running total | ~135 across 43 full business days |
+| Zero-trade week streak | 8 closed (weeks ending 10-16 through 12-04) + Week 9 Day 1 at zero |
+| Last confirmed equity | $96,384.02 (Thu 2026-10-08 EOD mark — now 60 calendar days / ≈1,440 h stale) |
+
+**Open positions (last-known marks from 2026-10-12 pre-market — now ≈1,440 h / 60 days stale; TSLA state unverified post-2026-10-21 earnings print):**
+
+| Symbol | Qty | Avg Entry | Last Mark | Unreal % | Hard Stop |
+|--------|----:|----------:|----------:|---------:|----------:|
+| KLAC | 39 | $196.79 | $201.46 | +2.37% | $181.10 |
+| NVDA | 34 | $224.59 | $233.87 | +4.13% | $206.62 |
+| TSLA | 19 | $377.78 | $379.36 (pre-earnings) | +0.42% (pre-earnings) | $347.56 (pre-earnings; state unverified post-print, 37 RTH sessions + today elapsed) |
+
+**Blocker:** `APCA_API_KEY_ID` / `APCA_API_SECRET_KEY` continue to be rejected by `paper-api.alpaca.markets` (401 on `/v2/account` and `/v2/positions`). Rotation by the account owner (e.larsve@gmail.com) is required before any further routine can read live state or submit orders. **Day 43 of outage; eight full calendar weeks of zero-trade sessions closed + Week 9 Day 1 at zero.**
+
+**Nightly screener (2026-12-07):** 1 Phase B / 1 Phase C / 0 Phase D survivors. Near-miss: SNDK (Bull/Sig+0.135/Bull%49.2/Sharpe+0.471/Mom+1.6%, failed Tech: not above MA50). Nothing actionable even with valid credentials.
+
+**Push notification:** Suppressed — identical 401 signal to midday #134 (~4 h ago) and pre-market #132 (~11.5 h ago). Friday Weekly Review owns next operator escalation.
+
+**Carry-forward to Tue 2026-12-08 (Week 9 Day 2):**
+- Credential rotation remains the **#1 blocker** — Day 43 outage running; Week 9 Day 1 at zero.
+- TSLA post-earnings state still unverified; operator confirmation via Alpaca web UI outstanding (47 calendar days post-print).
+- Nightly screener trending 0 Phase D survivors — no new entries under current strategy rules even if credentials cleared.
