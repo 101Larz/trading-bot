@@ -3273,3 +3273,37 @@ Candidates (informational): AVGO (Sharpe 1.33), AMD (0.75), TSLA (0.44) — none
 - Credential rotation remains the **#1 blocker** — Day 43 outage running; Week 9 Day 1 at zero.
 - TSLA post-earnings state still unverified; operator confirmation via Alpaca web UI outstanding (47 calendar days post-print).
 - Nightly screener trending 0 Phase D survivors — no new entries under current strategy rules even if credentials cleared.
+
+### 2026-12-08 (Tuesday) — Market Open **BLOCKED (Alpaca 401, Day 44, Week 9 Day 2)**
+
+| Field | Value |
+|-------|-------|
+| Firing time | 13:45 UTC = 08:45 ET (45 min before NYSE open; market closed) |
+| Portfolio value | **UNKNOWN** — `/v2/account` returns 401 Unauthorized (re-verified under python3.13) |
+| Trades today | 0 (market-open routine #136 blocked on credentials + no catalyst + no Phase D survivor) |
+| Trades this week | 0 of 2 sessions started |
+| Trades Dec MTD | 0 (first 6 business days all zero fills) |
+| Routines blocked running total | ~136 across 44 full business days |
+| Zero-trade week streak | 8 closed (weeks 10-16 through 12-04) + Week 9 Day 2 at zero |
+
+**Buy-rule gate (per market-open prompt STEP 3):**
+- Catalyst in today's RESEARCH-LOG: **FAIL** (no catalyst — market-open is the first routine on the calendar today).
+- Phase D survivors from last screener: **0** (0/95 Bull-regime universe-wide).
+- Valid Alpaca credentials: **FAIL** (Day 44).
+
+**Three independent blockers → Decision: NO_TRADE.** No orders submitted. No positions can be verified or adjusted.
+
+**Open positions (last-known marks from 2026-10-12 pre-market — now ≈1,464 h / 61 days stale; TSLA state unverified post-2026-10-21 earnings print):**
+
+| Symbol | Qty | Avg Entry | Last Mark | Unreal % | Hard Stop |
+|--------|----:|----------:|----------:|---------:|----------:|
+| KLAC | 39 | $196.79 | $201.46 | +2.37% | $181.10 |
+| NVDA | 34 | $224.59 | $233.87 | +4.13% | $206.62 |
+| TSLA | 19 | $377.78 | $379.36 (pre-earnings) | +0.42% (pre-earnings) | $347.56 (pre-earnings; state unverified post-print, 38 RTH sessions + today elapsed) |
+
+**Push notification:** Suppressed — identical 401 signal to the 135+ prior routines. Friday 2026-12-11 Weekly Review owns next operator escalation per the standing suppression policy.
+
+**Carry-forward to midday-scan (12:30 PM ET 2026-12-08):**
+- Credential rotation remains the **#1 blocker** — Day 44; Week 9 Day 2 at zero.
+- If pre-market (9:00 AM ET) surfaces any catalyst, midday can reconsider — but 0/95 Bull-regime universe means Phase D will almost certainly stay at 0.
+- TSLA post-earnings state still unverified; operator confirmation via Alpaca web UI outstanding (48 calendar days post-print).
