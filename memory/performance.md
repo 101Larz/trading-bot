@@ -21,6 +21,48 @@
 
 ---
 
+### 2026-12-08 (Tuesday) — EOD **BLOCKED (Alpaca 401, Day 44) — WEEK 9 DAY 2**
+
+| Field | Value |
+|-------|-------|
+| Market status | Closed — regular session (16:00 ET close); EOD fires 16:15 ET for bookkeeping |
+| Alpaca `/v2/account` | 401 Unauthorized (re-verified EOD) |
+| Alpaca `/v2/positions` | 401 Unauthorized (re-verified EOD) |
+| Portfolio value | **UNKNOWN** — no live equity read possible on Day 44 |
+| Cash | **UNKNOWN** (last-known ≈ 76.2%) |
+| Last confirmed equity | $96,384.02 (Thu 2026-10-08 EOD, now **61 calendar days stale**) |
+| Day P&L ($) | **UNCOMPUTABLE** — no live equity read |
+| Day P&L (%) | **UNCOMPUTABLE** — same cause |
+| Trades today | 0 (NO_ACTION across pre-market, market-open, midday, EOD) |
+| Trades this week (Week 9) | 0 (Mon 12/07 + Tue 12/08 both zero) |
+| Trades this month (Dec MTD) | 0 (first 6 of 6 business days of December all zero fills) |
+| Zero-trade week streak | **8 full weeks closed + Week 9 Day 2 in progress** |
+| Routines blocked today | 4 (pre-market, market-open, midday, EOD) |
+| Routines blocked running total | ~138 across 44 full business days |
+| Screener Phase-D survivors | 0 (from 2026-12-08 nightly run — 0/95 Bull-regime) |
+| Open positions (last-known, ≈61 d stale) | KLAC 39 @ $196.79, NVDA 34 @ $224.59, TSLA 19 @ $377.78 (post-earnings state unverified — 48 cal days + 33 RTH sessions post-print) |
+| Push notification | Suppressed — identical signal to midday ~3.75 h ago and to ~137 prior routines; Fri 12/11 Weekly Review owns Week 9 escalation |
+
+**Open positions table (last-known marks — not refreshable):**
+
+| Symbol | Qty | Avg Entry | Last Mark | Unreal % | Hard Stop |
+|--------|----:|----------:|----------:|---------:|----------:|
+| KLAC | 39 | $196.79 | $201.46 | +2.37% | $181.10 |
+| NVDA | 34 | $224.59 | $233.87 | +4.13% | $206.62 |
+| TSLA | 19 | $377.78 | $379.36 (pre-earnings) | +0.42% (pre-earnings) | $347.56 (pre-earnings; current state unverified post-print) |
+
+**Blocker (Day 44, EOD):** `APCA_API_KEY_ID` / `APCA_API_SECRET_KEY` continue to be rejected by `paper-api.alpaca.markets`. All EOD steps that depend on live state (portfolio value, cash, day P&L, open positions) are uncomputable. Operator ask (unchanged): rotate paper-API keys at app.alpaca.markets/paper.
+
+**Trades executed today:** _None — NO_TRADE across all four routines_
+**Positions closed today:** _None visible to the bot_
+
+**End-of-Day reflection (Week 9 Day 2 — Day 44 of credential outage):**
+- Week 9 Day 2 closes with 0 fills; Week 9 at 0/2 so far. Dec MTD at 0/6.
+- TSLA print is now 33 post-print RTH sessions and 48 calendar days in the past; bot has still never read the resulting state.
+- EOD push notification suppressed — no state change versus the ~137 prior routines; Fri 12/11 Weekly Review owns Week 9 retrospective escalation push.
+
+---
+
 ### 2026-12-08 (Tuesday) — Midday Scan **BLOCKED (Alpaca 401, Day 44) — WEEK 9 DAY 2**
 
 | Field | Value |
