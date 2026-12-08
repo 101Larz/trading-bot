@@ -1,22 +1,20 @@
 {
-  "last_routine": "market-open",
-  "last_run_utc": "2026-12-08T13:45:55Z",
-  "last_run_et": "2026-12-08 08:45 EST (Tuesday)",
+  "last_routine": "midday-scan",
+  "last_run_utc": "2026-12-08T17:30:00Z",
+  "last_run_et": "2026-12-08 12:30 EST (Tuesday)",
   "status": "no_trade_blocked",
   "trades_today": 0,
   "trades_this_week": 0,
   "trades_dec_mtd": 0,
   "catalyst_in_research_log": false,
-  "firing_time_vs_market_open": "45 min before NYSE open — market closed at time of fire",
   "alpaca_outage_day": 44,
   "zero_trade_week_streak": 8,
   "week_9_day": 2,
-  "data_source_note": "Alpaca /v2/account and /v2/positions still 401 Day 44 — no live equity/positions read; no trades possible",
-  "buy_rule_gates": {
-    "catalyst_present": false,
-    "phase_d_survivors": 0,
-    "valid_credentials": false,
-    "net_decision": "NO_TRADE — three independent blockers"
+  "data_source_note": "Alpaca /v2/positions still 401 Day 44 — no live position reads; steps 3/4/5 of midday scan all unevaluable",
+  "midday_scan": {
+    "losers_cut": "UNEVALUATED - no live marks",
+    "stops_tightened": "UNEVALUATED - no live marks",
+    "thesis_break_scan": "SKIPPED - credentials blocked"
   },
   "last_screener_date": "2026-12-08",
   "last_screener_top": [],
@@ -27,5 +25,5 @@
   "last_confirmed_equity_calendar_days_stale": 61,
   "action_required": "Rotate APCA_API_KEY_ID / APCA_API_SECRET_KEY at app.alpaca.markets/paper",
   "push_notification_sent": false,
-  "push_notification_suppressed_reason": "Identical 401 signal to the 135+ prior routines; standing suppression policy routes operator escalation to Friday Weekly Review."
+  "push_notification_suppressed_reason": "Identical 401 signal to the 136+ prior routines; standing suppression policy routes operator escalation to Friday 12/11 Weekly Review."
 }

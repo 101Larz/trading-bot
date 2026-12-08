@@ -21,6 +21,23 @@
 
 ---
 
+### 2026-12-08 (Tuesday) — Midday Scan **BLOCKED (Alpaca 401, Day 44) — WEEK 9 DAY 2**
+
+| Field | Value |
+|-------|-------|
+| Alpaca `/v2/positions` | 401 Unauthorized (re-verified this routine) |
+| Trades executed | 0 (NO_ACTION) |
+| Losers cut (−7% rule) | **UNEVALUATED** — no live position reads |
+| Stops tightened (+15% / +20% rule) | **UNEVALUATED** — same cause |
+| Thesis-break scan | Skipped — moot while `/v2/positions` 401s |
+| Routines blocked running total | ~137 across 44 full business days |
+| Open positions (last-known, ≈61 d stale) | KLAC 39 @ $196.79, NVDA 34 @ $224.59, TSLA 19 @ $377.78 (post-earnings state unverified — 48 cal days post-print) |
+| Push notification | Suppressed — identical signal to market-open ~3.75 h ago and to ~136 prior routines; Fri 12/11 Weekly Review owns Week 9 escalation |
+
+**Blocker (Day 44, midday):** `APCA_API_KEY_ID` / `APCA_API_SECRET_KEY` continue to be rejected by `paper-api.alpaca.markets`. Steps 3/4/5 all unevaluable without live marks. Operator ask (unchanged): rotate paper-API keys at app.alpaca.markets/paper.
+
+---
+
 ### Trade Entry 2026-05-21
 
 | Field | Value |
