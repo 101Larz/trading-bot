@@ -1,7 +1,7 @@
 {
-  "last_routine": "market-open",
-  "last_run_utc": "2026-12-09T13:45:00Z",
-  "last_run_et": "2026-12-09 08:45 EST (Wednesday)",
+  "last_routine": "end-of-day",
+  "last_run_utc": "2026-12-09T21:15:00Z",
+  "last_run_et": "2026-12-09 16:15 EST (Wednesday)",
   "status": "blocked_alpaca_401",
   "trades_today": 0,
   "trades_this_week": 0,
@@ -10,18 +10,19 @@
   "alpaca_outage_day": 45,
   "zero_trade_week_streak": 8,
   "week_9_day": 3,
-  "data_source_note": "Alpaca /v2/account and /v2/positions still 401 Day 45 — portfolio value / positions uncomputable; screener bar data falls back to yfinance",
-  "market_open": {
+  "data_source_note": "Alpaca /v2/account and /v2/positions still 401 Day 45 — portfolio value / positions uncomputable; EOD snapshot appended to memory/performance.md with UNCOMPUTABLE P&L.",
+  "end_of_day": {
     "portfolio_value": "UNKNOWN - 401",
     "cash": "UNKNOWN - last-known ~76.2%",
+    "day_pnl_dollar": "UNCOMPUTABLE",
+    "day_pnl_percent": "UNCOMPUTABLE",
     "trades_placed": 0,
+    "open_positions_last_known": ["KLAC 39 @ $196.79", "NVDA 34 @ $224.59", "TSLA 19 @ $377.78"],
     "no_trade_reasons": [
       "Alpaca 401 (Day 45)",
-      "No catalyst in today's RESEARCH-LOG",
-      "0 Phase-D screener survivors (41/95 Bull thaw, but STX fails TECH)",
-      "Routine fired 45 min pre-open — no limit order placeable yet"
-    ],
-    "open_positions_last_known": ["KLAC 39 @ $196.79", "NVDA 34 @ $224.59", "TSLA 19 @ $377.78"]
+      "No catalyst in today's RESEARCH-LOG (pre-market did not run)",
+      "0 Phase-D screener survivors (41/95 Bull thaw, but STX fails TECH)"
+    ]
   },
   "last_screener_date": "2026-12-09",
   "last_screener_top": [],
@@ -35,5 +36,5 @@
   "last_confirmed_equity_calendar_days_stale": 62,
   "action_required": "Rotate APCA_API_KEY_ID / APCA_API_SECRET_KEY at app.alpaca.markets/paper",
   "push_notification_sent": false,
-  "push_notification_suppressed_reason": "Identical 401 signal to the prior ~138 routines; Friday 12/11 Weekly Review owns operator escalation per standing suppression policy."
+  "push_notification_suppressed_reason": "Identical 401 signal to the prior ~139 routines; Friday 12/11 Weekly Review owns operator escalation per standing suppression policy."
 }
