@@ -1,21 +1,26 @@
 {
-  "last_routine": "nightly-screener",
-  "last_run_utc": "2026-12-09T01:08:00Z",
-  "last_run_et": "2026-12-08 20:08 EST (Tuesday night)",
-  "status": "success",
+  "last_routine": "market-open",
+  "last_run_utc": "2026-12-09T13:45:00Z",
+  "last_run_et": "2026-12-09 08:45 EST (Wednesday)",
+  "status": "blocked_alpaca_401",
   "trades_today": 0,
   "trades_this_week": 0,
   "trades_dec_mtd": 0,
   "catalyst_in_research_log": false,
-  "alpaca_outage_day": 44,
+  "alpaca_outage_day": 45,
   "zero_trade_week_streak": 8,
-  "week_9_day": 2,
-  "data_source_note": "Alpaca /v2/account and /v2/positions still 401 Day 44 — EOD portfolio value / day P&L uncomputable; screener bar data falls back to yfinance",
-  "eod": {
+  "week_9_day": 3,
+  "data_source_note": "Alpaca /v2/account and /v2/positions still 401 Day 45 — portfolio value / positions uncomputable; screener bar data falls back to yfinance",
+  "market_open": {
     "portfolio_value": "UNKNOWN - 401",
     "cash": "UNKNOWN - last-known ~76.2%",
-    "day_pnl_usd": "UNCOMPUTABLE",
-    "day_pnl_pct": "UNCOMPUTABLE",
+    "trades_placed": 0,
+    "no_trade_reasons": [
+      "Alpaca 401 (Day 45)",
+      "No catalyst in today's RESEARCH-LOG",
+      "0 Phase-D screener survivors (41/95 Bull thaw, but STX fails TECH)",
+      "Routine fired 45 min pre-open — no limit order placeable yet"
+    ],
     "open_positions_last_known": ["KLAC 39 @ $196.79", "NVDA 34 @ $224.59", "TSLA 19 @ $377.78"]
   },
   "last_screener_date": "2026-12-09",
@@ -23,13 +28,12 @@
   "screener_phase_b_survivors": 4,
   "screener_phase_c_survivors": 1,
   "screener_phase_d_survivors": 0,
-  "screener_regime_note": "41/95 Bull-regime (big thaw vs 0/95 yesterday); 4 pass all Markov gates (STX, MS, GE, GS); only STX passes momentum; STX fails TECH (price < MA20 & MA50)",
+  "screener_regime_note": "41/95 Bull-regime (big thaw vs 0/95 prior night); 4 pass Markov gates (STX/MS/GE/GS); only STX passes momentum; STX fails TECH (price < MA20 & MA50)",
   "screener_candidates": 0,
-  "screener_run_date": "2026-12-09",
   "last_confirmed_equity": 96384.02,
   "last_confirmed_equity_date": "2026-10-08",
   "last_confirmed_equity_calendar_days_stale": 62,
   "action_required": "Rotate APCA_API_KEY_ID / APCA_API_SECRET_KEY at app.alpaca.markets/paper",
   "push_notification_sent": false,
-  "push_notification_suppressed_reason": "Nightly screener is read-only; no trade signal to surface. Operator escalation remains routed to Friday 12/11 Weekly Review per standing policy."
+  "push_notification_suppressed_reason": "Identical 401 signal to the prior ~138 routines; Friday 12/11 Weekly Review owns operator escalation per standing suppression policy."
 }
