@@ -21,6 +21,27 @@
 
 ---
 
+### 2026-12-09 (Wednesday) — Market-Open **BLOCKED (Alpaca 401, Day 45) — WEEK 9 DAY 3**
+
+| Field | Value |
+|-------|-------|
+| Alpaca `/v2/account` | 401 Unauthorized (re-verified this routine) |
+| Alpaca `/v2/positions` | 401 Unauthorized |
+| Trades placed | 0 (NO_TRADE) |
+| Trades this week (Week 9) | 0 of 3 (zero-trade streak continues) |
+| Trades this month (Dec MTD) | 0 (first 7 business days all zero fills) |
+| Catalyst in today's RESEARCH-LOG | None — no pre-market routine ran today; `memory/research/2026-12-09.md` created by this market-open routine |
+| Last nightly screener (2026-12-09) | 41/95 Bull regime (vs 0/95 prior night); 4 Phase-B / 1 Phase-C / **0 Phase-D** (STX closest — fails TECH gate) |
+| Open positions (last-known, ≈62 d stale) | KLAC 39 @ $196.79, NVDA 34 @ $224.59, TSLA 19 @ $377.78 (post-earnings state unverified — 49 cal days post-print) |
+| Routines blocked running total | ~139 across 45 full business days |
+| Push notification | Suppressed — identical signal to the prior ~138 routines; Fri 12/11 Weekly Review owns Week 9 escalation |
+
+**Blocker (Day 45, market-open):** Quadruple block — (1) `APCA_API_KEY_ID` / `APCA_API_SECRET_KEY` still rejected by `paper-api.alpaca.markets`; (2) no today-dated catalyst in `memory/research/2026-12-09.md` beyond this routine's own entry; (3) nightly screener returned 0 Phase-D survivors despite the regime thaw to 41/95 Bull; (4) routine fired 45 min before the 09:30 ET open — no limit order could be placed yet. NO_TRADE on any axis alone. Operator action (unchanged): rotate paper-API keys at app.alpaca.markets/paper.
+
+**Trades executed:** _None — NO_TRADE._
+
+---
+
 ### 2026-12-08 (Tuesday) — EOD **BLOCKED (Alpaca 401, Day 44) — WEEK 9 DAY 2**
 
 | Field | Value |
