@@ -1,7 +1,7 @@
 {
-  "last_routine": "market-open",
-  "last_run_utc": "2026-12-09T13:45:00Z",
-  "last_run_et": "2026-12-09 08:45 EST (Wednesday)",
+  "last_routine": "midday-scan",
+  "last_run_utc": "2026-12-09T17:30:00Z",
+  "last_run_et": "2026-12-09 12:30 EST (Wednesday)",
   "status": "blocked_alpaca_401",
   "trades_today": 0,
   "trades_this_week": 0,
@@ -23,6 +23,14 @@
     ],
     "open_positions_last_known": ["KLAC 39 @ $196.79", "NVDA 34 @ $224.59", "TSLA 19 @ $377.78"]
   },
+  "midday_scan": {
+    "positions_pulled": false,
+    "positions_pulled_error": "401 Unauthorized on /v2/positions",
+    "losers_cut": 0,
+    "stops_tightened": 0,
+    "theses_reviewed": 0,
+    "skipped_reason": "All steps 2-5 require live position read; blocked at step 2"
+  },
   "last_screener_date": "2026-12-09",
   "last_screener_top": [],
   "screener_phase_b_survivors": 4,
@@ -35,5 +43,5 @@
   "last_confirmed_equity_calendar_days_stale": 62,
   "action_required": "Rotate APCA_API_KEY_ID / APCA_API_SECRET_KEY at app.alpaca.markets/paper",
   "push_notification_sent": false,
-  "push_notification_suppressed_reason": "Identical 401 signal to the prior ~138 routines; Friday 12/11 Weekly Review owns operator escalation per standing suppression policy."
+  "push_notification_suppressed_reason": "Identical 401 signal to the prior ~139 routines; Friday 12/11 Weekly Review (2 business days out) owns operator escalation per standing suppression policy."
 }
