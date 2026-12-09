@@ -21,6 +21,45 @@
 
 ---
 
+### 2026-12-09 (Wednesday) — EOD **BLOCKED (Alpaca 401, Day 45) — WEEK 9 DAY 3**
+
+| Field | Value |
+|-------|-------|
+| Firing time | 21:15 UTC = 16:15 ET (15 min after NYSE regular close) |
+| Portfolio value | **UNKNOWN** — `/v2/account` 401 Unauthorized (re-verified EOD under python3.13) |
+| Cash | **UNKNOWN** (last-known ≈ 76.2% — now 62 cal days stale) |
+| Day P&L ($) | **UNCOMPUTABLE** — no live equity read today; no reference equity from prior session |
+| Day P&L (%) | **UNCOMPUTABLE** |
+| Trades today | 0 (pre-market did not run; market-open #139 blocked; no midday-scan run; EOD this) |
+| Trades this week (Week 9, Mon–Wed EOD) | 0 of 3 sessions complete |
+| Trades Dec MTD | 0 (first 7 business days all zero fills) |
+| Routines blocked running total | ~140 across 45 full business days |
+| Zero-trade week streak | 8 closed (weeks ending 10-16 through 12-04) + Week 9 Day 3 at zero |
+| Last confirmed equity | $96,384.02 (Thu 2026-10-08 EOD mark — now 62 calendar days / ≈1,488 h stale) |
+
+**Open positions (last-known marks from 2026-10-12 pre-market — now ≈1,488 h / 62 days stale; TSLA state unverified post-2026-10-21 earnings print):**
+
+| Symbol | Qty | Avg Entry | Last Mark | Unreal % | Hard Stop |
+|--------|----:|----------:|----------:|---------:|----------:|
+| KLAC | 39 | $196.79 | $201.46 | +2.37% | $181.10 |
+| NVDA | 34 | $224.59 | $233.87 | +4.13% | $206.62 |
+| TSLA | 19 | $377.78 | $379.36 (pre-earnings) | +0.42% (pre-earnings) | $347.56 (pre-earnings; state unverified post-print, 39 RTH sessions + today elapsed) |
+
+**Blocker:** `APCA_API_KEY_ID` / `APCA_API_SECRET_KEY` continue to be rejected by `paper-api.alpaca.markets` (401 on `/v2/account` and `/v2/positions`). Rotation by the account owner (e.larsve@gmail.com) is required before any further routine can read live state or submit orders. **Day 45 of outage; eight full calendar weeks of zero-trade sessions closed + Week 9 Day 3 at zero.**
+
+**Nightly screener carry-over (2026-12-09, Tue night):** 41/95 Bull regime (big thaw vs 0/95 prior night); 4 pass Markov (STX/MS/GE/GS); only STX passes momentum; STX fails TECH (price below both MA20 and MA50). **0 Phase-D survivors** — regime thaw has not translated into actionable technical entries. A fresh screener runs tonight for Thu 2026-12-10.
+
+**Push notification:** Suppressed — identical 401 signal to the prior ~139 routines. Friday 2026-12-11 Weekly Review owns next operator escalation per the standing suppression policy.
+
+**Carry-forward to Thu 2026-12-10 (Week 9 Day 4):**
+- Credential rotation remains the **#1 blocker** — Day 45 outage running; Week 9 Day 3 at zero.
+- TSLA post-earnings state still unverified; operator confirmation via Alpaca web UI outstanding (49 calendar days post-print).
+- Nightly screener thaw to 41/95 Bull is notable — watch for STX if it closes back above MA20 & MA50, and for MS/GE/GS momentum pickups.
+
+**Trades executed:** _None — NO_TRADE._
+
+---
+
 ### 2026-12-09 (Wednesday) — Market-Open **BLOCKED (Alpaca 401, Day 45) — WEEK 9 DAY 3**
 
 | Field | Value |
