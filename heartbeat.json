@@ -1,8 +1,10 @@
 {
-  "last_routine": "end-of-day",
-  "last_run_utc": "2026-12-09T21:15:00Z",
-  "last_run_et": "2026-12-09 16:15 EST (Wednesday)",
-  "status": "blocked_alpaca_401",
+  "last_routine": "nightly-screener",
+  "last_run_utc": "2026-12-10T01:07:00Z",
+  "last_run_et": "2026-12-09 20:07 EST (Wednesday night → Thursday CEST)",
+  "last_run_cest": "2026-12-10 02:07 CEST",
+  "status": "success",
+  "routine": "Nightly Screener",
   "trades_today": 0,
   "trades_this_week": 0,
   "trades_dec_mtd": 0,
@@ -10,7 +12,7 @@
   "alpaca_outage_day": 45,
   "zero_trade_week_streak": 8,
   "week_9_day": 3,
-  "data_source_note": "Alpaca /v2/account and /v2/positions still 401 Day 45 — portfolio value / positions uncomputable; EOD snapshot appended to memory/performance.md with UNCOMPUTABLE P&L.",
+  "data_source_note": "Alpaca bars endpoint also 401 Day 45 — screener fell back to yfinance for every ticker; MMC had 0 bars (yfinance delisted error), IWM retried once then recovered. 94/95 analysed.",
   "end_of_day": {
     "portfolio_value": "UNKNOWN - 401",
     "cash": "UNKNOWN - last-known ~76.2%",
@@ -24,17 +26,20 @@
       "0 Phase-D screener survivors (41/95 Bull thaw, but STX fails TECH)"
     ]
   },
-  "last_screener_date": "2026-12-09",
+  "last_screener_date": "2026-12-10",
   "last_screener_top": [],
-  "screener_phase_b_survivors": 4,
-  "screener_phase_c_survivors": 1,
-  "screener_phase_d_survivors": 0,
-  "screener_regime_note": "41/95 Bull-regime (big thaw vs 0/95 prior night); 4 pass Markov gates (STX/MS/GE/GS); only STX passes momentum; STX fails TECH (price < MA20 & MA50)",
   "screener_candidates": 0,
+  "screener_phase_b_survivors": 11,
+  "screener_phase_c_survivors": 3,
+  "screener_phase_d_survivors": 0,
+  "screener_run_date": "2026-12-10",
+  "screener_regime_note": "Bull-regime cooled slightly from yesterday but Phase B gate passers nearly tripled (11 vs 4): memory/storage semis strongest (STX/WDC/MU all pass Markov+Momentum but fail TECH — each still below MA50). No Phase D survivors for Day 46 running.",
+  "screener_phase_c_passers": ["STX", "WDC", "MU"],
+  "screener_phase_c_fail_reason": "All three Phase C passers below MA50 — Technical gate requires price > MA20 AND > MA50.",
   "last_confirmed_equity": 96384.02,
   "last_confirmed_equity_date": "2026-10-08",
-  "last_confirmed_equity_calendar_days_stale": 62,
+  "last_confirmed_equity_calendar_days_stale": 63,
   "action_required": "Rotate APCA_API_KEY_ID / APCA_API_SECRET_KEY at app.alpaca.markets/paper",
   "push_notification_sent": false,
-  "push_notification_suppressed_reason": "Identical 401 signal to the prior ~139 routines; Friday 12/11 Weekly Review owns operator escalation per standing suppression policy."
+  "push_notification_suppressed_reason": "Screener healthy, 0 actionable candidates (same outcome as Day 45). Alpaca 401 is Friday 12/11 Weekly Review's escalation per standing suppression policy."
 }
