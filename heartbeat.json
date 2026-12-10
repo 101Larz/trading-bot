@@ -1,29 +1,31 @@
 {
-  "last_routine": "nightly-screener",
-  "last_run_utc": "2026-12-10T01:07:00Z",
-  "last_run_et": "2026-12-09 20:07 EST (Wednesday night → Thursday CEST)",
-  "last_run_cest": "2026-12-10 02:07 CEST",
-  "status": "success",
-  "routine": "Nightly Screener",
+  "last_routine": "market-open",
+  "last_run_utc": "2026-12-10T13:45:38Z",
+  "last_run_et": "2026-12-10 08:45 EST (Thursday)",
+  "last_run_cest": "2026-12-10 14:45 CET",
+  "status": "blocked_no_trade",
+  "routine": "Market Open Execution",
   "trades_today": 0,
   "trades_this_week": 0,
   "trades_dec_mtd": 0,
   "catalyst_in_research_log": false,
-  "alpaca_outage_day": 45,
+  "alpaca_outage_day": 46,
   "zero_trade_week_streak": 8,
-  "week_9_day": 3,
-  "data_source_note": "Alpaca bars endpoint also 401 Day 45 — screener fell back to yfinance for every ticker; MMC had 0 bars (yfinance delisted error), IWM retried once then recovered. 94/95 analysed.",
-  "end_of_day": {
+  "week_9_day": 4,
+  "data_source_note": "Alpaca /v2/account and /v2/positions both 401 Day 46. Screener fell back to yfinance overnight; 94/95 analysed. No live account state obtainable.",
+  "market_open_snapshot": {
+    "firing_time_utc": "2026-12-10T13:45:38Z",
+    "firing_time_et": "08:45 ET",
+    "minutes_before_nyse_open": 45,
     "portfolio_value": "UNKNOWN - 401",
-    "cash": "UNKNOWN - last-known ~76.2%",
-    "day_pnl_dollar": "UNCOMPUTABLE",
-    "day_pnl_percent": "UNCOMPUTABLE",
+    "cash": "UNKNOWN - last-known ~76.2%, 63 calendar days stale",
     "trades_placed": 0,
     "open_positions_last_known": ["KLAC 39 @ $196.79", "NVDA 34 @ $224.59", "TSLA 19 @ $377.78"],
     "no_trade_reasons": [
-      "Alpaca 401 (Day 45)",
+      "Alpaca 401 (Day 46)",
       "No catalyst in today's RESEARCH-LOG (pre-market did not run)",
-      "0 Phase-D screener survivors (41/95 Bull thaw, but STX fails TECH)"
+      "0 Phase-D screener survivors (11 Bull / 3 Phase C: STX/WDC/MU — all still below MA50)",
+      "Firing 45 min before NYSE open — no order window yet"
     ]
   },
   "last_screener_date": "2026-12-10",
@@ -41,5 +43,5 @@
   "last_confirmed_equity_calendar_days_stale": 63,
   "action_required": "Rotate APCA_API_KEY_ID / APCA_API_SECRET_KEY at app.alpaca.markets/paper",
   "push_notification_sent": false,
-  "push_notification_suppressed_reason": "Screener healthy, 0 actionable candidates (same outcome as Day 45). Alpaca 401 is Friday 12/11 Weekly Review's escalation per standing suppression policy."
+  "push_notification_suppressed_reason": "Identical 401 signal to the prior 141+ routines. Friday 2026-12-11 Weekly Review (tomorrow) owns next operator escalation per the standing suppression policy."
 }
