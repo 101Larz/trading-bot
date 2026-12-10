@@ -1,10 +1,10 @@
 {
-  "last_routine": "market-open",
-  "last_run_utc": "2026-12-10T13:45:38Z",
-  "last_run_et": "2026-12-10 08:45 EST (Thursday)",
-  "last_run_cest": "2026-12-10 14:45 CET",
+  "last_routine": "midday-scan",
+  "last_run_utc": "2026-12-10T17:30:00Z",
+  "last_run_et": "2026-12-10 12:30 EST (Thursday)",
+  "last_run_cest": "2026-12-10 18:30 CET",
   "status": "blocked_no_trade",
-  "routine": "Market Open Execution",
+  "routine": "Midday Scan",
   "trades_today": 0,
   "trades_this_week": 0,
   "trades_dec_mtd": 0,
@@ -12,7 +12,17 @@
   "alpaca_outage_day": 46,
   "zero_trade_week_streak": 8,
   "week_9_day": 4,
-  "data_source_note": "Alpaca /v2/account and /v2/positions both 401 Day 46. Screener fell back to yfinance overnight; 94/95 analysed. No live account state obtainable.",
+  "data_source_note": "Alpaca /v2/account and /v2/positions both 401 Day 46. Midday scan cannot read positions — cannot cut losers, cannot tighten stops, cannot evaluate thesis-break exits.",
+  "midday_scan_snapshot": {
+    "firing_time_utc": "2026-12-10T17:30:00Z",
+    "firing_time_et": "12:30 ET",
+    "positions_fetched": false,
+    "losers_cut": 0,
+    "stops_tightened": 0,
+    "thesis_exits": 0,
+    "open_positions_last_known": ["KLAC 39 @ $196.79", "NVDA 34 @ $224.59", "TSLA 19 @ $377.78"],
+    "block_reason": "Alpaca 401 Day 46 — /v2/positions unreachable; no live position state"
+  },
   "market_open_snapshot": {
     "firing_time_utc": "2026-12-10T13:45:38Z",
     "firing_time_et": "08:45 ET",
@@ -43,5 +53,5 @@
   "last_confirmed_equity_calendar_days_stale": 63,
   "action_required": "Rotate APCA_API_KEY_ID / APCA_API_SECRET_KEY at app.alpaca.markets/paper",
   "push_notification_sent": false,
-  "push_notification_suppressed_reason": "Identical 401 signal to the prior 141+ routines. Friday 2026-12-11 Weekly Review (tomorrow) owns next operator escalation per the standing suppression policy."
+  "push_notification_suppressed_reason": "Identical 401 signal to the prior 142+ routines. Friday 2026-12-11 Weekly Review (tomorrow) owns next operator escalation per the standing suppression policy."
 }
