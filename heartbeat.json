@@ -1,36 +1,25 @@
 {
-  "last_routine": "end-of-day",
-  "last_run_utc": "2026-12-10T21:15:00Z",
-  "last_run_et": "2026-12-10 16:15 EST (Thursday)",
-  "last_run_cest": "2026-12-10 22:15 CET",
-  "status": "blocked_no_trade",
-  "routine": "End of Day",
-  "trades_today": 0,
-  "trades_this_week": 0,
-  "trades_dec_mtd": 0,
+  "last_routine": "nightly-screener",
+  "last_run_utc": "2026-12-11T00:07:30Z",
+  "last_run_cest": "2026-12-11 02:07 CEST",
+  "status": "success_no_candidates",
+  "routine": "Nightly Markov Screener",
+  "screener_run_date": "2026-12-11",
+  "screener_universe": 95,
+  "screener_phase_b_survivors": 1,
+  "screener_phase_c_survivors": 0,
+  "screener_phase_d_survivors": 0,
+  "screener_top_candidates": [],
+  "screener_notes": "Only AVGO passed Phase B Markov gates (Bull regime); failed Phase C momentum. Zero Phase-D survivors for 2nd consecutive night. Yesterday's Phase-B+C qualifiers (STX, WDC, MU) all dropped out of Phase B today. Universe tightening. 1 data error: MMC (yfinance delisted).",
+  "data_source_note": "Alpaca /v2/stocks 401 on all tickers (Day 46 outage) — screener used yfinance fallback for all bar data (works fine). Alpaca /v2/account and /v2/positions still untested this routine (not needed for screener).",
   "alpaca_outage_day": 46,
-  "zero_trade_week_streak": 8,
-  "week_9_day": 4,
-  "data_source_note": "Alpaca /v2/account and /v2/positions both 401 Day 46. EOD cannot pull portfolio value, cash, or live positions — day P&L uncomputable.",
-  "eod_snapshot": {
-    "firing_time_utc": "2026-12-10T21:15:00Z",
-    "firing_time_et": "16:15 ET",
-    "portfolio_value": "UNKNOWN - 401",
-    "cash": "UNKNOWN - last-known ~76.2%, 63 calendar days stale",
-    "day_pnl_dollars": "UNCOMPUTABLE",
-    "day_pnl_percent": "UNCOMPUTABLE",
-    "trades_today": 0,
+  "operator_action_required": "Rotate APCA_API_KEY_ID and APCA_API_SECRET_KEY at https://app.alpaca.markets/paper/dashboard/overview and update .env — unchanged from prior routines",
+  "prior_routine_context": {
+    "last_eod": "2026-12-10 end-of-day (blocked_no_trade, Day 46 Alpaca 401)",
     "trades_this_week": 0,
-    "open_positions_last_known": ["KLAC 39 @ $196.79", "NVDA 34 @ $224.59", "TSLA 19 @ $377.78"],
-    "last_confirmed_equity": "$96,384.02 (Thu 2026-10-08 EOD, 63 days stale)",
-    "block_reason": "Alpaca 401 Day 46 — /v2/account and /v2/positions unreachable; no live equity read, day P&L uncomputable"
+    "zero_trade_week_streak": 8,
+    "week_9_day": 4
   },
-  "routines_today": [
-    "market-open (#142) — blocked (401, no catalyst, 0 Phase-D)",
-    "midday-scan (#143) — blocked (401, cannot read positions)",
-    "end-of-day (#144) — blocked (401, day P&L uncomputable)"
-  ],
-  "next_routine": "Weekly Review (Fri 2026-12-11 17:00 ET) — will fire 9th consecutive zero-trade-week operator escalation",
-  "push_notification": "suppressed - identical 401 signal to prior 143+ routines; Friday Weekly Review owns next operator escalation per standing suppression policy",
-  "operator_action_required": "Rotate APCA_API_KEY_ID and APCA_API_SECRET_KEY at https://app.alpaca.markets/paper/dashboard/overview and update .env"
+  "next_routine": "Pre-Market Research (Fri 2026-12-11 09:00 ET) — will read memory/screener_results.md (0 candidates, likely NO_TRADE)",
+  "push_notification": "suppressed - identical zero-survivor outcome to prior night; results file written for 09:00 pre-market"
 }
