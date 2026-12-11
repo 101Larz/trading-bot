@@ -1,36 +1,31 @@
 {
-  "last_routine": "end-of-day",
-  "last_run_utc": "2026-12-10T21:15:00Z",
-  "last_run_et": "2026-12-10 16:15 EST (Thursday)",
-  "last_run_cest": "2026-12-10 22:15 CET",
+  "last_routine": "pre-market",
+  "last_run_utc": "2026-12-11T14:00:00Z",
+  "last_run_et": "2026-12-11 09:00 EST (Friday)",
+  "last_run_cest": "2026-12-11 15:00 CET",
   "status": "blocked_no_trade",
-  "routine": "End of Day",
+  "routine": "Pre-Market Research",
   "trades_today": 0,
   "trades_this_week": 0,
   "trades_dec_mtd": 0,
-  "alpaca_outage_day": 46,
+  "alpaca_outage_day": 47,
   "zero_trade_week_streak": 8,
-  "week_9_day": 4,
-  "data_source_note": "Alpaca /v2/account and /v2/positions both 401 Day 46. EOD cannot pull portfolio value, cash, or live positions — day P&L uncomputable.",
-  "eod_snapshot": {
-    "firing_time_utc": "2026-12-10T21:15:00Z",
-    "firing_time_et": "16:15 ET",
+  "week_9_day": 5,
+  "data_source_note": "Alpaca /v2/account and /v2/positions both 401 Day 47. Pre-market cannot pull portfolio value, cash, or live positions — no sizing or order staging possible.",
+  "pre_market_snapshot": {
+    "firing_time_utc": "2026-12-11T14:00:00Z",
+    "firing_time_et": "09:00 ET",
     "portfolio_value": "UNKNOWN - 401",
-    "cash": "UNKNOWN - last-known ~76.2%, 63 calendar days stale",
-    "day_pnl_dollars": "UNCOMPUTABLE",
-    "day_pnl_percent": "UNCOMPUTABLE",
+    "cash": "UNKNOWN - last-known ~76.2%, 64 calendar days stale",
     "trades_today": 0,
-    "trades_this_week": 0,
     "open_positions_last_known": ["KLAC 39 @ $196.79", "NVDA 34 @ $224.59", "TSLA 19 @ $377.78"],
-    "last_confirmed_equity": "$96,384.02 (Thu 2026-10-08 EOD, 63 days stale)",
-    "block_reason": "Alpaca 401 Day 46 — /v2/account and /v2/positions unreachable; no live equity read, day P&L uncomputable"
+    "last_confirmed_equity": "$96,384.02 (Thu 2026-10-08 EOD, 64 days stale)",
+    "block_reason": "Alpaca 401 Day 47 — /v2/account and /v2/positions unreachable; no live equity read, no sizing possible"
   },
   "routines_today": [
-    "market-open (#142) — blocked (401, no catalyst, 0 Phase-D)",
-    "midday-scan (#143) — blocked (401, cannot read positions)",
-    "end-of-day (#144) — blocked (401, day P&L uncomputable)"
+    "pre-market (#145) — blocked (401, no fresh catalyst, screener Phase-D 0 as of 12-10 nightly)"
   ],
-  "next_routine": "Weekly Review (Fri 2026-12-11 17:00 ET) — will fire 9th consecutive zero-trade-week operator escalation",
-  "push_notification": "suppressed - identical 401 signal to prior 143+ routines; Friday Weekly Review owns next operator escalation per standing suppression policy",
+  "next_routine": "Market Open Execution (Fri 2026-12-11 09:45 ET) — will also be blocked without credential rotation; Weekly Review 17:00 ET owns Week-9 operator escalation",
+  "push_notification": "suppressed - identical 401 signal to prior 144+ routines; Friday 17:00 ET Weekly Review owns next operator escalation per standing suppression policy",
   "operator_action_required": "Rotate APCA_API_KEY_ID and APCA_API_SECRET_KEY at https://app.alpaca.markets/paper/dashboard/overview and update .env"
 }
