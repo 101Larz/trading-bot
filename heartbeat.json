@@ -1,25 +1,21 @@
 {
-  "last_routine": "nightly-screener",
-  "last_run_utc": "2026-12-14T00:10:00Z",
-  "last_run_et": "2026-12-13 19:10 EST (Sunday)",
-  "last_run_cest": "2026-12-14 02:10 CET",
-  "status": "success",
-  "routine": "Nightly Screener",
+  "last_routine": "pre-market",
+  "last_run_utc": "2026-12-14T12:12:00Z",
+  "last_run_et": "2026-12-14 07:12 EST (Monday)",
+  "last_run_cest": "2026-12-14 13:12 CET",
+  "status": "blocked",
+  "routine": "Pre-Market Research",
+  "block_reason": "Alpaca 401 Unauthorized (Day 48) + 0 Phase-D screener survivors",
   "screener_candidates": 0,
   "screener_run_date": "2026-12-14",
   "screener_phase_b_survivors": 10,
   "screener_phase_c_survivors": 0,
   "screener_phase_d_survivors": 0,
   "screener_top_candidates": [],
-  "screener_notes": {
-    "phase_b_pass": ["NVDA", "AMD", "AVGO", "LRCX", "KLAC", "MRVL", "ARM", "MU", "WDC", "STX"],
-    "observation": "All 10 Markov-bull survivors are semiconductors; all 10 failed the >0% 1-month momentum gate. Entire semi complex Markov-constructive but price-trend-negative — notable breadth signal.",
-    "data_source": "yfinance fallback (Alpaca 401 Day 47, no account data but public bars worked)",
-    "data_errors": ["MMC: 0 bars from all 3 sources (yfinance/yahoo-direct both failed)"]
-  },
-  "alpaca_outage_day": 47,
+  "alpaca_outage_day": 48,
   "zero_trade_week_streak": 9,
+  "week_in_progress": 10,
   "operator_action_required": "Rotate APCA_API_KEY_ID and APCA_API_SECRET_KEY at https://app.alpaca.markets/paper/dashboard/overview and update .env",
-  "next_routine": "Pre-Market Research (Mon 2026-12-14 09:00 ET / 14:00 UTC) — will consume memory/screener_results.md",
-  "push_notification": "suppressed — nightly screener completed successfully, zero candidates (normal no-trade outcome); pre-market routine owns operator communication"
+  "next_routine": "Market Open Execution (Mon 2026-12-14 09:45 ET / 14:45 UTC)",
+  "push_notification": "sent — Monday open of Week 10 escalation to operator after Week 9 closed at 0 fills"
 }
