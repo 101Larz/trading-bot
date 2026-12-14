@@ -1,35 +1,25 @@
 {
-  "last_routine": "end-of-day",
-  "last_run_utc": "2026-12-11T20:32:00Z",
-  "last_run_et": "2026-12-11 15:32 EST (Friday)",
-  "last_run_cest": "2026-12-11 21:32 CET",
-  "status": "blocked_no_trade",
-  "routine": "End of Day",
-  "trades_today": 0,
-  "trades_this_week": 0,
-  "trades_dec_mtd": 0,
+  "last_routine": "nightly-screener",
+  "last_run_utc": "2026-12-14T00:10:00Z",
+  "last_run_et": "2026-12-13 19:10 EST (Sunday)",
+  "last_run_cest": "2026-12-14 02:10 CET",
+  "status": "success",
+  "routine": "Nightly Screener",
+  "screener_candidates": 0,
+  "screener_run_date": "2026-12-14",
+  "screener_phase_b_survivors": 10,
+  "screener_phase_c_survivors": 0,
+  "screener_phase_d_survivors": 0,
+  "screener_top_candidates": [],
+  "screener_notes": {
+    "phase_b_pass": ["NVDA", "AMD", "AVGO", "LRCX", "KLAC", "MRVL", "ARM", "MU", "WDC", "STX"],
+    "observation": "All 10 Markov-bull survivors are semiconductors; all 10 failed the >0% 1-month momentum gate. Entire semi complex Markov-constructive but price-trend-negative — notable breadth signal.",
+    "data_source": "yfinance fallback (Alpaca 401 Day 47, no account data but public bars worked)",
+    "data_errors": ["MMC: 0 bars from all 3 sources (yfinance/yahoo-direct both failed)"]
+  },
   "alpaca_outage_day": 47,
   "zero_trade_week_streak": 9,
-  "week_9_day": 5,
-  "week_9_closed": true,
-  "data_source_note": "Alpaca /v2/account and /v2/positions both 401 Day 47. EOD cannot read portfolio value, cash, or live positions — no day P&L computable.",
-  "eod_snapshot": {
-    "firing_time_utc": "2026-12-11T20:32:00Z",
-    "firing_time_et": "15:32 ET",
-    "portfolio_value": "UNKNOWN - 401",
-    "cash": "UNKNOWN - last-known ~76.2%, 64 calendar days stale",
-    "day_pnl_dollars": "UNCOMPUTABLE",
-    "day_pnl_percent": "UNCOMPUTABLE",
-    "trades_today": 0,
-    "open_positions_last_known": ["KLAC 39 @ $196.79", "NVDA 34 @ $224.59", "TSLA 19 @ $377.78"],
-    "last_confirmed_equity": "$96,384.02 (Thu 2026-10-08 EOD, 64 days stale)"
-  },
-  "routines_today": [
-    "pre-market (#145) — blocked (401, no fresh catalyst, screener Phase-D 0)",
-    "market-open (#146) — blocked (401, no catalyst, Phase-D 0)",
-    "end-of-day (#147) — blocked (401, day P&L uncomputable)"
-  ],
-  "next_routine": "Weekly Review (Fri 2026-12-11 17:00 ET / 22:00 UTC) — owns Week-9 operator escalation push",
-  "push_notification": "suppressed - identical 401 signal to prior 146+ routines; Weekly Review in ~1.5h owns operator escalation per standing suppression policy",
-  "operator_action_required": "Rotate APCA_API_KEY_ID and APCA_API_SECRET_KEY at https://app.alpaca.markets/paper/dashboard/overview and update .env"
+  "operator_action_required": "Rotate APCA_API_KEY_ID and APCA_API_SECRET_KEY at https://app.alpaca.markets/paper/dashboard/overview and update .env",
+  "next_routine": "Pre-Market Research (Mon 2026-12-14 09:00 ET / 14:00 UTC) — will consume memory/screener_results.md",
+  "push_notification": "suppressed — nightly screener completed successfully, zero candidates (normal no-trade outcome); pre-market routine owns operator communication"
 }
