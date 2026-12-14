@@ -1,10 +1,10 @@
 {
-  "last_routine": "midday-scan",
-  "last_run_utc": "2026-12-14T16:33:00Z",
-  "last_run_et": "2026-12-14 11:33 EST (Monday)",
-  "last_run_cest": "2026-12-14 17:33 CET",
+  "last_routine": "end-of-day",
+  "last_run_utc": "2026-12-14T20:32:00Z",
+  "last_run_et": "2026-12-14 15:32 EST (Monday)",
+  "last_run_cest": "2026-12-14 21:32 CET",
   "status": "blocked",
-  "routine": "Midday Scan",
+  "routine": "End of Day",
   "blocker": "Alpaca 401 Unauthorized on /v2/account and /v2/positions (Day 48)",
   "trades_today": 0,
   "trades_this_week": 0,
@@ -12,7 +12,7 @@
   "zero_trade_week_streak": 9,
   "alpaca_outage_day": 48,
   "week": "Week 10 Day 1",
-  "routines_blocked_running_total": 148,
+  "routines_blocked_running_total": 149,
   "last_confirmed_equity": 96384.02,
   "last_confirmed_equity_date": "2026-10-08",
   "last_known_positions": [
@@ -20,13 +20,13 @@
     {"symbol": "NVDA", "qty": 34, "avg_entry": 224.59, "last_mark": 233.87, "unreal_pct": 4.13, "hard_stop": 206.62},
     {"symbol": "TSLA", "qty": 19, "avg_entry": 377.78, "last_mark": 379.36, "unreal_pct": 0.42, "hard_stop": 347.56, "note": "state unverified post-2026-10-21 earnings, 54 cal days stale"}
   ],
-  "midday_protocol_execution": {
-    "cut_losers_ge_minus7pct": "cannot_execute_401",
-    "tighten_stops_on_winners": "cannot_execute_401",
-    "thesis_broken_check": "partial_last_known_only",
-    "sell_orders_submitted": 0
+  "eod_metrics": {
+    "day_pnl_dollars": "uncomputable_401",
+    "day_pnl_percent": "uncomputable_401",
+    "trades_today": 0,
+    "trades_this_week": 0
   },
   "operator_action_required": "Rotate APCA_API_KEY_ID and APCA_API_SECRET_KEY at https://app.alpaca.markets/paper/dashboard/overview and update .env",
-  "next_routine": "End of Day (Mon 2026-12-14 16:15 ET / 21:15 UTC)",
-  "push_notification": "suppressed — identical 401 signal to prior ~147 routines; Week-10 Weekly Review (Fri 2026-12-18 17:00 ET) owns next operator escalation per standing suppression policy"
+  "next_routine": "Pre-Market Research (Tue 2026-12-15 09:00 ET / 14:00 UTC)",
+  "push_notification": "suppressed — identical 401 signal to prior ~148 routines; Week-10 Weekly Review (Fri 2026-12-18 17:00 ET) owns next operator escalation per standing suppression policy"
 }
