@@ -3528,3 +3528,41 @@ Candidates (informational): AVGO (Sharpe 1.33), AMD (0.75), TSLA (0.44) — none
 - TSLA post-earnings state still unverified; operator confirmation via Alpaca web UI outstanding (51 calendar days post-print).
 - Nightly screener still at 0 Phase D survivors (11 Bull / 3 Phase C — STX/WDC/MU — all below MA50). Nothing actionable even with valid credentials.
 - Weekly Review (Fri 17:00 ET) will fire the 9th consecutive zero-trade-week operator escalation push.
+
+### 2026-12-14 (Monday) — Market Open **BLOCKED (Alpaca 401, Day 48, Week 10 Day 1)**
+
+| Field | Value |
+|-------|-------|
+| Firing time | 13:45 UTC = 08:45 ET (routine "Trading Bot Market Open") |
+| Portfolio value | **UNKNOWN** — `/v2/account` 401 Unauthorized (re-verified python3.13) |
+| Cash | **UNKNOWN** (last-known ≈ 76.2%, now 67 calendar days stale) |
+| Day P&L ($) | **UNCOMPUTABLE** |
+| Day P&L (%) | **UNCOMPUTABLE** |
+| Trades today | 0 (pre-market #148 did not run; market-open #149 blocked) |
+| Trades this week (Week 10 Mon) | 0 of 1 session complete |
+| Trades Dec MTD | 0 (first 10 business days all zero fills) |
+| Routines blocked running total | ~149 across 48 full business days |
+| Zero-trade week streak | 9 closed (10-16 through 12-11) + Week 10 Day 1 at zero |
+| Last confirmed equity | $96,384.02 (Thu 2026-10-08 EOD mark — 67 cal days stale) |
+
+**Open positions (last-known marks ≈67 calendar days stale; TSLA state unverified post-2026-10-21 earnings print):**
+
+| Symbol | Qty | Avg Entry | Last Mark | Unreal % | Hard Stop |
+|--------|----:|----------:|----------:|---------:|----------:|
+| KLAC | 39 | $196.79 | $201.46 | +2.37% | $181.10 |
+| NVDA | 34 | $224.59 | $233.87 | +4.13% | $206.62 |
+| TSLA | 19 | $377.78 | $379.36 (pre-earnings) | +0.42% (pre-earnings) | $347.56 (state unverified post-print, 54 cal days post-print) |
+
+**Blocker:** `APCA_API_KEY_ID` / `APCA_API_SECRET_KEY` continue to be rejected by `paper-api.alpaca.markets` (401 on `/v2/account` and `/v2/positions`). Rotation by the account owner (e.larsve@gmail.com) is required before any further routine can read live state or submit orders. **Day 48 of outage; Week 10 Day 1 opens at zero after 9 consecutive zero-trade weeks (closed 10-16 through 12-11).**
+
+**Nightly screener (ran Sun 2026-12-13 night, for Mon 2026-12-14):** Phase B Markov 10 (full semi cohort: NVDA/AMD/AVGO/LRCX/KLAC/MRVL/ARM/MU/WDC/STX); Phase C momentum 0 (all failed >0% 1-month); Phase D 0. Markov-bull signal concentrated in one sector that is simultaneously price-trend-negative — not an actionable setup even with valid credentials.
+
+**Push notification:** Suppressed — identical 401 signal to the prior 148+ routines. Operator escalation remains owned by the weekly-review cadence (Fri 17:00 ET).
+
+**Carry-forward to midday-scan (12:30 PM ET today):**
+- Credential rotation remains the **#1 blocker** — Day 48; Week 10 Day 1 at zero.
+- Pre-market routine did not fire/log today — midday should verify scheduler state.
+- Nightly screener at 0 Phase-D survivors; no realistic Phase-D pass likely without a semi-sector price thaw.
+- TSLA post-earnings state still unverified; operator confirmation via Alpaca web UI outstanding (54 cal days post-print).
+
+**Trades executed:** _None — NO_TRADE._
