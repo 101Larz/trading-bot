@@ -1,35 +1,38 @@
 {
-  "last_routine": "midday-scan",
-  "last_run_utc": "2026-12-15T16:33:00Z",
-  "last_run_et": "2026-12-15 11:33 EST (Tuesday)",
-  "last_run_cest": "2026-12-15 17:33 CET",
+  "last_routine": "end-of-day",
+  "last_run_utc": "2026-12-15T20:32:00Z",
+  "last_run_et": "2026-12-15 15:32 EST (Tuesday)",
+  "last_run_cest": "2026-12-15 21:32 CET",
   "status": "blocked",
-  "routine": "Midday Scan",
-  "decision": "NO_TRADE / NO_STOP_CHANGES",
+  "routine": "End of Day",
+  "decision": "NO_TRADE / EOD_SNAPSHOT_LOGGED",
   "blockers": [
     "alpaca_401_day_49",
     "zero_phase_d_screener_survivors",
-    "tsla_post_earnings_state_unverified_56d"
+    "tsla_post_earnings_state_unverified_55d"
   ],
   "trades_executed": 0,
   "trades_this_week": 0,
   "trades_dec_mtd": 0,
-  "routines_blocked_running_total": 150,
+  "routines_blocked_running_total": 151,
   "alpaca_outage_day": 49,
   "zero_trade_week_streak": 9,
-  "week": "Week 10 Day 2",
+  "week": "Week 10 Day 2 (closes at zero)",
+  "day_pnl_dollars": null,
+  "day_pnl_pct": null,
+  "day_pnl_note": "UNCOMPUTABLE — no equity reading since 2026-10-08 under 401",
   "last_confirmed_equity": 96384.02,
   "last_confirmed_equity_date": "2026-10-08",
   "last_known_positions": [
     {"symbol": "KLAC", "qty": 39, "avg_entry": 196.79, "last_mark": 201.46, "unreal_pct": 2.37, "hard_stop": 181.10},
     {"symbol": "NVDA", "qty": 34, "avg_entry": 224.59, "last_mark": 233.87, "unreal_pct": 4.13, "hard_stop": 206.62},
-    {"symbol": "TSLA", "qty": 19, "avg_entry": 377.78, "last_mark": 379.36, "unreal_pct": 0.42, "hard_stop": 347.56, "note": "state unverified post-2026-10-21 earnings, 56 cal days stale"}
+    {"symbol": "TSLA", "qty": 19, "avg_entry": 377.78, "last_mark": 379.36, "unreal_pct": 0.42, "hard_stop": 347.56, "note": "state unverified post-2026-10-21 earnings, 55 cal days stale"}
   ],
   "screener_phase_b_survivors": 4,
   "screener_phase_c_survivors": 1,
   "screener_phase_d_survivors": 0,
   "screener_top_candidates": [],
   "operator_action_required": "Rotate APCA_API_KEY_ID and APCA_API_SECRET_KEY at https://app.alpaca.markets/paper/dashboard/overview and update .env",
-  "next_routine": "End of Day (Tue 2026-12-15 15:15 ET / 20:15 UTC — scheduler fires ~45 min before 16:00 close, config quirk unchanged)",
-  "push_notification": "suppressed — identical 401 + zero-candidate signal as prior 149+ routines; Weekly Review (Fri 2026-12-18 17:00 ET) owns next operator escalation push"
+  "next_routine": "Pre-Market Research (Wed 2026-12-16 09:00 ET / 14:00 UTC) — Week 10 Day 3",
+  "push_notification": "suppressed — identical 401 + zero-candidate signal as prior 150+ routines; Weekly Review (Fri 2026-12-18 17:00 ET) owns next operator escalation push"
 }
