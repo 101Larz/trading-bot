@@ -1,18 +1,27 @@
 {
-  "last_routine": "end-of-day",
-  "last_run_utc": "2026-12-14T20:32:00Z",
-  "last_run_et": "2026-12-14 15:32 EST (Monday)",
-  "last_run_cest": "2026-12-14 21:32 CET",
-  "status": "blocked",
-  "routine": "End of Day",
-  "blocker": "Alpaca 401 Unauthorized on /v2/account and /v2/positions (Day 48)",
-  "trades_today": 0,
-  "trades_this_week": 0,
-  "trades_dec_mtd": 0,
-  "zero_trade_week_streak": 9,
+  "last_routine": "nightly-screener",
+  "last_run_utc": "2026-12-15T00:10:00Z",
+  "last_run_et": "2026-12-14 19:10 EST (Monday)",
+  "last_run_cest": "2026-12-15 01:10 CET",
+  "status": "success",
+  "routine": "Nightly Screener",
+  "screener_candidates": 0,
+  "screener_run_date": "2026-12-15",
+  "screener_phase_b_survivors": 4,
+  "screener_phase_c_survivors": 1,
+  "screener_phase_d_survivors": 0,
+  "screener_top_candidates": [],
+  "screener_notes": {
+    "phase_b_pass": ["WDC", "TSLA", "SNDK", "STX"],
+    "phase_c_pass": ["WDC"],
+    "phase_d_pass": [],
+    "observation": "Only 4 tickers Markov-constructive (down from 10 on 2026-12-14). Breadth has narrowed sharply: former 10-member semi complex collapsed to 3 (WDC/SNDK/STX) plus TSLA. WDC was the only ticker clearing both Markov and momentum gates but failed the technical gate (likely RSI or MA alignment). Broader market (QQQ/IWM/SPY proxies) remains Bear regime across the board.",
+    "data_source": "yfinance fallback (Alpaca 401 Day 48, no account data but public bars worked)",
+    "data_errors": ["MMC: only 0 bars from all 3 sources (yfinance/yahoo-direct both failed)"]
+  },
   "alpaca_outage_day": 48,
-  "week": "Week 10 Day 1",
-  "routines_blocked_running_total": 149,
+  "zero_trade_week_streak": 9,
+  "week": "Week 10 Day 2",
   "last_confirmed_equity": 96384.02,
   "last_confirmed_equity_date": "2026-10-08",
   "last_known_positions": [
@@ -20,13 +29,7 @@
     {"symbol": "NVDA", "qty": 34, "avg_entry": 224.59, "last_mark": 233.87, "unreal_pct": 4.13, "hard_stop": 206.62},
     {"symbol": "TSLA", "qty": 19, "avg_entry": 377.78, "last_mark": 379.36, "unreal_pct": 0.42, "hard_stop": 347.56, "note": "state unverified post-2026-10-21 earnings, 54 cal days stale"}
   ],
-  "eod_metrics": {
-    "day_pnl_dollars": "uncomputable_401",
-    "day_pnl_percent": "uncomputable_401",
-    "trades_today": 0,
-    "trades_this_week": 0
-  },
   "operator_action_required": "Rotate APCA_API_KEY_ID and APCA_API_SECRET_KEY at https://app.alpaca.markets/paper/dashboard/overview and update .env",
-  "next_routine": "Pre-Market Research (Tue 2026-12-15 09:00 ET / 14:00 UTC)",
-  "push_notification": "suppressed — identical 401 signal to prior ~148 routines; Week-10 Weekly Review (Fri 2026-12-18 17:00 ET) owns next operator escalation per standing suppression policy"
+  "next_routine": "Pre-Market Research (Tue 2026-12-15 09:00 ET / 14:00 UTC) — will consume memory/screener_results.md",
+  "push_notification": "suppressed — nightly screener completed successfully, zero candidates (normal no-trade outcome); pre-market routine owns operator communication; Alpaca 401 Day 48 unchanged"
 }
