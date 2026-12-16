@@ -3686,3 +3686,46 @@ Candidates (informational): AVGO (Sharpe 1.33), AMD (0.75), TSLA (0.44) — none
 - TSLA post-earnings state still unverified (57 calendar days post-print tomorrow).
 - Nightly screener at 0 Phase D survivors for 10 consecutive sessions.
 - Weekly Review (Fri 2026-12-18 17:00 ET) fires 10th consecutive zero-trade-week escalation push if credentials do not rotate Wed–Fri.
+
+### 2026-12-16 (Wednesday) — Market Open **BLOCKED / NO_TRADE (Alpaca 401 Day 50, Week 10 Day 3)**
+
+| Field | Value |
+|-------|-------|
+| Firing time | 13:45 UTC = 08:45 ET (market-open trigger — 45 min pre-open) |
+| Portfolio value | **UNKNOWN** — `/v2/account` returns 401 Unauthorized (re-verified under python3.13) |
+| Cash | **UNKNOWN** (last-known ≈ 76.2%, now 69 cal days / ≈1,656 h stale) |
+| Trades today | 0 |
+| Trades this week (Week 10 Mon–Fri) | 0 of 3 sessions complete |
+| Trades Dec MTD | 0 (first 12 business days all zero fills) |
+| Routines blocked running total | ~152 across 50 full business days |
+| Zero-trade week streak | 9 closed (10-16 → 12-11) + Week 10 Day 1–3 all zero |
+| Last confirmed equity | $96,384.02 (Thu 2026-10-08 EOD mark — 69 cal days / ≈1,656 h stale) |
+
+**Open positions (last-known marks from 2026-10-12 pre-market — ≈1,656 h / 69 days stale; TSLA state unverified post-2026-10-21 earnings print):**
+
+| Symbol | Qty | Avg Entry | Last Mark | Unreal % | Hard Stop |
+|--------|----:|----------:|----------:|---------:|----------:|
+| KLAC | 39 | $196.79 | $201.46 | +2.37% | $181.10 |
+| NVDA | 34 | $224.59 | $233.87 | +4.13% | $206.62 |
+| TSLA | 19 | $377.78 | $379.36 (pre-earnings) | +0.42% (pre-earnings) | $347.56 (state unverified post-print, 56 cal days post-print) |
+
+**Screener state (from 2026-12-16 02:10 CET nightly run):**
+- Phase B survivors: 5
+- Phase C survivors: 2
+- Phase D survivors: **1** — AVGO (Bull, Sharpe +1.302, RSI 69.5, MA mixed, +5.0% 1M momentum)
+- **First Phase-D survivor in 9+ weeks (10 prior consecutive zero-survivor sessions)**
+
+**NO_TRADE rationale — three independent blockers:**
+1. No catalyst in today's RESEARCH-LOG (no pre-market deep-research pass on AVGO today; nightly-screener output is in `heartbeat.json`, not in today's research log).
+2. Alpaca 401 Day 50 — `/v2/account`, `/v2/positions`, `/v2/orders` all unreachable. Cannot size, risk-check, or submit.
+3. AVGO RSI 69.5 at the top edge of the 35–70 entry gate; strategy requires a pre-market deep-research pass to validate the risk/reward 1:2 minimum before entry at the margin.
+
+**Blocker:** `APCA_API_KEY_ID` / `APCA_API_SECRET_KEY` rejected by `paper-api.alpaca.markets` (401 on `/v2/account` and `/v2/positions`). Rotation by the account owner (e.larsve@gmail.com) is required before any further routine can read live state or submit orders. **Day 50 of outage.**
+
+**Push notification:** **Sent** — AVGO Phase-D survivor + Day 50 outage milestone is a material departure from the prior 151 routines.
+
+**Carry-forward to Midday Scan (Wed 2026-12-16 12:30 ET):**
+- Credential rotation remains the **#1 blocker** — Day 50.
+- AVGO is the first Phase-D survivor in 9+ weeks and the most actionable signal since 2026-10-09; midday deep-research pass is warranted even under 401 to prepare a Thursday pre-market entry plan.
+- TSLA post-earnings state still unverified (56 calendar days post-print).
+- Weekly Review (Fri 2026-12-18 17:00 ET) fires 10th consecutive zero-trade-week escalation push if credentials do not rotate Wed–Fri.
