@@ -1,10 +1,10 @@
 {
-  "last_routine": "market-open",
-  "last_run_utc": "2026-12-16T13:45:00Z",
-  "last_run_et": "2026-12-16 08:45 EST (Wednesday pre-open)",
-  "last_run_cest": "2026-12-16 14:45 CET (Wednesday)",
+  "last_routine": "midday-scan",
+  "last_run_utc": "2026-12-16T17:30:00Z",
+  "last_run_et": "2026-12-16 12:30 EST (Wednesday midday)",
+  "last_run_cest": "2026-12-16 18:30 CET (Wednesday)",
   "status": "blocked_no_trade",
-  "routine": "Market Open Execution",
+  "routine": "Midday Scan",
   "outage_day": 50,
   "alpaca_outage_still_blocking_execution": true,
   "trades_executed": 0,
@@ -13,8 +13,9 @@
   "zero_trade_week_streak_closed": 9,
   "screener_top_candidates": ["AVGO"],
   "screener_phase_d_survivors": 1,
-  "screener_note": "AVGO first Phase-D survivor in 9+ weeks — nightly screener 2026-12-16 02:10 CET. Not entered: no pre-market deep-research pass today + Alpaca 401 Day 50.",
-  "operator_action_required": "Rotate APCA_API_KEY_ID and APCA_API_SECRET_KEY at https://app.alpaca.markets/paper/dashboard/overview and update .env. AVGO signal is actionable but blocked by credentials + missing pre-market pass.",
+  "screener_note": "AVGO Phase-D signal intact at midday — post-Dec-9-earnings screener returned Bull regime, Sharpe +1.302, +5.0% 1M momentum. Thesis not broken.",
+  "midday_steps_3_4_status": "blocked — cannot read positions (401), cannot cut losers or tighten stops",
+  "operator_action_required": "Rotate APCA_API_KEY_ID and APCA_API_SECRET_KEY at https://app.alpaca.markets/paper/dashboard/overview and update .env. Day 50 — AVGO is the first actionable Phase-D signal in 9+ weeks; a Thursday pre-market entry needs credentials rotated by Thu 09:00 ET.",
   "last_confirmed_equity": 96384.02,
   "last_confirmed_equity_date": "2026-10-08",
   "last_known_positions": [
@@ -22,6 +23,6 @@
     {"symbol": "NVDA", "qty": 34, "avg_entry": 224.59, "last_mark": 233.87, "unreal_pct": 4.13, "hard_stop": 206.62},
     {"symbol": "TSLA", "qty": 19, "avg_entry": 377.78, "last_mark": 379.36, "unreal_pct": 0.42, "hard_stop": 347.56, "note": "state unverified post-2026-10-21 earnings, 56 cal days stale"}
   ],
-  "next_routine": "Midday Scan (Wed 2026-12-16 12:30 ET / 17:30 UTC) — Week 10 Day 3",
-  "push_notification": "sent — AVGO Phase-D survivor (first in 9+ weeks) + Day 50 outage milestone is a material signal departure"
+  "next_routine": "End of Day (Wed 2026-12-16 16:15 ET / 21:15 UTC) — Week 10 Day 3",
+  "push_notification": "suppressed — market-open at 08:45 ET already covered AVGO + Day 50; no material change at midday"
 }
