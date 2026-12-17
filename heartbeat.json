@@ -1,28 +1,29 @@
 {
-  "last_routine": "midday-scan",
-  "last_run_utc": "2026-12-16T17:30:00Z",
-  "last_run_et": "2026-12-16 12:30 EST (Wednesday midday)",
-  "last_run_cest": "2026-12-16 18:30 CET (Wednesday)",
+  "last_routine": "pre-market",
+  "last_run_utc": "2026-12-17T07:02:00Z",
+  "last_run_et": "2026-12-17 02:02 EST (Thursday pre-market, fired ~7h before open)",
+  "last_run_cest": "2026-12-17 08:02 CET (Thursday)",
   "status": "blocked_no_trade",
-  "routine": "Midday Scan",
-  "outage_day": 50,
+  "routine": "Pre-Market Research",
+  "outage_day": 51,
   "alpaca_outage_still_blocking_execution": true,
   "trades_executed": 0,
   "trades_this_week": 0,
-  "week_10_day": 3,
+  "week_10_day": 4,
   "zero_trade_week_streak_closed": 9,
   "screener_top_candidates": ["AVGO"],
   "screener_phase_d_survivors": 1,
-  "screener_note": "AVGO Phase-D signal intact at midday — post-Dec-9-earnings screener returned Bull regime, Sharpe +1.302, +5.0% 1M momentum. Thesis not broken.",
-  "midday_steps_3_4_status": "blocked — cannot read positions (401), cannot cut losers or tighten stops",
-  "operator_action_required": "Rotate APCA_API_KEY_ID and APCA_API_SECRET_KEY at https://app.alpaca.markets/paper/dashboard/overview and update .env. Day 50 — AVGO is the first actionable Phase-D signal in 9+ weeks; a Thursday pre-market entry needs credentials rotated by Thu 09:00 ET.",
+  "screener_note": "AVGO Phase-D signal carried over from Wed-night screener (02:06 CEST 2026-12-16) — Bull regime, Sharpe +1.302, RSI 69.5 at ceiling, MA mixed, +5.0% 1M momentum. Fresh Thu-night screener had not landed by this firing.",
+  "premarket_steps_status": "steps 1-4 completed (strategy read, account/positions 401, WebSearch macro + AVGO, research log written to memory/research/2026-12-17.md). Step 2 (account/positions) blocked by Day-51 401.",
+  "operator_action_required": "Rotate APCA_API_KEY_ID and APCA_API_SECRET_KEY at https://app.alpaca.markets/paper/dashboard/overview and update .env. Day 51 — AVGO Phase-D signal still live from Wed-night screener but at RSI ceiling; Thu market-open window tight even with credentials restored.",
+  "macro_watch": "ECB expected +25bp to 2.75% and BoE expected +25bp to 4.25% TODAY (Thu 2026-12-17); BoJ expected +25bp to 1.50% tomorrow. SPY printed 6984.58 (-1.2%) on 2026-12-15, back into technical correction.",
   "last_confirmed_equity": 96384.02,
   "last_confirmed_equity_date": "2026-10-08",
   "last_known_positions": [
     {"symbol": "KLAC", "qty": 39, "avg_entry": 196.79, "last_mark": 201.46, "unreal_pct": 2.37, "hard_stop": 181.10},
     {"symbol": "NVDA", "qty": 34, "avg_entry": 224.59, "last_mark": 233.87, "unreal_pct": 4.13, "hard_stop": 206.62},
-    {"symbol": "TSLA", "qty": 19, "avg_entry": 377.78, "last_mark": 379.36, "unreal_pct": 0.42, "hard_stop": 347.56, "note": "state unverified post-2026-10-21 earnings, 56 cal days stale"}
+    {"symbol": "TSLA", "qty": 19, "avg_entry": 377.78, "last_mark": 379.36, "unreal_pct": 0.42, "hard_stop": 347.56, "note": "state unverified post-2026-10-21 earnings, 57 cal days stale"}
   ],
-  "next_routine": "End of Day (Wed 2026-12-16 16:15 ET / 21:15 UTC) — Week 10 Day 3",
-  "push_notification": "suppressed — market-open at 08:45 ET already covered AVGO + Day 50; no material change at midday"
+  "next_routine": "Market Open Execution (Thu 2026-12-17 09:45 ET / 14:45 UTC) — Week 10 Day 4",
+  "push_notification": "sent — Day 51 credentials outage still blocking execution on only live Phase-D signal (AVGO) in 9+ weeks; ECB/BoE decisions today add macro risk"
 }
