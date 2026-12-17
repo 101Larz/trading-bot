@@ -3810,3 +3810,47 @@ Candidates (informational): AVGO (Sharpe 1.33), AMD (0.75), TSLA (0.44) — none
 
 **Push notification:** Suppressed — morning pre-market push already covered the Day-51 + AVGO milestone; no fresh departure to escalate. EOD owns any post-ECB macro-break push.
 
+
+### 2026-12-17 (Thursday) — End of Day **BLOCKED (Alpaca 401 Day 51, Week 10 Day 4 closes at zero)**
+
+| Field | Value |
+|-------|-------|
+| Firing time | 20:32 UTC = 15:32 ET (EOD trigger — ~28 min pre-close; post-ECB tape, pre-BoE/BoJ) |
+| Portfolio value | **UNKNOWN** — `/v2/account` returns 401 Unauthorized (re-verified at EOD under python3.13) |
+| Cash | **UNKNOWN** (last-known ≈ 76.2%, now 70 cal days / ≈1,680 h stale) |
+| Day P&L | **UNCOMPUTABLE** (no equity reading — Day 51 of outage) |
+| Day P&L % | **UNCOMPUTABLE** |
+| Trades today | 0 (pre-market NO_TRADE / AVGO deep-research pass logged; market-open, midday, EOD all blocked under 401) |
+| Trades this week (Week 10 Mon–Fri) | 0 of 4 complete sessions (Day 4 EOD closes) |
+| Trades Dec MTD | 0 (first 13 business days all zero fills) |
+| Routines blocked running total | ~157 across 51 full business days |
+| Zero-trade week streak | 9 closed (10-16 → 12-11) + Week 10 Day 1–4 all zero |
+| Last confirmed equity | $96,384.02 (Thu 2026-10-08 EOD mark — now 70 cal days / ≈1,680 h stale) |
+
+**Open positions (last-known marks from 2026-10-12 pre-market — ≈1,680 h / 70 days stale; TSLA state unverified post-2026-10-21 earnings print, 57 cal days post-print):**
+
+| Symbol | Qty | Avg Entry | Last Mark | Unreal % | Hard Stop |
+|--------|----:|----------:|----------:|---------:|----------:|
+| KLAC | 39 | $196.79 | $201.46 | +2.37% | $181.10 |
+| NVDA | 34 | $224.59 | $233.87 | +4.13% | $206.62 |
+| TSLA | 19 | $377.78 | $379.36 (pre-earnings) | +0.42% (pre-earnings) | $347.56 (state unverified post-print) |
+
+**EOD steps attempted:**
+- Step 1 (read memory/performance.md for yesterday's equity): executed — yesterday's EOD (Wed 2026-12-16) closed UNKNOWN; last confirmed equity remains $96,384.02 from 2026-10-08.
+- Step 2a (`research.py account`): FAIL — 401 Unauthorized
+- Step 2b (`research.py positions`): FAIL — 401 Unauthorized
+- Step 3 (compute Day P&L): **UNCOMPUTABLE** — no equity reading since 2026-10-08. Trades today = 0; Week 10 Mon–Thu = 0 of 4 sessions.
+- Step 4 (append EOD snapshot): executed — this block
+- Step 5 (commit/push/PR): executed below
+
+**Macro note (post-ECB):** ECB rate decision landed at 14:15 ET — bot has no live tape read under 401, so post-ECB mark-to-market on KLAC/NVDA/TSLA is unverifiable. BoJ decision overnight (Dec 18) still ahead; BoE per Thu AM schedule already landed (not re-verified here). SPY technical correction state unchanged in posture.
+
+**Blocker:** `APCA_API_KEY_ID` / `APCA_API_SECRET_KEY` continue to be rejected by `paper-api.alpaca.markets` (401 on `/v2/account` and `/v2/positions`). Rotation by the account owner (e.larsve@gmail.com) is required before any further routine can read live state or submit orders. **Day 51 of outage; Week 10 Day 4 closes at zero.**
+
+**Push notification:** Suppressed at EOD — morning pre-market push already covered the material Day-51 + AVGO Phase-D milestone signal. No material new departure since (ECB priced-in, AVGO signal unchanged, positions remain stale under 401). Friday 2026-12-18 Weekly Review owns the next operator escalation push per the standing suppression policy (10th consecutive zero-trade-week escalation if credentials do not rotate Fri).
+
+**Carry-forward to Fri 2026-12-18 (Week 10 Day 5 — Weekly Review day):**
+- Credential rotation remains the **#1 blocker** — Day 52 tomorrow at pre-market.
+- AVGO remains the carried Phase-D survivor; a fresh overnight screener run should re-score into Fri pre-market.
+- TSLA post-earnings state still unverified (58 calendar days post-print tomorrow).
+- Weekly Review (Fri 2026-12-18 17:00 ET) fires the 10th consecutive zero-trade-week escalation push if credentials do not rotate before then; Week 10 closes at zero regardless.
