@@ -3789,3 +3789,24 @@ Candidates (informational): AVGO (Sharpe 1.33), AMD (0.75), TSLA (0.44) — none
 **Decision:** NO_TRADE — same four blockers as pre-market: Alpaca 401 Day 51, AVGO RSI at ceiling with mixed MA, ECB/BoE/BoJ macro risk into a correcting SPY, position state ~70 d stale.
 
 **Push notification:** Suppressed (morning pre-market push covered the material Day-51 + AVGO milestone).
+
+### 2026-12-17 (Thursday) — Midday Scan **BLOCKED (Alpaca 401 Day 51, Week 10 Day 4)**
+
+| Field | Value |
+|-------|-------|
+| Firing time | 16:33 UTC = 11:33 ET (midday scan — 57 min early vs. 12:30 ET nominal window) |
+| Portfolio value | **UNKNOWN** — `/v2/positions` returns 401 Unauthorized (re-verified) |
+| Positions readable? | NO (401 — all midday position-management steps moot) |
+| Day P&L | **UNCOMPUTABLE** |
+| Trades today | 0 (401 blocks all order submission) |
+| Trades this week (Week 10 Mon–Thu midday) | 0 of 3 complete sessions |
+| Trades Dec MTD | 0 (13 business days zero fills) |
+| Routines blocked running total | ~156 across 51 business days (prior 155 + midday) |
+| Cut-loser step (−7%) | **BLOCKED — no position read** |
+| Tighten-stop step (+15/+20%) | **BLOCKED — no position read** |
+| Thesis-break step | **BLOCKED — no position read** |
+
+**Decision:** NO_TRADE / NO_MANAGEMENT — Alpaca 401 Day 51 blocks every midday step. No material departure from 08:46 ET market-open re-verification three hours ago.
+
+**Push notification:** Suppressed — morning pre-market push already covered the Day-51 + AVGO milestone; no fresh departure to escalate. EOD owns any post-ECB macro-break push.
+

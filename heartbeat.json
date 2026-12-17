@@ -1,22 +1,19 @@
 {
-  "last_routine": "market-open",
-  "last_run_utc": "2026-12-17T13:46:13Z",
-  "last_run_et": "2026-12-17 08:46 EST (Thursday market-open, fired 59 min pre-open)",
-  "last_run_cest": "2026-12-17 14:46 CET (Thursday)",
+  "last_routine": "midday-scan",
+  "last_run_utc": "2026-12-17T16:34:43Z",
+  "last_run_et": "2026-12-17 11:33 EST (Thursday midday scan, fired 57 min early vs. 12:30 ET nominal)",
+  "last_run_cest": "2026-12-17 17:34 CET (Thursday)",
   "status": "blocked_no_trade",
-  "routine": "Market Open Execution",
+  "routine": "Midday Scan",
   "outage_day": 51,
   "alpaca_outage_still_blocking_execution": true,
   "trades_executed": 0,
   "trades_this_week": 0,
   "week_10_day": 4,
   "zero_trade_week_streak_closed": 9,
-  "screener_top_candidates": ["AVGO"],
-  "screener_phase_d_survivors": 1,
-  "screener_note": "AVGO Phase-D signal still carried over from Wed-night screener (02:06 CEST 2026-12-16). RSI 69.5 at ceiling, MA mixed. Fresh Thu-night screener not landed before firing.",
-  "market_open_steps_status": "steps 1-2 completed (strategy/perf read, account/positions 401 re-verified). Steps 3-4 (buy rules / execute) moot under 401 — NO_TRADE for the 4th straight morning window this week.",
-  "operator_action_required": "Rotate APCA_API_KEY_ID and APCA_API_SECRET_KEY at https://app.alpaca.markets/paper/dashboard/overview and update .env. Day 51 — AVGO Phase-D window likely closing into the ECB/BoE tape today even if credentials rotate.",
-  "macro_watch": "ECB decision today 14:15 ET (+25 bp to 2.75% expected); BoE today earlier (+25 bp to 4.25% expected); BoJ tomorrow (+25 bp to 1.50% expected). SPY 6,984.58 (-1.2% Mon) in technical correction.",
+  "midday_steps_status": "steps 1-2 completed (strategy/perf read, positions 401 re-verified). Steps 3-5 (cut losers at -7%, tighten stops at +15/+20%, thesis-break check) all BLOCKED under 401 — no position read possible.",
+  "operator_action_required": "Rotate APCA_API_KEY_ID and APCA_API_SECRET_KEY at https://app.alpaca.markets/paper/dashboard/overview and update .env. Day 51 — AVGO Phase-D window likely closing into ECB tape even if credentials rotate before EOD.",
+  "macro_watch": "ECB decision at 14:15 ET today (+25 bp to 2.75% expected) — lands after midday window closes, EOD owns post-ECB mark-to-market. BoJ tomorrow (+25 bp to 1.50% expected). SPY in technical correction (last confirmed 6,984.58 Mon).",
   "last_confirmed_equity": 96384.02,
   "last_confirmed_equity_date": "2026-10-08",
   "last_known_positions": [
@@ -24,6 +21,6 @@
     {"symbol": "NVDA", "qty": 34, "avg_entry": 224.59, "last_mark": 233.87, "unreal_pct": 4.13, "hard_stop": 206.62},
     {"symbol": "TSLA", "qty": 19, "avg_entry": 377.78, "last_mark": 379.36, "unreal_pct": 0.42, "hard_stop": 347.56, "note": "state unverified post-2026-10-21 earnings, 57 cal days stale"}
   ],
-  "next_routine": "Midday Scan (Thu 2026-12-17 12:30 ET / 17:30 UTC) — Week 10 Day 4",
-  "push_notification": "suppressed — morning pre-market push already covered the Day-51 + AVGO Phase-D milestone; no material departure at market-open"
+  "next_routine": "End of Day (Thu 2026-12-17 16:15 ET / 21:15 UTC) — Week 10 Day 4",
+  "push_notification": "suppressed — morning pre-market push already covered Day-51 + AVGO milestone; no material departure at midday. EOD owns post-ECB macro-break push eligibility."
 }
