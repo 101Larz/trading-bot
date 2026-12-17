@@ -3771,3 +3771,21 @@ Candidates (informational): AVGO (Sharpe 1.33), AMD (0.75), TSLA (0.44) — none
 - AVGO remains the only Phase-D survivor from last night's screener; Thursday pre-market owes a deep-research pass (RSI 69.5 is at the top edge of the 35–70 gate; need 1:2 R/R validation before any entry even if credentials rotate).
 - TSLA post-earnings state still unverified (57 calendar days post-print tomorrow).
 - Weekly Review (Fri 2026-12-18 17:00 ET) fires 10th consecutive zero-trade-week escalation push if credentials do not rotate Thu–Fri.
+
+### 2026-12-17 (Thursday) — Market Open **BLOCKED (Alpaca 401 Day 51, Week 10 Day 4)**
+
+| Field | Value |
+|-------|-------|
+| Firing time | 13:46 UTC = 08:46 ET (market-open trigger — 59 min pre-open) |
+| Portfolio value | **UNKNOWN** — `/v2/account` returns 401 Unauthorized (re-verified) |
+| Cash | **UNKNOWN** (last-known ≈ 76.2%, now 70 cal days / ~1,680 h stale) |
+| Day P&L | **UNCOMPUTABLE** |
+| Trades today | 0 (401 blocks both sizing and submission) |
+| Trades this week (Week 10 Mon–Thu) | 0 of 3 (Day 4 of 5) |
+| Trades Dec MTD | 0 (13 business days zero fills) |
+| Routines blocked running total | ~155 across 51 business days |
+| Phase-D signal | AVGO (carried, RSI 69.5 at ceiling, MA mixed) — stale from Wed night |
+
+**Decision:** NO_TRADE — same four blockers as pre-market: Alpaca 401 Day 51, AVGO RSI at ceiling with mixed MA, ECB/BoE/BoJ macro risk into a correcting SPY, position state ~70 d stale.
+
+**Push notification:** Suppressed (morning pre-market push covered the material Day-51 + AVGO milestone).
