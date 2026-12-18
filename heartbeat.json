@@ -1,26 +1,27 @@
 {
-  "last_routine": "midday-scan",
-  "last_run_utc": "2026-12-18T16:33:00Z",
-  "last_run_et": "2026-12-18 11:33 EST (Friday midday-scan, Week 10 Day 5 — Weekly Review day)",
-  "last_run_cest": "2026-12-18 17:33 CET (Friday)",
-  "status": "blocked_no_trade_thesis_break_surfaced",
-  "routine": "Midday Scan",
+  "last_routine": "end-of-day",
+  "last_run_utc": "2026-12-18T20:32:00Z",
+  "last_run_et": "2026-12-18 15:32 EST (Friday EOD, Week 10 Day 5 — Week 10 closes at zero; Weekly Review at 17:00 ET)",
+  "last_run_cest": "2026-12-18 21:32 CET (Friday)",
+  "status": "blocked_eod_week_10_closes_at_zero_thesis_break_unmanaged",
+  "routine": "End of Day",
   "outage_day": 52,
   "alpaca_outage_still_blocking_execution": true,
   "trades_executed": 0,
   "trades_this_week": 0,
   "trades_dec_mtd": 0,
   "week_10_day": 5,
-  "week_10_day_5_closes_at": "zero fills",
-  "zero_trade_week_streak_closed": 9,
-  "zero_trade_week_streak_in_progress": "Week 10 Day 1-5 all zero; Week 10 closes at zero today",
-  "routines_blocked_running_total": 160,
-  "midday_scan_steps_status": "step 1 (read strategy+performance) done; step 2 (positions) FAIL 401; step 3 (cut -7%) BLOCKED but NVDA & KLAC both appear well past -7%; step 4 (tighten +15/+20%) BLOCKED and moot; step 5 (thesis break) EXECUTED via WebSearch — NVDA THESIS BROKEN (Huang resigned 2026-11-12); step 6 (commit/push/PR) executing.",
-  "material_thesis_break_surfaced_today": {
-    "NVDA": "Jensen Huang resigned as CEO 2026-11-12 (national-security scandal); interim CEO Colette Kress; stock fell ~19% on news; estimated price ~$189 vs $206.62 hard stop. First surfaced in midday scan 2026-12-18; missed by 36 days of prior routines.",
-    "KLAC": "Trading ~$141.74 per StockStory 2026-12-14; -28% from $196.79 entry, -22% below $181.10 hard stop. Cannot sell under 401."
+  "week_10_closes_at": "zero fills",
+  "zero_trade_week_streak_closed": 10,
+  "zero_trade_week_streak_in_progress": "closed at 10 consecutive (2026-10-16 → 2026-12-18)",
+  "routines_blocked_running_total": 161,
+  "eod_steps_status": "step 1 (read performance.md for yesterday equity) done; step 2a (/v2/account) FAIL 401; step 2b (/v2/positions) FAIL 401; step 3 (compute day P&L) UNCOMPUTABLE; step 4 (append EOD snapshot) done; step 5 (commit/push/PR) executing.",
+  "material_thesis_break_unmanaged": {
+    "NVDA": "Jensen Huang resigned as CEO 2026-11-12 (national-security scandal); interim CEO Colette Kress; stock fell ~19% on news; estimated price ~$189 vs $206.62 hard stop (~8% below). First surfaced in midday scan 2026-12-18; missed by 36 days of prior routines. Cannot sell under 401.",
+    "KLAC": "Trading ~$141.74 per StockStory 2026-12-14; -28% from $196.79 entry, -22% below $181.10 hard stop. Cannot sell under 401.",
+    "TSLA": "State unverified post-2026-10-21 earnings print, 58 cal days stale. Mid-Nov Robinhood quote ~flat vs entry."
   },
-  "operator_action_required": "URGENT — Rotate APCA_API_KEY_ID and APCA_API_SECRET_KEY at https://app.alpaca.markets/paper/dashboard/overview and update .env. Priority is now thesis-break management: NVDA and KLAC both appear past hard stops and the bot cannot touch them under 401. First action on rotation: read /v2/positions to confirm whether GTC stops auto-closed them or they're still open at deep losses.",
+  "operator_action_required": "URGENT — Rotate APCA_API_KEY_ID and APCA_API_SECRET_KEY at https://app.alpaca.markets/paper/dashboard/overview and update .env. Priority is thesis-break management: NVDA and KLAC both appear past hard stops and the bot cannot touch them under 401. First action on rotation: read /v2/positions to confirm whether GTC stops auto-closed them or they are still open at deep losses.",
   "macro_watch": "BoJ decision overnight Dec 18 landed; SPY in technical correction. ECB/BoE landed Thu.",
   "last_confirmed_equity": 96384.02,
   "last_confirmed_equity_date": "2026-10-08",
@@ -61,6 +62,14 @@
       "note": "state unverified post-2026-10-21 earnings, 58 cal days stale; mid-Nov Robinhood quote ~flat"
     }
   ],
-  "next_routine": "End of Day (Fri 2026-12-18 16:15 ET / 21:15 UTC) — Week 10 Day 5, then Weekly Review 17:00 ET",
-  "push_notification": "SENT — first surfacing of NVDA Huang resignation thesis-break and KLAC deep-below-stop state; material departure from morning Day-52 zero-trade push"
+  "weekly_closing_numbers_week_10": {
+    "window": "Mon 2026-12-14 → Fri 2026-12-18",
+    "fills": 0,
+    "routines_fired": 20,
+    "orders_submitted": 0,
+    "phase_d_survivors_during_week": "AVGO (carried Mon-Tue, RSI 69.5 at ceiling, mixed MA, never validated at deep-research under 401)",
+    "material_signals_first_surfaced": "NVDA thesis broken (Huang resignation 2026-11-12, missed 36 days); KLAC deep below hard stop"
+  },
+  "next_routine": "Weekly Review (Fri 2026-12-18 17:00 ET / 22:00 UTC) — owns 10th consecutive zero-trade-week escalation push + NVDA/KLAC thesis-break management operator ask",
+  "push_notification": "Suppressed at EOD — midday scan already pushed the material first-surfacing of NVDA Huang resignation + KLAC deep-below-stop. No new material departure since (401 unchanged, 10-week close is expected default). Weekly Review at 17:00 ET owns the next push per standing policy."
 }
