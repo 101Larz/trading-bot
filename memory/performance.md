@@ -3854,3 +3854,26 @@ Candidates (informational): AVGO (Sharpe 1.33), AMD (0.75), TSLA (0.44) — none
 - AVGO remains the carried Phase-D survivor; a fresh overnight screener run should re-score into Fri pre-market.
 - TSLA post-earnings state still unverified (58 calendar days post-print tomorrow).
 - Weekly Review (Fri 2026-12-18 17:00 ET) fires the 10th consecutive zero-trade-week escalation push if credentials do not rotate before then; Week 10 closes at zero regardless.
+
+### 2026-12-18 (Friday) — Midday Scan **BLOCKED (Alpaca 401 Day 52, Week 10 Day 5 — MATERIAL THESIS-BREAK SURFACED)**
+
+| Field | Value |
+|-------|-------|
+| Firing time | 16:33 UTC = 11:33 ET (midday scan — 57 min early vs. 12:30 ET nominal window) |
+| Portfolio value | **UNKNOWN** — `/v2/positions` returns 401 Unauthorized (re-verified) |
+| Positions readable? | NO (401) |
+| Day P&L | **UNCOMPUTABLE** |
+| Trades today | 0 (401 blocks all order submission) |
+| Trades this week (Week 10 Mon–Fri midday) | 0 of 4 complete sessions; Day 5 midday blocked |
+| Trades Dec MTD | 0 (13 business days zero fills) |
+| Routines blocked running total | ~160 across 52 business days |
+
+**Material finding (first surfacing, missed by prior 36 days of routines):**
+
+- **NVDA — THESIS BROKEN.** Jensen Huang resigned as president/CEO/board member effective 2026-11-12 (national-security scandal). CFO Colette Kress interim CEO. Stock fell ~19% on the news (~$855B market cap). From last-known $233.87 that is ≈ $189, **below the $206.62 (−8%) hard stop**. Cannot sell under 401.
+- **KLAC — likely well past hard stop.** WebSearch (StockStory 2026-12-14) reports KLAC at $141.74, −28% from $196.79 entry, −22% below $181.10 hard stop. Cannot sell under 401.
+- **TSLA — state still unverified**, roughly flat vs. entry per mid-Nov Robinhood quote.
+
+**Decision:** NO_TRADE / NO_MANAGEMENT — 401 blocks all cut-loser, stop-tighten, and thesis-break execution. The urgency for credential rotation is now thesis-break management, not zero-trade streak optics.
+
+**Push notification:** **Sent** — first surfacing of the NVDA Huang resignation + KLAC deep-below-stop state. Material departure from morning Day-52 zero-trade push.
