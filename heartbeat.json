@@ -1,10 +1,10 @@
 {
-  "last_routine": "pre-market",
-  "last_run_utc": "2026-12-18T07:02:00Z",
-  "last_run_et": "2026-12-18 02:02 EST (Friday pre-market, Week 10 Day 5 \u2014 Weekly Review day)",
-  "last_run_cest": "2026-12-18 08:02 CET (Friday)",
+  "last_routine": "market-open",
+  "last_run_utc": "2026-12-18T13:45:00Z",
+  "last_run_et": "2026-12-18 08:45 EST (Friday market-open, Week 10 Day 5 — Weekly Review day)",
+  "last_run_cest": "2026-12-18 14:45 CET (Friday)",
   "status": "blocked_no_trade",
-  "routine": "Pre-Market Research",
+  "routine": "Market Open Execution",
   "outage_day": 52,
   "alpaca_outage_still_blocking_execution": true,
   "trades_executed": 0,
@@ -14,10 +14,10 @@
   "week_10_day_5_closes_at": "zero fills",
   "zero_trade_week_streak_closed": 9,
   "zero_trade_week_streak_in_progress": "Week 10 Day 1-5 all zero; Week 10 closes at zero today",
-  "routines_blocked_running_total": 158,
-  "premarket_steps_status": "step 1 (read strategy+perf) done; steps 2a/2b (account/positions) FAIL 401; step 3 (WebSearch macro+symbols) done; step 4 (write memory/research/2026-12-18.md) done; step 5 (commit/push/PR) executing.",
-  "operator_action_required": "Rotate APCA_API_KEY_ID and APCA_API_SECRET_KEY at https://app.alpaca.markets/paper/dashboard/overview and update .env. Day 52 \u2014 Weekly Review at 17:00 ET fires 10th consecutive zero-trade-week escalation push if credentials do not rotate before then; Week 10 closes at zero regardless.",
-  "macro_watch": "BoJ decision overnight Dec 18 \u2014 +25 bp to 1.25% treated as close to a formality; Ueda press conference the driver. SPY in technical correction (last confirmed Mon). ECB/BoE landed Thu.",
+  "routines_blocked_running_total": 159,
+  "market_open_steps_status": "step 1 (read strategy+research+perf) done; steps 2a/2b (account/positions) FAIL 401; step 3-5 blocked (no sizing, no submission, no trades to log); step 6 (commit/push/PR) executing.",
+  "operator_action_required": "Rotate APCA_API_KEY_ID and APCA_API_SECRET_KEY at https://app.alpaca.markets/paper/dashboard/overview and update .env. Day 52 — Weekly Review at 17:00 ET fires 10th consecutive zero-trade-week escalation push if credentials do not rotate before then; Week 10 closes at zero regardless.",
+  "macro_watch": "BoJ decision overnight Dec 18 — +25 bp to 1.25% treated as close to a formality; Ueda press conference the driver. SPY in technical correction. ECB/BoE landed Thu.",
   "last_confirmed_equity": 96384.02,
   "last_confirmed_equity_date": "2026-10-08",
   "day_pnl_dollars": "UNCOMPUTABLE",
@@ -49,6 +49,6 @@
       "note": "state unverified post-2026-10-21 earnings, 58 cal days stale"
     }
   ],
-  "next_routine": "Market Open (Fri 2026-12-18 09:45 ET / 14:45 UTC) \u2014 Week 10 Day 5, then Weekly Review 17:00 ET",
-  "push_notification": "sent \u2014 Day 52 pre-market credentials-still-401 escalation ahead of today Weekly Review 10th-consecutive-zero-trade-week escalation"
+  "next_routine": "Midday Scan (Fri 2026-12-18 12:30 ET / 17:30 UTC) — Week 10 Day 5, then EOD 16:15 ET and Weekly Review 17:00 ET",
+  "push_notification": "suppressed — morning pre-market push covered Day-52 milestone; Weekly Review 17:00 ET owns 10th-consecutive-zero-trade-week escalation"
 }
