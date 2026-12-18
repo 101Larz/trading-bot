@@ -3877,3 +3877,59 @@ Candidates (informational): AVGO (Sharpe 1.33), AMD (0.75), TSLA (0.44) — none
 **Decision:** NO_TRADE / NO_MANAGEMENT — 401 blocks all cut-loser, stop-tighten, and thesis-break execution. The urgency for credential rotation is now thesis-break management, not zero-trade streak optics.
 
 **Push notification:** **Sent** — first surfacing of the NVDA Huang resignation + KLAC deep-below-stop state. Material departure from morning Day-52 zero-trade push.
+
+### 2026-12-18 (Friday) — End of Day **BLOCKED (Alpaca 401 Day 52, Week 10 Day 5 closes at zero — 10th consecutive zero-trade week; NVDA/KLAC thesis-break state unmanaged)**
+
+| Field | Value |
+|-------|-------|
+| Firing time | 20:32 UTC = 15:32 ET (EOD trigger — ~28 min pre-close; pre-Weekly-Review at 17:00 ET) |
+| Portfolio value | **UNKNOWN** — `/v2/account` returns 401 Unauthorized (re-verified at EOD under python3.13) |
+| Cash | **UNKNOWN** (last-known ≈ 76.2%, now 71 cal days / ≈1,704 h stale) |
+| Day P&L | **UNCOMPUTABLE** (no equity reading — Day 52 of outage) |
+| Day P&L % | **UNCOMPUTABLE** |
+| Trades today | 0 (pre-market NO_TRADE; market-open NO_TRADE; midday BLOCKED w/ thesis-break surfaced; EOD BLOCKED) |
+| Trades this week (Week 10 Mon–Fri) | **0 of 5 sessions — Week 10 closes at zero** |
+| Trades Dec MTD | 0 (14 business days zero fills) |
+| Routines blocked running total | ~161 across 52 full business days |
+| Zero-trade week streak | **10 closed (10-16 → 12-18)** |
+| Last confirmed equity | $96,384.02 (Thu 2026-10-08 EOD mark — 71 cal days / ≈1,704 h stale) |
+
+**Open positions (last-known marks from 2026-10-12 pre-market — 71 days / ≈1,704 h stale; NVDA/KLAC marks are stale AND thesis-broken per midday WebSearch; TSLA state still unverified post-2026-10-21 print, 58 cal days post-print):**
+
+| Symbol | Qty | Avg Entry | Stale Mark (10-12) | Est. Current (per WebSearch) | Hard Stop | Status |
+|--------|----:|----------:|-------------------:|-----------------------------:|----------:|:-------|
+| KLAC | 39 | $196.79 | $201.46 | ~$141.74 (StockStory 2026-12-14, −28% from entry) | $181.10 | **~22% BELOW hard stop — cannot sell under 401** |
+| NVDA | 34 | $224.59 | $233.87 | ~$189 (−19% on 2026-11-12 Huang resignation) | $206.62 | **~8% BELOW hard stop — thesis broken, cannot sell under 401** |
+| TSLA | 19 | $377.78 | $379.36 (pre-earnings) | Unverified (58 d post-print) | $347.56 | State unknown — cannot verify under 401 |
+
+**EOD steps attempted:**
+- Step 1 (read memory/performance.md for yesterday's equity): executed — yesterday's EOD (Thu 2026-12-17) closed UNKNOWN; last confirmed equity remains $96,384.02 from 2026-10-08.
+- Step 2a (`research.py account`): FAIL — 401 Unauthorized (re-verified at EOD)
+- Step 2b (`research.py positions`): FAIL — 401 Unauthorized (re-verified at EOD)
+- Step 3 (compute Day P&L): **UNCOMPUTABLE** — no equity reading since 2026-10-08. Trades today = 0; Week 10 Mon–Fri = 0 of 5 sessions (Week 10 closes at zero).
+- Step 4 (append EOD snapshot): executed — this block
+- Step 5 (commit/push/PR): executed below
+
+**Weekly closing numbers (Week 10 Mon 2026-12-14 → Fri 2026-12-18):**
+- Fills: 0 (all 5 sessions × 4 routines = 20 routine firings produced 0 orders)
+- Dec MTD fills: 0 across 14 business days
+- Zero-trade-week streak: now **10 closed consecutive weeks** (2026-10-16 → 2026-12-18)
+- Phase-D screener survivors during Week 10: AVGO (Mon–Tue carried, RSI 69.5 at ceiling, mixed MA — never validated at pre-market deep-research pass under 401)
+- Material signal first surfaced today: **NVDA thesis broken (Jensen Huang resigned 2026-11-12, missed by prior 36 days of routines); KLAC deep below hard stop**
+
+**Macro state (BoJ landed overnight Dec 18, ECB Thu, BoE Thu — all priced in; SPY in technical correction):**
+Bot has no live tape read under 401, so post-macro mark-to-market on KLAC/NVDA/TSLA remains unverifiable. Weekly Review at 17:00 ET will have the same 401 constraint.
+
+**Blocker:** `APCA_API_KEY_ID` / `APCA_API_SECRET_KEY` continue to be rejected by `paper-api.alpaca.markets` (401 on `/v2/account` and `/v2/positions`). Rotation by the account owner (e.larsve@gmail.com) at https://app.alpaca.markets/paper/dashboard/overview and update of `.env` is required before any further routine can read live state, risk-manage NVDA/KLAC thesis-break, or submit orders. **Day 52 of outage; Week 10 closes at zero.**
+
+**Push notification:** **Suppressed at EOD** — midday scan already pushed the material first-surfacing of NVDA Huang resignation + KLAC deep-below-stop. No new material departure since (401 unchanged, 10-week-zero-trade close is the expected default given no credential rotation Mon–Fri). **Weekly Review (Fri 2026-12-18 17:00 ET, ~28 min after EOD close)** owns the 10th consecutive zero-trade-week escalation push combined with the thesis-break management operator ask per standing suppression policy.
+
+**Carry-forward to Weekly Review (Fri 2026-12-18 17:00 ET):**
+- Credential rotation remains the **#1 blocker** — Day 52 complete at EOD, Week 10 closes at zero.
+- **Thesis-break management now dominates the operator ask**: NVDA (~$189 est., 8% below $206.62 hard stop) and KLAC (~$141.74 est., 22% below $181.10 hard stop) both require credential rotation to execute hard-stop exits. GTC stops may or may not have auto-closed these; cannot verify under 401.
+- TSLA post-earnings state still unverified (58 cal days post-print).
+- Weekly Review push should combine: (1) 10th consecutive zero-trade-week close, (2) NVDA + KLAC thesis-break urgent management ask, (3) first operator action on credential rotation = read `/v2/positions` to determine whether GTC stops auto-closed NVDA/KLAC or they remain open at deep losses.
+
+**Carry-forward to Mon 2026-12-21 (Week 11 Day 1):**
+- If credentials rotate over the weekend: pre-market owes a full-position reconciliation (NVDA, KLAC, TSLA actual marks, whether GTC stops fired) before any screener-based entry.
+- If credentials do not rotate: Day 53+ begins with same four blockers; thesis-break positions continue unmanaged.
