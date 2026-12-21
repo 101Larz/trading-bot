@@ -1,38 +1,20 @@
 {
-  "last_routine": "pre-market",
-  "last_run_utc": "2026-12-21T07:02:00Z",
-  "last_run_et": "2026-12-21 02:02 EST (Monday Pre-Market, Week 11 Day 1 — holiday-shortened week)",
-  "status": "blocked_premarket_week_11_day_1_alpaca_401_day_55",
-  "routine": "Pre-Market Research",
-  "outage_day": 55,
-  "alpaca_outage_still_blocking_execution": true,
-  "trades_executed": 0,
-  "trades_this_week": 0,
-  "trades_dec_mtd": 0,
-  "week_11_day": 1,
-  "zero_trade_week_streak_closed": 10,
-  "routines_blocked_running_total": 162,
-  "premarket_steps_status": "step 1 (read strategy.md + performance.md tail) done; step 2a (/v2/account) FAIL 401; step 2b (/v2/positions) FAIL 401; step 3 (WebSearch macro) done; step 4 (append memory/research/2026-12-21.md) done; step 5 (commit/push/PR #510/squash-merge) done.",
-  "holiday_shortened_week": {
-    "thu_2026_12_24": "half-day (NYSE early close 13:00 ET)",
-    "fri_2026_12_25": "closed (Christmas)"
-  },
-  "material_thesis_break_unmanaged": {
-    "NVDA": "Heartbeat claims Huang resigned 2026-11-12; Dec 4 StockStory cites a Huang interview that moved the sector — INTERNAL DATA CONFLICT. Cannot resolve under 401. Estimated ~$189 vs $206.62 hard stop regardless.",
-    "KLAC": "WebSearch ≈$141.74 (Dec 14); Dec 16 bounced ~4.6% but still ~22% below $181.10 hard stop. Dec 15 Form 144 insider sale ($110M+ pattern). Cannot sell under 401.",
-    "TSLA": "State unverified post-2026-10-21 earnings print, 61 cal days stale."
-  },
-  "operator_action_required": "URGENT — Rotate APCA_API_KEY_ID and APCA_API_SECRET_KEY at https://app.alpaca.markets/paper/dashboard/overview and update .env. First action on rotation: read /v2/positions to confirm whether GTC stops auto-closed NVDA/KLAC or they are still open at deep losses. Second action: resolve NVDA Huang data conflict (resigned Nov 12 per heartbeat vs Dec 4 interview per StockStory).",
-  "macro_watch": "SPY technical correction posture per last heartbeat; no reliable same-day Dec 21 futures quote. US dollar near 21-month high. PHLX SOX +36% YTD as of Dec 3.",
-  "last_confirmed_equity": 96384.02,
-  "last_confirmed_equity_date": "2026-10-08",
-  "day_pnl_dollars": "UNCOMPUTABLE",
-  "day_pnl_percent": "UNCOMPUTABLE",
-  "last_known_positions": [
-    {"symbol": "KLAC", "qty": 39, "avg_entry": 196.79, "websearch_mark_2026_12_14": 141.74, "unreal_pct_websearch": -27.97, "hard_stop": 181.1, "status_note": "~22% below hard stop on WebSearch estimate; cannot sell under 401"},
-    {"symbol": "NVDA", "qty": 34, "avg_entry": 224.59, "websearch_estimate": 189.44, "unreal_pct_websearch_estimate": -15.6, "hard_stop": 206.62, "thesis_status": "FLAGGED — Huang resignation claim vs Dec 4 interview; INTERNAL DATA CONFLICT", "status_note": "Estimated below hard stop; cannot sell under 401"},
-    {"symbol": "TSLA", "qty": 19, "avg_entry": 377.78, "websearch_mark_mid_nov": 379.23, "unreal_pct": 0.42, "hard_stop": 347.56, "note": "state unverified post-earnings, 61 cal days stale"}
-  ],
-  "next_routine": "Market Open (Mon 2026-12-21 09:45 ET / 14:45 UTC) — expected 401-blocked unless credentials rotated in next ~7h",
-  "push_notification": "Suppressed — Week 11 Day 1 continues the same 401 signal. Fri 12/18 Weekly Review owned the 10-week escalation push. No new material external signal. Next natural push owner: Fri 12/25 Weekly Review or first routine with a live /v2/positions read."
+  "last_routine": "market-open",
+  "last_run_utc": "2026-12-21T13:45:00Z",
+  "last_run_et": "2026-12-21 08:45 ET",
+  "week": "Week 11 Day 1 (Monday, holiday-shortened: Thu half-day, Fri 12/25 closed)",
+  "status": "BLOCKED",
+  "blocker": "Alpaca 401 Unauthorized on /v2/account and /v2/positions (Day 55 of unrotated credentials)",
+  "trades_today": 0,
+  "trades_week": 0,
+  "trades_month_mtd": 0,
+  "zero_trade_week_streak": "10 closed + Week 11 Day 1 at zero",
+  "routines_blocked_total": 163,
+  "last_confirmed_equity_usd": 96384.02,
+  "last_confirmed_equity_date": "2026-10-08 EOD",
+  "equity_staleness_days": 74,
+  "held_positions_last_known": ["KLAC 39 @ $196.79", "NVDA 34 @ $224.59", "TSLA 19 @ $377.78"],
+  "operator_action_required": "Rotate APCA_API_KEY_ID + APCA_API_SECRET_KEY at https://app.alpaca.markets/paper/dashboard/overview, update .env. First post-rotation action: read /v2/positions to see whether GTC stops auto-closed KLAC/NVDA.",
+  "push_notification_sent": false,
+  "push_suppression_reason": "Same 401 signal as pre-market 7h earlier; no new external catalyst; next natural owner is Fri 12/25 Weekly Review or first live /v2/positions read"
 }
