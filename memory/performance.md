@@ -21,6 +21,24 @@
 
 ---
 
+### 2026-12-21 (Monday) — Market-Open **BLOCKED (Alpaca 401, Day 55) — WEEK 11 DAY 1**
+
+| Field | Value |
+|-------|-------|
+| Firing time | 13:45 UTC = 08:45 ET |
+| Trades executed | 0 |
+| Cause | `/v2/account` + `/v2/positions` both return 401 Unauthorized — credentials unrotated for 55 business days |
+| BUY candidates | None — AVGO (prior Phase-D carry) fails 1:2 R/R gate per pre-market block |
+| Held positions (last-known ≈74 d stale) | KLAC 39 @ $196.79, NVDA 34 @ $224.59, TSLA 19 @ $377.78 — unmanaged under 401 |
+| Trades Week 11 so far | 0 of 3 allowed (Day 1 of 4; Thu 12/24 half-day, Fri 12/25 closed) |
+| Trades Dec MTD | 0 (14 business days all zero fills + today) |
+| Zero-trade week streak | 10 closed + Week 11 Day 1 at zero |
+| Routines blocked running total | ~163 across 55 business days (pre-market + market-open today) |
+
+Decision: **HOLD (NO_TRADE)** — identical to this morning's pre-market. Operator credential rotation remains the single blocker.
+
+---
+
 ### 2026-12-09 (Wednesday) — EOD **BLOCKED (Alpaca 401, Day 45) — WEEK 9 DAY 3**
 
 | Field | Value |
