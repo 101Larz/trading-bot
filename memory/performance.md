@@ -3951,3 +3951,45 @@ Bot has no live tape read under 401, so post-macro mark-to-market on KLAC/NVDA/T
 **Carry-forward to Mon 2026-12-21 (Week 11 Day 1):**
 - If credentials rotate over the weekend: pre-market owes a full-position reconciliation (NVDA, KLAC, TSLA actual marks, whether GTC stops fired) before any screener-based entry.
 - If credentials do not rotate: Day 53+ begins with same four blockers; thesis-break positions continue unmanaged.
+
+### 2026-12-21 (Monday) — End of Day **BLOCKED (Alpaca 401 Day 55, Week 11 Day 1 closes at zero)**
+
+| Field | Value |
+|-------|-------|
+| Firing time | 20:32 UTC = 15:32 ET (EOD trigger — ~28 min pre-close) |
+| Portfolio value | **UNKNOWN** — `/v2/account` returns 401 Unauthorized (re-verified at EOD) |
+| Cash | **UNKNOWN** (last-known ≈ 76.2%, now 74 cal days stale) |
+| Day P&L | **UNCOMPUTABLE** (no equity reading since 2026-10-08) |
+| Day P&L % | **UNCOMPUTABLE** |
+| Trades today | 0 (pre-market 07:02 UTC, market-open 13:45 UTC, midday 16:33 UTC, EOD 20:32 UTC — all NO_TRADE under 401) |
+| Trades this week (Week 11 Mon only — Day 1 of 4 sessions in holiday-shortened week: Thu half-day, Fri 12/25 closed) | 0 of 1 complete session |
+| Trades Dec MTD | 0 (15 business days zero fills) |
+| Routines blocked running total | ~165 across 55 business days |
+| Zero-trade week streak | 10 closed + Week 11 Day 1 at zero |
+| Last confirmed equity | $96,384.02 (Thu 2026-10-08 EOD — 74 cal days stale) |
+
+**Open positions (last-known marks from 2026-10-12 pre-market — 74 days stale; NVDA/KLAC thesis-break state unverifiable under 401):**
+
+| Symbol | Qty | Avg Entry | Stale Mark (10-12) | Est. Current (per prior WebSearch) | Hard Stop | Status |
+|--------|----:|----------:|-------------------:|-----------------------------------:|----------:|:-------|
+| KLAC | 39 | $196.79 | $201.46 | ~$141.74 (StockStory 2026-12-14, −28% from entry) | $181.10 | **~22% BELOW hard stop — cannot sell under 401** |
+| NVDA | 34 | $224.59 | $233.87 | ~$189 (−19% on 2026-11-12 Huang resignation) | $206.62 | **~8% BELOW hard stop — thesis broken, cannot sell under 401** |
+| TSLA | 19 | $377.78 | $379.36 (pre-earnings) | Unverified (61 cal days post-print) | $347.56 | State unknown — cannot verify under 401 |
+
+**EOD steps attempted:**
+- Step 1 (read memory/performance.md for yesterday's equity): executed — last confirmed equity remains $96,384.02 from 2026-10-08; no equity reading Fri 12-18 EOD or over the weekend.
+- Step 2a (`python scripts/research.py account`): FAIL — 401 Unauthorized (re-verified at EOD).
+- Step 2b (`python scripts/research.py positions`): FAIL — 401 Unauthorized (re-verified at EOD).
+- Step 3 (compute Day P&L / trades today / trades week): **Day P&L UNCOMPUTABLE**. Trades today = 0; Week 11 Mon = 0 of 1 (Day 1 of 4 in holiday-shortened week).
+- Step 4 (append EOD snapshot): executed — this block.
+- Step 5 (commit/push/PR): executed below (push to session branch `claude/sleepy-goldberg-ni31zv` → PR to `main` → auto-squash-merge, per environment config blocking direct `main` pushes).
+
+**Blocker:** `APCA_API_KEY_ID` / `APCA_API_SECRET_KEY` continue to be rejected by `paper-api.alpaca.markets` (401 on `/v2/account` and `/v2/positions`). Rotation by the account owner (e.larsve@gmail.com) at https://app.alpaca.markets/paper/dashboard/overview and update of `.env` is required before any further routine can read live state, risk-manage NVDA/KLAC thesis-break, or submit orders. **Day 55 of outage; Week 11 Day 1 closes at zero.**
+
+**Push notification:** **Suppressed at EOD** — fourth consecutive routine today on identical 401 signal (pre-market 07:02 UTC, market-open 13:45 UTC, midday 16:33 UTC all documented the same suppression). The 55-day unrotated-credential blocker is operator-ownership, not a market event. NVDA/KLAC thesis-break was first-surfaced in Fri 12-18 midday push; no new material departure since. Next natural push owner: Fri 12/25 Weekly Review (if credentials still unrotated) or the first routine with a live `/v2/positions` read.
+
+**Carry-forward to Tue 2026-12-22 (Week 11 Day 2):**
+- Credential rotation remains the **#1 blocker** — Day 56 at pre-market Tue AM.
+- Thesis-break management still dominates: NVDA + KLAC both deep below hard stops, unmanageable under 401.
+- Holiday-shortened week: Thu 12-24 half-day close 13:00 ET, Fri 12-25 Christmas closed. Only 3.5 remaining sessions in Week 11.
+- First post-rotation action: read `/v2/positions` to determine whether GTC stops auto-closed NVDA/KLAC or they remain open at deep losses.
