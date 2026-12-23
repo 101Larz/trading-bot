@@ -43,5 +43,7 @@
   "shadow_trades_logged_this_session": ["ARM 2026-12-23", "AVGO 2026-12-23"],
   "operator_action_required": "None mandatory. Suggested: verify no-trade is acceptable for 2026-12-24 Thu half-day; pre-market will re-screen at 09:00 ET.",
   "push_notification_sent": true,
-  "push_reason": "Credential rotation recovered the account (Day 58 outage ends) and position reconciliation surfaced -$2,076.48 realized during the outage — new signal, not the suppressed-identical 401 signal."
+  "push_reason": "Credential rotation recovered the account (Day 58 outage ends) and position reconciliation surfaced -$2,076.48 realized during the outage — new signal, not the suppressed-identical 401 signal.",
+  "pr_number": 521,
+  "pr_url": "https://github.com/101Larz/trading-bot/pull/521"
 }
