@@ -26,6 +26,7 @@ Log a row for every symbol that reached the buy checklist or was a top-3 screene
 
 | Date | Symbol | Price at decision | Blocking rule(s) | Confidence | Thesis (one sentence) | +5d price | +5d % | +10d price | +10d % | Verdict |
 |------|--------|-------------------|------------------|------------|-----------------------|-----------|-------|------------|--------|---------|
+| 2026-12-23 | ARM | $184.03 (last trade, Alpaca IEX) | #1 trend (price below MA50 $191.62); R/R 1:1.6 fails 1:2 min; thin holiday tape | MEDIUM | "ARM nightly-screen rank-1 (Sharpe +0.784, momentum +29.6%) semis-thaw continuation — but live price now below MA50." | | | | | _pending_ |
 
 ## Rule Scorecard (updated by weekly review)
 

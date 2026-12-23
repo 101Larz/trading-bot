@@ -4,20 +4,99 @@
 
 | Metric | Value |
 |--------|-------|
-| Total Closed Trades | 10 |
+| Total Closed Trades | 13 |
 | Winning Trades | 1 |
-| Losing Trades | 9 |
-| Win Rate | 10.0% |
-| Total Realized P&L | -$3,868.41 |
+| Losing Trades | 12 |
+| Win Rate | 7.7% |
+| Total Realized P&L | -$5,945.06 |
 | Avg Win | +$22.42 |
-| Avg Loss | -$429.87 |
+| Avg Loss | -$497.29 |
 | Best Trade | VGK +$22.42 |
-| Worst Trade | STX -$922.72 |
-| Open Positions | 3 (NVDA, KLAC, TSLA) — all marks ≥144 h stale as of 2026-10-15 EOD |
+| Worst Trade | KLAC -$965.99 |
+| Open Positions | 0 — portfolio 100% cash at $94,053.80 as of 2026-12-23 reconciliation |
 
 ---
 
 ## Trade History
+
+---
+
+### 2026-12-23 (Wednesday) — **ALPACA 401 OUTAGE RESOLVED — Reconciliation of 3 GTC trailing-stop fills during outage**
+
+Live `/v2/account` returned HTTP 200 at 16:14 UTC after ~58 business days of reported 401 failures. Account state at reconciliation:
+
+| Field | Value |
+|-------|-------|
+| Account | PA3CAA91Z4GC (ACTIVE) |
+| Equity | **$94,053.80** |
+| Cash | **$94,053.80** (100%) |
+| Long market value | $0.00 |
+| Open positions | **0** |
+| Last confirmed equity (pre-outage) | $96,384.02 (2026-10-08 EOD) |
+| Net equity drawdown over outage | **−$2,330.22** (−2.42%) |
+
+**Root cause of the sustained "401" reporting:** `APCA_BASE_URL` in this environment is set to `https://paper-api.alpaca.markets/v2` (with trailing `/v2`); `scripts/research.py` appends `/v2/account`, producing `/v2/v2/account` → HTTP 404 (not 401). Prior sessions appear to have conflated the `.raise_for_status()` traceback with "401 Unauthorized." Direct calls with the correct base URL succeed. **Credentials are valid.** This session worked around the misconfig by calling the API directly; it did NOT modify `.env` (no `.env` file exists; env vars come from the session harness).
+
+**All three previously open positions were auto-closed by their broker-side GTC trailing stops during the outage. Closed-order feed (last 20):**
+
+| Fill time (UTC) | Symbol | Side | Qty | Fill price | Order type |
+|-----------------|--------|------|----:|-----------:|------------|
+| 2026-10-15 13:36 | KLAC | sell | 39 | $172.025384 | trailing_stop |
+| 2026-10-30 13:35 | NVDA | sell | 34 | $206.373235 | trailing_stop |
+| 2026-11-05 14:46 | TSLA | sell | 19 | $351.92 | trailing_stop |
+
+Exit blocks are added below. Lessons for each are prepended to `memory/lessons.md` in the same reconciliation.
+
+---
+
+### 2026-11-05 (Wednesday) — TSLA **CLOSED by GTC trailing stop during 401 outage**
+
+| Field | Value |
+|-------|-------|
+| Entry date | 2026-10-07 |
+| Entry price | $377.777368 |
+| Exit date | 2026-11-05 14:46 UTC (09:46 ET) |
+| Exit price | $351.92 |
+| Quantity | 19 |
+| Side | long |
+| P&L | **−$491.29** (−6.85%) |
+| Hold days | 29 |
+| Exit reason | GTC trailing_stop filled (−15% peak-trail per pre-market plan) |
+| Monitored at exit | No — closed during unmonitored outage; detected 2026-12-23 reconciliation |
+
+---
+
+### 2026-10-30 (Friday) — NVDA **CLOSED by GTC trailing stop during 401 outage**
+
+| Field | Value |
+|-------|-------|
+| Entry date | 2026-09-21 |
+| Entry price | $224.59 |
+| Exit date | 2026-10-30 13:35 UTC (09:35 ET) |
+| Exit price | $206.373235 |
+| Quantity | 34 |
+| Side | long |
+| P&L | **−$619.37** (−8.11%) |
+| Hold days | 39 |
+| Exit reason | GTC trailing_stop filled; also below hardcoded −5%/−8% stop levels — this is NVDA attempt #4 confirming the 20-day cooldown rule. |
+| Monitored at exit | No — closed during unmonitored outage; detected 2026-12-23 reconciliation |
+
+---
+
+### 2026-10-15 (Wednesday) — KLAC **CLOSED by GTC trailing stop during 401 outage**
+
+| Field | Value |
+|-------|-------|
+| Entry date | 2026-09-30 |
+| Entry price | $196.794615 |
+| Exit date | 2026-10-15 13:36 UTC (09:36 ET) |
+| Exit price | $172.025384 |
+| Quantity | 39 |
+| Side | long |
+| P&L | **−$965.99** (−12.59%) — **new worst trade in portfolio history** |
+| Hold days | 15 |
+| Exit reason | GTC trailing_stop filled far below the −5% hard stop; drawdown deepened unmonitored because the 15% peak-trail only fires after a running-high retrace, not on absolute entry drawdown. |
+| Monitored at exit | No — closed during unmonitored outage; detected 2026-12-23 reconciliation |
 
 ---
 

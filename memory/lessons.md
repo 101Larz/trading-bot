@@ -19,6 +19,27 @@ Each lesson follows this template:
 
 ## Lessons
 
+### 2026-12-23 — KLAC: nieuw grootste verlies ooit (−$966), 15 d onbeheerd onder trailing stop in 401-outage
+**What happened:** Entry 2026-09-30, exit 2026-10-15, 39 shares @ $196.79 → $172.03. P&L: **−$965.99** (−12.59%). Hold: 15 dagen. GTC trailing_stop gevuld tijdens 58-daagse Alpaca credential outage; pas gezien bij 2026-12-23 reconciliatie.
+**What went wrong:** De trailing stop (−15% vanaf running high) is géén entry-gebaseerde hard stop; bij een trade die vanaf entry direct daalt ligt de trailing stop pas na −15% van de entry. Positiegrootte van 39 × $196.79 = $7.675 was al bij de top van de 8%-regel. Zonder live monitoring kon het verlies tot −12.6% doorlopen voordat de GTC vulde. Patroon #1 (te laat gestopt, in dit geval structureel: alleen trailing stop liep, geen entry-stop). Nieuw patroon: **geen harde entry-stop als server-side order** — alleen trailing GTC was actief.
+**Rule change or reminder:** Bij elke nieuwe entry: plaats zowel een server-side HARD STOP-LOSS (−5%) ALS de trailing stop als OCO/bracket bij Alpaca. Niet alleen de trailing GTC. Dit voorkomt dat een trade die vanaf dag 1 negatief loopt door de trailing-berekening tussen de tapstang valt.
+
+---
+
+### 2026-12-23 — NVDA #4 (reconciliatie): −$619, trailing stop raakte onder entry hard stop tijdens outage
+**What happened:** Entry 2026-09-21, exit 2026-10-30, 34 shares @ $224.59 → $206.37. P&L: **−$619.37** (−8.11%). Hold: 39 dagen. GTC trailing_stop gevuld 09:35 ET op 2026-10-30; pas gezien 2026-12-23.
+**What went wrong:** Vierde NVDA-entry sinds mei 2026 (NVDA #1 −$160, NVDA #2 −$60, NVDA #3 −$625, NVDA #4 −$619). Cumulatief NVDA-resultaat: **−$1.464 over 4 trades**. De 20-handelsdagen cooldown-regel uit lesson 2026-09-14 is in de praktijk niet actief geworden omdat de volgende NVDA-entry op 2026-09-21 reeds binnen de cooldown viel (slechts 7 handelsdagen na 2026-09-14). Patroon #7 (zelfde aandeel te vaak herproberen) — nu met harde data onderbouwd: 4/4 verliezen.
+**Rule change or reminder:** NVDA staat op een persoonlijke cooldown tot ≥ **40 handelsdagen** na deze exit (minimaal tot 2026-12-28) en vereist daarna een **duidelijk nieuwe thesis** die niet "AI chip leader" bevat — anders NO_TRADE. Overweeg bij patroon #7 een harde "3-strikes-and-out"-regel: na 3 opeenvolgende verliezen op hetzelfde ticker, permanent van de screener-universe halen tot operator het expliciet unlockt.
+
+---
+
+### 2026-12-23 — TSLA: −$491, positie werd gehouden door de 401-outage ondanks earnings-window
+**What happened:** Entry 2026-10-07, exit 2026-11-05, 19 shares @ $377.78 → $351.92. P&L: **−$491.29** (−6.85%). Hold: 29 dagen. GTC trailing_stop gevuld 09:46 ET op 2026-11-05.
+**What went wrong:** Entry 2026-10-07 was kort voor TSLA Q3 earnings (print rond 2026-10-21). De strategie-regel "Earnings in <5 trading days → exit" had rond 2026-10-14 een exit moeten forceren, maar de 401-outage begon rond die datum (Day 1 van outage valt op ca. 2026-10-14). Zonder live monitoring liep de post-earnings move onbegeleid en vulde de trailing stop uiteindelijk op 2026-11-05. Patroon #1 (te laat gestopt) + nieuw patroon: **geen pre-earnings exit-automatisering**.
+**Rule change or reminder:** Zodra een entry wordt geplaatst, bereken onmiddellijk de "earnings-exit datum" (earnings_date − 2 handelsdagen) en plaats op die dag een voorwaardelijke sell als time-based bracket, of zet hem in `heartbeat.json` onder `scheduled_exits` zodat zelfs na operator-interventie het pad traceerbaar is. Earnings-exit mag niet afhankelijk zijn van een live routine.
+
+---
+
 ### 2026-10-02 — STX: grootste verlies ooit, MEDIUM confidence, storage buiten AI-kern
 **What happened:** Entry 2026-09-24, exit 2026-10-02, 8 shares @ $918.17 → $802.83. P&L: **-$922.72**. Hold: 8 dagen. Gestopt out.
 **What went wrong:** MEDIUM confidence, thesis "Hard drive demand, AI data center storage" — generiek en zwak. STX is een legacy storage bedrijf, geen directe AI-speler. Positiegrootte van 8 shares × $918 = $7.345 is enorm voor een MEDIUM confidence trade. De stop had al op dag 2–3 getriggerd moeten zijn bij early weakness. Dit is patroon #1 (te laat gestopt) + patroon #2 (MEDIUM confidence) + patroon #4 (hoge stuksprijs).
@@ -101,8 +122,10 @@ Each lesson follows this template:
 | 6 | **Geen momentum bij entry** | NVDA #1, NVDA #2 | Eis +2% prijsbeweging in 5 dagen vóór entry |
 | 7 | **Zelfde aandeel te vaak herproberen** | NVDA: 4 entries, 3 verliezen op rij | Cooldown 20 handelsdagen na 2 opeenvolgende verliezen op zelfde aandeel |
 | 8 | **Wins te vroeg genomen** | VGK +$22 (slechts +1.7%) vs avg loss -$430 | Minimum profit target 8%, laat winnaars lopen |
+| 9 | **Geen server-side hard stop (−5%) bij entry** | KLAC −12.6%, NVDA #4 −8.1%, TSLA −6.9% — alle drie na trailing-only GTC tijdens 401-outage | Bij elke entry: OCO-bracket met hard stop + trailing, niet alleen trailing GTC |
+| 10 | **Geen pre-earnings exit-automatisering** | TSLA −$491 (entry pre-Q3, outage verhinderde routine-exit) | Earnings-exit als time-based bracket plaatsen op entry-dag, niet afhankelijk van routine |
 
-**Kernprobleem:** 8 van 10 trades waren MEDIUM confidence. De strategie zei al dat MEDIUM = NO_TRADE, maar de bot negeerde dat consequent.
+**Kernprobleem:** 8 van 10 oorspronkelijke trades waren MEDIUM confidence. De drie 2026-12-23-reconciliaties (KLAC/NVDA/TSLA) waren alle HIGH confidence met correcte setup, maar faalden omdat de risico-infrastructuur (hard stops + earnings-automatisering) alleen in-session werkte en de 58-daagse 401-outage alles onbeheerd liet lopen. Risicobeheer dat alleen in-session werkt is geen risicobeheer.
 
 ---
 
