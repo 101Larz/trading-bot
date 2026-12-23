@@ -108,5 +108,7 @@ if __name__ == "__main__":
         send_all("Test Notification", "This is a test from the trading bot notify.py script.")
     elif action == "risk":
         send_risk_alert(sys.argv[2] if len(sys.argv) > 2 else "Test risk alert")
+    elif action == "trade":
+        send_all("Trade Alert", sys.argv[2] if len(sys.argv) > 2 else "Test trade alert")
     else:
-        print("Usage: python notify.py [digest|test|risk 'message']")
+        print("Usage: python notify.py [digest|test|risk 'message'|trade 'message']")
