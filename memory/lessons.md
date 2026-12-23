@@ -19,6 +19,10 @@ Each lesson follows this template:
 
 ## Lessons
 
+### 2026-12-23 — No trades closed. First full post-recovery trading day flat at $94,053.80 across four reads; ARM still fails literal MA alignment + 1:2 R/R gate, AVGO still RSI 71.6 > 70 cap. Discipline held on a holiday-thin, post-PCE binary tape — zero trades is the correct output when zero setups clear the gates.
+
+---
+
 ### 2026-11-05 — TSLA: -$491 stop-out, re-entered post-earnings in een dalende trend tijdens 401-outage
 **What happened:** Entry 2026-10-07 @ $377.777368, exit 2026-11-05 @ $351.92 (broker GTC stop), 19 shares, P&L **-$491.29**, hold 29 kalenderdagen. Stuksprijs net onder $500 cap. Positie bestond tijdens de volledige Alpaca 401 credential-outage (2026-10-26 → 2026-12-23); de bot heeft 'm nooit live kunnen managen — de broker-stop deed het werk.
 **What went wrong:** Entry op 2026-10-07 was een her-ingang vlak voor earnings — post-earnings print op ~2026-10-21 bevestigde zwakte en de positie liep -6.85% tot aan de stop. Primair risicofactor was dat `.env` credentials op 2026-10-26 verliepen; vanaf dat moment kon de bot niets managen (geen early-weakness check, geen trailing adjustment). Patroon #1 (te laat gestopt — had op dag 3–4 geen live check kunnen draaien), nieuw patroon: **operationele single-point-of-failure** (credential expiry zonder monitoring/alerting).

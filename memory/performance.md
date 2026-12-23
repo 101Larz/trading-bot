@@ -23,6 +23,39 @@
 
 ---
 
+### 2026-12-23 (Wednesday) — End of Day **NO_TRADE day booked, flat across 4 reads**
+
+| Field | Value |
+|-------|------:|
+| Firing time | 21:15 UTC = 16:15 ET (15 min after close) |
+| `/v2/account` | **200 OK** |
+| Start-of-day equity | $94,053.80 |
+| End-of-day equity | $94,053.80 |
+| Day P&L ($) | $0.00 |
+| Day P&L (%) | 0.00% |
+| Cash | $94,053.80 (100.0%) |
+| Open positions | 0 |
+| Open orders at close | 0 (confirmed via `trade.py orders`) |
+| Trades today | 0 |
+| Trades Week 11 | 0 of 3 (Day 3 of 4; Thu 12/24 half-day, Fri 12/25 closed) |
+| Trades Dec MTD | 0 (17 business days zero fills) |
+| Zero-trade week streak | 10 closed + Week 11 Days 1-3 at zero |
+| Routines blocked running total | 171 (unchanged — this routine succeeded) |
+
+**SPY close read (21:16 UTC):** last $750.38 quote, bar-derived current $731.48, MA20 $718.07, MA50 $738.74 → above MA20, below MA50 ("mixed"), RSI-14 47.58 (neutral). Entry criterion #5 (not in confirmed downtrend) continues to pass.
+
+**Positions closed today:** none. The three outage stop-outs (KLAC 10-15, NVDA 10-30, TSLA 11-05) were already reconciled in the 11:05 ET / 12:34 ET midday blocks earlier today and already have lessons at the top of `memory/lessons.md`.
+
+**Shadow-trade review (Step 7c):** no rows are at or past +5d / +10d today — the only two rows (ARM, AVGO) are dated 2026-12-23 itself. Skipped silently per protocol.
+
+**Lessons written:** one zero-trade note added to `memory/lessons.md` (Step 7b).
+
+**Decision:** HOLD (NO_TRADE). ARM fails literal MA alignment and 1:2 R/R gate; AVGO fails RSI > 70 entry cap. No exceptional midday setup. Holiday-shortened week + post-PCE binary tape favours sitting out. Zero trades is the correct output when zero setups clear the gates.
+
+**Trades Executed:** _None — NO_TRADE._
+
+---
+
 ### 2026-12-23 (Wednesday) — Midday Scan **RECOVERED — credentials rotated, position reconciliation**
 
 | Field | Value |
