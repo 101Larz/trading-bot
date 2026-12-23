@@ -1,15 +1,15 @@
 {
   "last_routine": "midday-scan",
-  "last_run_utc": "2026-12-23T16:05:00Z",
-  "last_run_et": "2026-12-23 11:05 ET",
-  "last_run_cest": "2026-12-23 17:05 CET",
+  "last_run_utc": "2026-12-23T17:34:00Z",
+  "last_run_et": "2026-12-23 12:34 ET",
+  "last_run_cest": "2026-12-23 18:34 CET",
   "status": "success",
   "routine": "Midday Scan",
   "week": "Week 11 Day 3 (Wednesday, holiday-shortened: Thu 12/24 half-day, Fri 12/25 closed)",
-  "prior_routine": "market-open",
-  "prior_routine_utc": "2026-12-23T13:45:00Z",
-  "alpaca_status": "200 OK — credentials rotated, Day 58 outage ends between 13:45 and 16:05 UTC",
-  "script_fix_applied": "APCA_BASE_URL trailing '/v2' strip added to scripts/research.py, scripts/trade.py, scripts/market_data.py",
+  "prior_routine": "midday-scan (11:05 ET recovery read)",
+  "prior_routine_utc": "2026-12-23T16:05:00Z",
+  "alpaca_status": "200 OK — credentials healthy (Day 58 outage ended earlier today)",
+  "script_fix_applied": "APCA_BASE_URL trailing '/v2' strip (research.py, trade.py, market_data.py)",
   "portfolio_value_usd": 94053.8,
   "cash_usd": 94053.8,
   "cash_pct": 100.0,
@@ -27,6 +27,12 @@
   "trades_month_mtd": 0,
   "zero_trade_week_streak": "10 closed + Week 11 Days 1-3 at zero",
   "routines_blocked_total": 171,
+  "spy_snapshot_utc": "2026-12-23T17:34:47Z",
+  "spy_last_price": 730.6,
+  "spy_ma20": 718.07,
+  "spy_ma50": 738.74,
+  "spy_trend": "mixed",
+  "spy_rsi_14": 47.58,
   "outage_reconciliation": {
     "closed_during_outage": [
       {"symbol": "KLAC", "qty": 39, "entry": 196.79, "exit": 172.025384, "pnl_usd": -965.82, "exit_date": "2026-10-15"},
@@ -39,11 +45,9 @@
     "last_confirmed_equity_before_outage_usd": 96384.02,
     "last_confirmed_equity_before_outage_date": "2026-10-08 EOD"
   },
-  "lessons_written_this_session": ["KLAC 2026-10-15", "NVDA 2026-10-30", "TSLA 2026-11-05"],
-  "shadow_trades_logged_this_session": ["ARM 2026-12-23", "AVGO 2026-12-23"],
-  "operator_action_required": "None mandatory. Suggested: verify no-trade is acceptable for 2026-12-24 Thu half-day; pre-market will re-screen at 09:00 ET.",
+  "lessons_written_this_session": [],
+  "shadow_trades_logged_this_session": [],
+  "operator_action_required": "None. Thu 2026-12-24 half-day; pre-market will re-screen at 09:00 ET.",
   "push_notification_sent": true,
-  "push_reason": "Credential rotation recovered the account (Day 58 outage ends) and position reconciliation surfaced -$2,076.48 realized during the outage — new signal, not the suppressed-identical 401 signal.",
-  "pr_number": 521,
-  "pr_url": "https://github.com/101Larz/trading-bot/pull/521"
+  "push_reason": "Mandatory one-line summary per CLAUDE.md Run Footer (routine success, no new material signal)."
 }
