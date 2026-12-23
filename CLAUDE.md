@@ -201,8 +201,11 @@ Before you finish ANY routine, after updating `heartbeat.json`:
    `python scripts/notify.py summary "<Routine name>: <decision>, positions <N>, equity $<X>, blocked: <yes/no>"`
 2. **If any step was BLOCKED, failed, or could not run** (Alpaca 401 or any other error, missing data, failed push or merge), also send:
    `python scripts/notify.py fail "<Routine name>: <which step failed and why>"`
-3. **Never suppress an alert because it repeats.** The same problem on day 2, day 20 or day 58 is still sent every single run. Silence is only allowed when nothing is wrong.
-4. `scripts/notify.py` logs every message to `memory/notifications.jsonl`. Commit that file with the rest of your work. An independent reviewer checks it against what you decided.
+3. **Pre-Market and Nightly Screener only: send the research.** Write 5 to 8 short lines (candidates, decision, main reason, biggest macro risk, anything blocked) and send them with a link to the full write-up:
+   `python scripts/notify.py research "<Routine name>" "<5-8 line summary>" "memory/research/YYYY-MM-DD.md"`
+   (use the path of the file where you wrote your research block; it must exist on main once your PR is merged).
+4. **Never suppress an alert because it repeats.** The same problem on day 2, day 20 or day 58 is still sent every single run. Silence is only allowed when nothing is wrong.
+5. `scripts/notify.py` logs every message to `memory/notifications.jsonl`. Commit that file with the rest of your work. An independent reviewer checks it against what you decided.
 
 ---
 
