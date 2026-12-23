@@ -83,6 +83,21 @@ If no positions were closed today, still write a one-line note at the top of les
 
 This keeps the log continuous and forces daily reflection.
 
+### 7c — Review shadow trades (trades we did NOT take)
+
+Open `memory/shadow-trades.md`. For every row in the Shadow Log whose +5d or +10d column is still empty and whose decision date is now ≥5 (or ≥10) trading days ago:
+
+1. Get the current price: `python scripts/market_data.py quote [SYMBOL]` (use closing price if after hours).
+2. Fill in the +5d / +10d price and % change vs "price at decision".
+3. Once +10d is filled (or +5d if the move is already decisive), write the **Verdict** (GOOD PASS / NEUTRAL / MISSED WIN / LUCKY PASS — definitions in the file).
+4. For every **MISSED WIN** or **LUCKY PASS**, add a lesson block at the top of `memory/lessons.md` using the heading `### YYYY-MM-DD — [SYMBOL] (niet genomen): [één zin]`, with:
+   - **What happened:** date of decision, price then, price now, % move, blocking rule.
+   - **Was the pass right?** Judge the *decision at the time*, not the outcome. A good decision can have a bad outcome.
+   - **Rule change or reminder:** only propose a rule change if the same rule has now blocked ≥3 MISSED WINs (check the Rule Scorecard). Otherwise write "no change — single observation". Never loosen a rule on one miss.
+5. Skip silently if there are no rows due. If Alpaca returns 401, record "shadow review skipped (401)" in the journal.
+
+Do not enter new trades because of a missed win. Shadow review feeds tomorrow's rules, not today's orders.
+
 ## Step 8 — Send Daily Digest
 
 Run: `python scripts/notify.py digest`

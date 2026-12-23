@@ -121,6 +121,12 @@ This is not optional. A session that closes a trade without writing a lesson has
 
 ---
 
+### Learning From Trades Not Taken (mandatory)
+
+Every NO_TRADE candidate is logged in `memory/shadow-trades.md` and reviewed after 5 and 10 trading days (end-of-day Step 7c). The weekly review keeps a per-rule scorecard. A rule is only reviewed for loosening after ≥3 missed winners blocked by that same rule, and only the operator may change it. One missed winner is never a reason to bend a rule.
+
+---
+
 ## Order Execution Rules
 
 - **Always use limit orders.** Never place market orders.

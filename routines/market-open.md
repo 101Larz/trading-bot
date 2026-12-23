@@ -102,6 +102,8 @@ If exit triggered:
 For every symbol reviewed where you decided NO_TRADE, write one line in the journal:
 `- [SYMBOL]: NO_TRADE — [reason in one sentence]`
 
+**Also log it as a shadow trade (mandatory):** for every symbol that reached the buy checklist or was a top-3 screener candidate and was NOT bought, append one row to the Shadow Log table in `memory/shadow-trades.md` (date, symbol, price at decision, exact blocking rule number, confidence, one-sentence thesis). Leave the +5d/+10d columns empty — end-of-day Step 7c fills them in later. This is how the bot learns from trades it did not take.
+
 ## Step 7 — Post-Trade State
 
 After all orders are placed:

@@ -106,6 +106,22 @@ Each lesson follows this template:
 
 ---
 
+## Niet-genomen trades — Protocol (leren van wat we NIET deden)
+
+De bot leert ook van trades die hij niet nam. Elke NO_TRADE kandidaat komt in `memory/shadow-trades.md`; na 5 en 10 handelsdagen wordt de uitkomst ingevuld (end-of-day Step 7c) en een verdict geschreven.
+
+Regels:
+- Beoordeel de **beslissing op dat moment**, niet de uitkomst. Een goede pass kan achteraf een gemiste winst lijken.
+- Eén gemiste winst is ruis. Pas een regel pas aan als dezelfde regel **≥3 gemiste winsten** veroorzaakte (zie Rule Scorecard). Dan schrijft de bot een **voorstel** onder "Rule review proposals" — de operator beslist.
+- Een GOOD PASS is ook een les: noteer welke regel ons beschermde, zodat we weten welke regels hun geld waard zijn.
+- Nooit een trade nemen *omdat* we een winst misten. Dat is revenge trading.
+
+### Rule review proposals
+
+(Leeg. De weekly review voegt hier voorstellen toe wanneer een regel ≥3 gemiste winsten heeft.)
+
+---
+
 ## Recurring Reminders
 
 - Always check `heartbeat.json` before trading. If the last routine failed, investigate first.

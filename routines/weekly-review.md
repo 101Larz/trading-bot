@@ -59,6 +59,16 @@ Answer these questions:
 
 If any **rule changes** are warranted, update `memory/strategy.md` with the change and the reasoning.
 
+## Step 5B — Shadow Trade Scorecard (trades we did NOT take)
+
+Open `memory/shadow-trades.md`. Count, per blocking rule, how many trades it blocked and how many were GOOD PASS vs MISSED WIN. Update the **Rule Scorecard** table.
+
+Then answer in the weekly journal:
+1. Which rule saved us the most (most GOOD PASS)?
+2. Which rule cost us the most (most MISSED WIN, with average missed %)?
+3. Is any rule at ≥3 MISSED WINs with consistent pattern? If yes, write a **proposal** (not a change) in `memory/lessons.md` under "Rule review proposals" and push-notify the operator. The operator decides; the bot never loosens a rule by itself.
+4. Compare: average loss of trades we took vs. average gain of trades we skipped. If we skip more than we take AND skipped trades win more often than taken trades, flag it.
+
 ## Step 6 — Update Performance Log
 
 Open `memory/performance.md` and update the Summary Statistics table with the latest cumulative numbers.
