@@ -32,6 +32,18 @@ Run: `python scripts/research.py positions`
 
 Record the portfolio value, cash balance, and all open positions in the journal's Portfolio Status section.
 
+## Step 3A — Reconcile Positions With performance.md (Mandatory)
+
+Compare the live positions from Step 3 with every trade in `memory/performance.md` that is still marked open.
+
+For each open entry that is **missing from the live positions** (closed while no routine was watching, e.g. by the GTC trailing stop or a hard stop during a 401 outage):
+1. Find the fill: closed orders / account activities for that symbol (Alpaca `/v2/orders?status=closed` or `/v2/account/activities/FILL`). Take the exit date, exit price, quantity.
+2. Add the full Exit block to `memory/performance.md` (exit price, P&L, hold days, reason: "closed by stop while unmonitored").
+3. Write a lesson block at the top of the Lessons section in `memory/lessons.md` (format in end-of-day.md Step 7a), including: which pattern from the Patroonanalyse table repeated and why the position was not managed earlier (e.g. thesis break unnoticed during outage).
+4. Mention the reconciliation in today's journal.
+
+If nothing is missing, write "Reconciliation: all open entries match live positions" in the journal. If Alpaca returns 401, skip this step and record that it could not run.
+
 ## Step 3B — Read Nightly Screener Results
 
 The full 95-ticker Markov + momentum + technical screen runs at 02:00 CEST each weekday night as a separate routine (`routines/nightly-screener.md`). Pre-market reads the saved output instead of re-running the screen.
