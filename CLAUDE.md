@@ -77,9 +77,14 @@ These rules are **hardcoded**. No trade may bypass them.
 
 ## Git Workflow (Non-Negotiable)
 
-- **Always work on the `main` branch.** Do not switch to or develop on any other branch.
-- **Never create new branches.** All work happens directly on `main`.
-- **Always push to `origin main`.** Every commit goes directly to `main` via `git push origin main`.
+- **`main` is the only source of truth.** Every routine starts by reading `main`, so work that never reaches `main` is lost to the next run (this is how lessons went missing before).
+- Always work on `main` when you are allowed to push to it: `git pull --rebase origin main && git push origin main`.
+- Cloud sessions are often started on an auto-created `claude/*` branch and cannot push to `main` directly. In that case, at the end of EVERY routine:
+  1. `git fetch origin main && git merge origin/main`. On a conflict in `heartbeat.json` keep your (newest) version; for `memory/*.md` keep both sides.
+  2. Push your branch and open a PR into `main` with the REST API: `gh api repos/101Larz/trading-bot/pulls -f title='<routine + date>' -f head='<branch>' -f base=main -f body='<short summary>'`.
+  3. **Merge it immediately**: `gh api -X PUT repos/101Larz/trading-bot/pulls/<number>/merge -f merge_method=merge`.
+  4. If the merge fails, write `merge_failed: <reason>` into `heartbeat.json` and run `python scripts/notify.py risk "PR <number> could not be merged: <reason>"`. Do not leave the PR open silently.
+- Never create extra branches yourself beyond the one your session started on.
 
 ---
 
