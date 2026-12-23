@@ -193,6 +193,19 @@ Routines are scheduled cloud agents. Each reads its prompt from `routines/`.
 
 ---
 
+## Run Footer (every routine, no exceptions)
+
+Before you finish ANY routine, after updating `heartbeat.json`:
+
+1. **Always send a one-line summary** so the operator can see that the run happened:
+   `python scripts/notify.py summary "<Routine name>: <decision>, positions <N>, equity $<X>, blocked: <yes/no>"`
+2. **If any step was BLOCKED, failed, or could not run** (Alpaca 401 or any other error, missing data, failed push or merge), also send:
+   `python scripts/notify.py fail "<Routine name>: <which step failed and why>"`
+3. **Never suppress an alert because it repeats.** The same problem on day 2, day 20 or day 58 is still sent every single run. Silence is only allowed when nothing is wrong.
+4. `scripts/notify.py` logs every message to `memory/notifications.jsonl`. Commit that file with the rest of your work. An independent reviewer checks it against what you decided.
+
+---
+
 ## Session Startup Checklist
 
 At the start of every session:
