@@ -102,3 +102,12 @@ Update `heartbeat.json`:
 - daily_pnl: [current daily P&L]
 
 **Midday scan complete. Next: End-of-Day routine at 4:15 PM ET.**
+
+## Step 8 — One-Time Slack Test
+
+If the file `memory/slack-test-done` does NOT exist:
+1. Run: `python scripts/notify.py test`
+2. Create `memory/slack-test-done` containing today's date and whether the command printed "Slack message sent" or not.
+3. Commit and push it with the rest of the work (see Git Workflow in CLAUDE.md).
+
+If the file already exists, skip this step. Never repeat the test.
