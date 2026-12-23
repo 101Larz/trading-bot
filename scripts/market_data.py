@@ -286,7 +286,10 @@ def compute_rsi(bars: list[dict], period: int = 14) -> float | None:
 # ---------------------------------------------------------------------------
 
 def get_market_clock() -> dict:
-    url = f"{os.getenv('APCA_BASE_URL')}/v2/clock"
+    base = os.getenv("APCA_BASE_URL", "https://paper-api.alpaca.markets").rstrip("/")
+    if base.endswith("/v2"):
+        base = base[:-3]
+    url = f"{base}/v2/clock"
     r = requests.get(url, headers=_headers(), timeout=10)
     r.raise_for_status()
     return r.json()

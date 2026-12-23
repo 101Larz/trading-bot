@@ -26,6 +26,8 @@ Log a row for every symbol that reached the buy checklist or was a top-3 screene
 
 | Date | Symbol | Price at decision | Blocking rule(s) | Confidence | Thesis (one sentence) | +5d price | +5d % | +10d price | +10d % | Verdict |
 |------|--------|-------------------|------------------|------------|-----------------------|-----------|-------|------------|--------|---------|
+| 2026-12-23 | ARM | screener carry (no live quote read) | #1 trend (literal "Price > MA20 AND Price > MA50" fails — MA alignment "mixed"); R/R gate (1:1.6 < 1:2 min) | HIGH on screener Sharpe (+0.784), setup | Sole Phase-D survivor on nightly Markov+momentum+technical screen; semis sector thaw | | | | | |
+| 2026-12-23 | AVGO | screener carry (no live quote read) | #2 momentum (RSI-14 = 71.6 > 70 entry cap) | — | Phase B+C pass as semi-with-AI exposure; fails entry overbought cap | | | | | |
 
 ## Rule Scorecard (updated by weekly review)
 
