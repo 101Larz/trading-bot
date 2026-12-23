@@ -32,7 +32,9 @@ JOURNAL_DIR  = ROOT / "journal"
 
 ALPACA_KEY    = os.getenv("APCA_API_KEY_ID", "")
 ALPACA_SECRET = os.getenv("APCA_API_SECRET_KEY", "")
-BROKER_BASE   = os.getenv("APCA_BASE_URL", "https://paper-api.alpaca.markets")
+BROKER_BASE   = os.getenv("APCA_BASE_URL", "https://paper-api.alpaca.markets").strip().rstrip("/")
+if BROKER_BASE.endswith("/v2"):          # paths below already start with /v2
+    BROKER_BASE = BROKER_BASE[:-3]
 PAPER_MODE    = os.getenv("PAPER_MODE", "true").lower() == "true"
 
 
@@ -57,7 +59,12 @@ def _alpaca(path: str, base: str = None) -> dict | list:
 def get_account() -> dict:
     raw = _alpaca("/v2/account")
     if "error" in raw:
-        return raw
+        # Never crash the pages: return zeros plus the error so templates can show a banner.
+        return {
+            "portfolio_value": 0.0, "cash": 0.0, "buying_power": 0.0, "equity": 0.0,
+            "long_market_value": 0.0, "status": "ERROR", "paper_mode": PAPER_MODE,
+            "error": raw["error"],
+        }
     return {
         "portfolio_value": float(raw.get("portfolio_value", 0)),
         "cash":            float(raw.get("cash", 0)),
@@ -459,7 +466,7 @@ def build_overview_data() -> dict:
 @app.route("/")
 def overview():
     data = build_overview_data()
-    return render_template("overview.html", **data)
+    return render_template("overview.html", alpaca_error=data["account"].get("error"), **data)
 
 
 @app.route("/positions")
@@ -475,6 +482,7 @@ def positions_page():
         positions=positions,
         account=account,
         clock=clock,
+        alpaca_error=account.get("error"),
         last_updated=datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
     )
 

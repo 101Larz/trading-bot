@@ -73,6 +73,13 @@
   </header>
 
   <div class="page-body">
+    {% if alpaca_error %}
+    <div style="background:#5b1d1d;color:#ffd9d9;border:1px solid #a33;border-radius:8px;padding:12px 16px;margin-bottom:16px;">
+      <strong>&#9888; No connection to Alpaca.</strong> The numbers below are zero and positions are unknown, not empty.
+      Check APCA_API_KEY_ID, APCA_API_SECRET_KEY and APCA_BASE_URL on Render.
+      <div style="opacity:.8;font-size:.85em;margin-top:4px;">{{ alpaca_error }}</div>
+    </div>
+    {% endif %}
     {% block content %}{% endblock %}
   </div>
 </main>
