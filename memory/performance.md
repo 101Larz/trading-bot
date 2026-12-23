@@ -4035,3 +4035,32 @@ Bot has no live tape read under 401, so post-macro mark-to-market on KLAC/NVDA/T
 - Thesis-break management still dominates: NVDA + KLAC both deep below hard stops, unmanageable under 401.
 - Holiday-shortened week ahead: Thu 12-24 half-day close 13:00 ET, Fri 12-25 Christmas closed. Only 2.5 remaining sessions in Week 11.
 - First post-rotation action: read `/v2/positions` to determine whether GTC stops auto-closed NVDA/KLAC or they remain open at deep losses.
+
+### 2026-12-23 (Wednesday) — Market-Open Execution **BLOCKED (Alpaca 401 Day 58, Week 11 Day 3)**
+
+| Field | Value |
+|-------|-------|
+| Firing time | 13:45 UTC = 08:45 ET (15 min pre-open) |
+| Portfolio value | **UNKNOWN** — `/v2/account` 401 Unauthorized (re-verified) |
+| Cash | **UNKNOWN** (last-known ≈76.2%, now 76 cal days stale) |
+| Day P&L | **UNCOMPUTABLE** |
+| Trades today | 0 (pre-market 07:02 UTC blocked; market-open 13:45 UTC blocked) |
+| Trades Week 11 | 0 of 2 complete sessions (Day 3 of 4) |
+| Trades Dec MTD | 0 (16 business days zero fills) |
+| Routines blocked running total | ~171 across 58 business days |
+| Last confirmed equity | $96,384.02 (Thu 2026-10-08 EOD — 76 cal days stale) |
+
+**Market-open steps attempted:**
+- Step 1 (read memory): `strategy.md` ✓, `performance.md` tail ✓, today's pre-market research block ✓. Note: task prompt asks for `memory/RESEARCH-LOG.md`, but strategy.md §"Research Log File Structure" deprecates that path in favour of `memory/research/YYYY-MM-DD.md`. Read today's dated file instead.
+- Step 2a (`python scripts/research.py account`): **FAIL — 401 Unauthorized** (re-verified at 13:45 UTC).
+- Step 2b (`python scripts/research.py positions`): **FAIL — 401 Unauthorized** (re-verified at 13:45 UTC).
+- Step 3 (buy rules): **CANNOT RUN** — no equity read → sizing (8% formula), 20%-of-equity cap, and sector-concentration check all uncomputable.
+- Step 4 (execute trades): **SKIPPED**. Pre-market Phase-D screener survivor ARM fails literal MA alignment gate AND 1:2 R/R minimum; AVGO fails RSI 71.6 > 70 entry cap. No catalyst in today's RESEARCH-LOG justifies an entry; 8:30 ET PCE + GDP prints add holiday-tape volatility risk.
+- Step 5 (log trades): N/A — no trades.
+- Step 6 (commit/push/PR): executed below (push to session branch `claude/sweet-shannon-nm80uz` → PR to `main` → auto-squash-merge, per environment config blocking direct `main` pushes).
+
+**Blocker:** `APCA_API_KEY_ID` / `APCA_API_SECRET_KEY` continue to be rejected by `paper-api.alpaca.markets` (401 on `/v2/account` and `/v2/positions`). Rotation by the account owner (e.larsve@gmail.com) at https://app.alpaca.markets/paper/dashboard/overview and update of `.env` is required before any further routine can read live state, risk-manage NVDA/KLAC thesis-break, or submit orders. **Day 58 of outage; Week 11 Day 3 market-open closes at zero.**
+
+**Push notification:** **Suppressed at market-open** — identical 401 signal to today's pre-market and the ~170 prior routines. Next natural push owner: Fri 2026-12-25 Weekly Review (closed-market owner) or the first routine with a live `/v2/positions` read.
+
+**Decision:** **NO_TRADE** (see research log for full rationale).

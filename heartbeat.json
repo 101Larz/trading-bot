@@ -1,13 +1,13 @@
 {
-  "last_routine": "pre-market",
-  "last_run_utc": "2026-12-23T07:02:00Z",
-  "last_run_et": "2026-12-23 02:02 ET",
-  "last_run_cest": "2026-12-23 08:02 CET",
+  "last_routine": "market-open",
+  "last_run_utc": "2026-12-23T13:45:00Z",
+  "last_run_et": "2026-12-23 08:45 ET",
+  "last_run_cest": "2026-12-23 14:45 CET",
   "status": "blocked",
-  "routine": "Pre-Market Research",
+  "routine": "Market Open Execution",
   "week": "Week 11 Day 3 (Wednesday, holiday-shortened: Thu 12/24 half-day, Fri 12/25 closed)",
-  "prior_routine": "end-of-day",
-  "prior_routine_utc": "2026-12-22T20:32:00Z",
+  "prior_routine": "pre-market",
+  "prior_routine_utc": "2026-12-23T07:02:00Z",
   "screener_run_date": "2026-12-22",
   "screener_top_tickers": ["ARM"],
   "screener_phase_d_survivors": 1,
@@ -16,7 +16,7 @@
   "trades_week": 0,
   "trades_month_mtd": 0,
   "zero_trade_week_streak": "10 closed + Week 11 Days 1–3 at zero",
-  "routines_blocked_total": 170,
+  "routines_blocked_total": 171,
   "last_confirmed_equity_usd": 96384.02,
   "last_confirmed_equity_date": "2026-10-08 EOD",
   "equity_staleness_days": 76,
@@ -28,5 +28,5 @@
   "pr_number": null,
   "pr_url": null,
   "push_notification_sent": false,
-  "push_suppression_reason": "Day 58 Alpaca 401 — identical signal to the prior ~170 routines; weekly review on Fri 12/25 owns the next operator escalation per standing suppression policy."
+  "push_suppression_reason": "Day 58 Alpaca 401 — identical signal to today's pre-market and the prior ~170 routines; weekly review on Fri 12/25 owns the next operator escalation per standing suppression policy."
 }
