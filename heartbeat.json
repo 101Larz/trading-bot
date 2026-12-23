@@ -25,8 +25,8 @@
   "held_positions_last_known": ["KLAC 39 @ $196.79", "NVDA 34 @ $224.59", "TSLA 19 @ $377.78"],
   "thesis_break_unmanaged": ["NVDA (~8% below $206.62 hard stop on last known mark, Huang data-conflict unresolved)", "KLAC (~22% below $181.10 hard stop on last known mark)"],
   "operator_action_required": "Rotate APCA_API_KEY_ID + APCA_API_SECRET_KEY at https://app.alpaca.markets/paper/dashboard/overview, update .env. First post-rotation action: read /v2/positions to see whether GTC stops auto-closed KLAC/NVDA.",
-  "pr_number": null,
-  "pr_url": null,
+  "pr_number": 519,
+  "pr_url": "https://github.com/101Larz/trading-bot/pull/519",
   "push_notification_sent": false,
   "push_suppression_reason": "Day 58 Alpaca 401 — identical signal to the prior ~170 routines; weekly review on Fri 12/25 owns the next operator escalation per standing suppression policy."
 }
