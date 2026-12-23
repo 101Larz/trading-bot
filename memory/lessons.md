@@ -19,6 +19,27 @@ Each lesson follows this template:
 
 ## Lessons
 
+### 2026-11-05 — TSLA: -$491 stop-out, re-entered post-earnings in een dalende trend tijdens 401-outage
+**What happened:** Entry 2026-10-07 @ $377.777368, exit 2026-11-05 @ $351.92 (broker GTC stop), 19 shares, P&L **-$491.29**, hold 29 kalenderdagen. Stuksprijs net onder $500 cap. Positie bestond tijdens de volledige Alpaca 401 credential-outage (2026-10-26 → 2026-12-23); de bot heeft 'm nooit live kunnen managen — de broker-stop deed het werk.
+**What went wrong:** Entry op 2026-10-07 was een her-ingang vlak voor earnings — post-earnings print op ~2026-10-21 bevestigde zwakte en de positie liep -6.85% tot aan de stop. Primair risicofactor was dat `.env` credentials op 2026-10-26 verliepen; vanaf dat moment kon de bot niets managen (geen early-weakness check, geen trailing adjustment). Patroon #1 (te laat gestopt — had op dag 3–4 geen live check kunnen draaien), nieuw patroon: **operationele single-point-of-failure** (credential expiry zonder monitoring/alerting).
+**Rule change or reminder:** Monitor Alpaca credential-expiry status als een eerste-klas routine-output. Als `/v2/account` 401 teruggeeft, triggert een **push-notificatie binnen 1 handelsdag** naar operator — niet onderdrukken onder "identiek signaal" policy wanneer open posities bestaan. Een stille outage met open posities is per definitie risico, geen routine.
+
+---
+
+### 2026-10-30 — NVDA: -$619 stop-out tijdens 401-outage, hard stop deed wat de bot niet kon
+**What happened:** Entry 2026-09-08 @ $224.59 (NVDA #3), exit 2026-10-30 @ $206.373235 (broker GTC hard stop fired op ~$206.62 niveau), 34 shares, P&L **-$619.37**, hold 52 kalenderdagen. Grootste NVDA-verlies van de vier entries; patroon #7 (hetzelfde aandeel te vaak proberen) bevestigd — NVDA realized P&L over 4 entries: -$160 + -$60 + -$625 + -$619 = **-$1,464** totaal.
+**What went wrong:** NVDA #3 lesson (2026-09-14) stelde al een 20-handelsdagen cooldown na twee opeenvolgende verliezen op zelfde aandeel. Die cooldown is nog nooit toegepast omdat de credential-outage alle nieuwe entries blokkeerde. De stop firing op 10-30 betekent dat de positie van 9-14 (laatste genoteerde exit) niet dezelfde is — dit was een **vierde** NVDA-entry die nergens gelogd staat in lessons.md. OF de 9-14 lesson beschrijft de verkeerde positie en NVDA-#3 bleef al die tijd open. Reconciliatie-check op volgende sessie: match entry-order van 2026-09-08 tegen performance.md trade history.
+**Rule change or reminder:** De 20-dag cooldown op hetzelfde aandeel moet **hardcoded** in `scripts/risk.py` zitten, niet alleen in strategy.md. Een regel die alleen in markdown bestaat, wordt een keer per sessie genegeerd — een regel in de risk-gate kan niet bypass'd worden.
+
+---
+
+### 2026-10-15 — KLAC: -$965 stop-out tijdens 401-outage, grootste verlies van de buitenlandse outage
+**What happened:** Entry (datum onbekend uit live orders, performance.md noemt entry $196.79) → exit 2026-10-15 13:36 UTC @ $172.025384 (broker GTC stop), 39 shares, P&L **-$965.82**, verlies -12.58% (voorbij de 8% hard stop — broker trailing fire?). KLAC was gesignaleerd met Form-144 "aggressive pattern of management monetization" op Dec-15 in de pre-market research van 12-23 — dat signaal kwam *nadat* de positie al gesloten was, maar het bevestigt dat de semi-equipment thesis op KLAC fragiel was.
+**What went wrong:** Positie ging -12.58% onderuit — dat is **voorbij** de strategie-hard-stop van -8%. Dat betekent ofwel (a) de broker GTC stop stond op een lagere trail-band, of (b) de stop fired bij een gap-down onder stop-price (typisch bij semi-equipment op FY-Q1 guide-miss nieuws). Hoe dan ook: zonder live monitoring kan de bot niet reageren op intraday-verslechtering. Patroon #1 (te laat gestopt) en nieuw patroon: **stop-slippage > 3% voorbij hard stop zonder live monitoring**.
+**Rule change or reminder:** GTC stop-loss orders moeten gecontroleerd worden op *hoe strak* ze staan — niet alleen op aanwezigheid. Elke sessie leest `GET /v2/orders?status=open` en logt voor elke positie: `(stop_price, current_price, buffer_pct)`. Als buffer < 2% intraday → verplaats de stop dichter bij de spotprijs (break-even of trailing). Zonder die dagelijkse check doet een GTC stop precies wat hier gebeurde: te wijd staan en te laat vullen.
+
+---
+
 ### 2026-10-02 — STX: grootste verlies ooit, MEDIUM confidence, storage buiten AI-kern
 **What happened:** Entry 2026-09-24, exit 2026-10-02, 8 shares @ $918.17 → $802.83. P&L: **-$922.72**. Hold: 8 dagen. Gestopt out.
 **What went wrong:** MEDIUM confidence, thesis "Hard drive demand, AI data center storage" — generiek en zwak. STX is een legacy storage bedrijf, geen directe AI-speler. Positiegrootte van 8 shares × $918 = $7.345 is enorm voor een MEDIUM confidence trade. De stop had al op dag 2–3 getriggerd moeten zijn bij early weakness. Dit is patroon #1 (te laat gestopt) + patroon #2 (MEDIUM confidence) + patroon #4 (hoge stuksprijs).

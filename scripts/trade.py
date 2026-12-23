@@ -16,7 +16,9 @@ load_dotenv()
 
 ALPACA_KEY = os.getenv("APCA_API_KEY_ID")
 ALPACA_SECRET = os.getenv("APCA_API_SECRET_KEY")
-BROKER_BASE = os.getenv("APCA_BASE_URL", "https://paper-api.alpaca.markets")
+BROKER_BASE = os.getenv("APCA_BASE_URL", "https://paper-api.alpaca.markets").rstrip("/")
+if BROKER_BASE.endswith("/v2"):
+    BROKER_BASE = BROKER_BASE[:-3]
 PAPER_MODE = os.getenv("PAPER_MODE", "true").lower() == "true"
 
 

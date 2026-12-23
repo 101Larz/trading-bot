@@ -4,20 +4,61 @@
 
 | Metric | Value |
 |--------|-------|
-| Total Closed Trades | 10 |
+| Total Closed Trades | 13 |
 | Winning Trades | 1 |
-| Losing Trades | 9 |
-| Win Rate | 10.0% |
-| Total Realized P&L | -$3,868.41 |
+| Losing Trades | 12 |
+| Win Rate | 7.7% |
+| Total Realized P&L | -$5,944.89 |
 | Avg Win | +$22.42 |
-| Avg Loss | -$429.87 |
+| Avg Loss | -$497.28 |
 | Best Trade | VGK +$22.42 |
-| Worst Trade | STX -$922.72 |
-| Open Positions | 3 (NVDA, KLAC, TSLA) — all marks ≥144 h stale as of 2026-10-15 EOD |
+| Worst Trade | KLAC -$965.82 (stop-out during 401 outage, 2026-10-15) |
+| Open Positions | **0** (reconciled 2026-12-23 midday — all three prior positions auto-closed by broker GTC stops during 401 outage) |
+| Cash | $94,053.80 (100.0%) |
+| Last Live Equity Read | $94,053.80 @ 2026-12-23 16:05 UTC |
 
 ---
 
 ## Trade History
+
+---
+
+### 2026-12-23 (Wednesday) — Midday Scan **RECOVERED — credentials rotated, position reconciliation**
+
+| Field | Value |
+|-------|------:|
+| Firing time | 16:03 UTC = 11:03 ET |
+| `/v2/account` | **200 OK** — Alpaca credentials rotated by operator sometime in the 13:45–16:05 UTC window |
+| Portfolio value (live) | **$94,053.80** |
+| Cash | $94,053.80 (100.0%) |
+| Open positions (live) | **0** |
+| Day P&L ($) | $0.00 |
+| Day P&L (%) | 0.00% |
+| Trades executed today | 0 (NO_TRADE — no setup, holiday tape) |
+| Trades Week 11 | 0 of 3 (Day 3 of 4; Thu half-day, Fri closed) |
+| Trades Dec MTD | 0 (17 business days zero fills) |
+| Routines blocked running total | 171 (unchanged — this routine succeeded, did not block) |
+| Realized P&L during 401 outage | **-$2,076.48** (KLAC -$965.82, NVDA -$619.37, TSLA -$491.29) |
+| Equity drawdown during outage | -$2,330.22 / -2.42% (fee/slippage drift explains the -$253.74 delta vs sum of exits) |
+
+**Reconciled broker fills (since 2026-10-01, filled, nested):**
+
+| Fill time (UTC) | Symbol | Side | Qty | Price | Realized P&L | Notes |
+|-----------------|--------|------|----:|------:|-------------:|-------|
+| 2026-10-02 13:32 | STX | sell | 8 | $802.8275 | -$922.72 | Already in history |
+| 2026-10-06 16:39 | SNDK | sell | 4 | $1,672.29 | -$530.28 | Already in history |
+| 2026-10-07 13:51 | TSLA | buy | 19 | $377.777368 | — | Entry fill, matches performance.md last-known entry |
+| 2026-10-15 13:36 | **KLAC** | sell | 39 | $172.025384 | **-$965.82** | GTC stop-out, -12.58% (beyond -8% hard stop) |
+| 2026-10-30 13:35 | **NVDA** | sell | 34 | $206.373235 | **-$619.37** | GTC stop-out, -8.11% (~hard stop $206.62) |
+| 2026-11-05 14:46 | **TSLA** | sell | 19 | $351.92 | **-$491.29** | GTC stop-out, -6.85% |
+
+**Lessons written for all three stop-outs** — see `memory/lessons.md` (KLAC, NVDA, TSLA blocks at top of Lessons section).
+
+**Decision:** HOLD (NO_TRADE). 0 open positions, 100% cash. Pre-market screener survivor (ARM) still fails Phase-D literal MA alignment and 1:2 R/R; AVGO fails RSI > 70 cap. No exceptional midday setup. Holiday-shortened week + post-PCE binary tape favours sitting out.
+
+**Push notification:** **SENT** — credential rotation + outage-exit reconciliation is new signal, not the suppressed-identical 401 signal.
+
+**Trades executed:** _None — NO_TRADE._
 
 ---
 
