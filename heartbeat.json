@@ -1,14 +1,14 @@
 {
-  "last_routine": "market-open",
-  "last_run_utc": "2026-12-24T14:46:00Z",
-  "last_run_et": "2026-12-24 09:46 ET",
-  "last_run_cest": "2026-12-24 15:46 CET",
+  "last_routine": "midday-scan",
+  "last_run_utc": "2026-12-24T17:34:00Z",
+  "last_run_et": "2026-12-24 12:34 ET",
+  "last_run_cest": "2026-12-24 18:34 CET",
   "status": "success",
-  "routine": "Market Open Execution",
-  "session_id": "session_01WQwb7QuKZg1jsgaX97ekkj",
+  "routine": "Midday Scan",
+  "session_id": "session_01WQwb7Rn9jpdKkR7LT4tp8T",
   "week": "Week 11 Day 4 (Thursday, holiday-shortened half-day — early close 13:00 ET; Fri 12/25 full close)",
-  "prior_routine": "pre-market",
-  "prior_routine_utc": "2026-12-24T14:05:00Z",
+  "prior_routine": "market-open",
+  "prior_routine_utc": "2026-12-24T14:46:00Z",
   "alpaca_status": "200 OK (/v2/account)",
   "portfolio_value_usd": 94053.8,
   "cash_usd": 94053.8,
@@ -16,7 +16,7 @@
   "buying_power_usd": 376215.2,
   "equity_usd": 94053.8,
   "last_equity_usd": 94053.8,
-  "balance_asof": "2026-12-24 14:46 UTC (live /v2/account)",
+  "balance_asof": "2026-12-24 17:34 UTC (live /v2/account)",
   "day_pnl_usd": 0.0,
   "day_pnl_pct": 0.0,
   "open_positions_count": 0,
@@ -27,21 +27,22 @@
   "positions_count": 0,
   "trades_week": 0,
   "trades_month_mtd": 0,
-  "zero_trade_week_streak": "10 closed + Week 11 Days 1-4 at zero (Thursday 2026-12-24 market-open booked NO_TRADE)",
+  "zero_trade_week_streak": "10 closed + Week 11 Days 1-4 at zero (Thursday 2026-12-24 midday-scan booked NO_TRADE)",
   "routines_blocked_total": 171,
   "screener_run_date": "2026-12-24",
   "screener_phase_d_survivors": 2,
   "screener_candidates": ["TSLA", "GE"],
   "screener_data_errors": ["MMC"],
-  "spy_snapshot_utc": "2026-12-24T14:46:32Z",
-  "spy_last_price": 738.45,
+  "spy_snapshot_utc": "2026-12-24T17:34:26Z",
+  "spy_last_price": 739.79,
   "spy_bar_current": 734.44,
   "spy_ma20": 719.4,
   "spy_ma50": 736.98,
   "spy_trend": "mixed",
   "spy_rsi_14": 48.98,
+  "spy_change_vs_open_pct": 0.18,
   "decision": "HOLD (NO_TRADE)",
-  "decision_reason": "Re-evaluated both screener survivors under updated strategy (commit 4a21a84: 5% stop x 10% target => 1:2 R/R gate reachable). R/R now PASSES for both. New blockers: TSLA fails routine Step 4 #2 (RSI 38.34 < 40 floor); GE fails routine Step 4 #3 (48h negative catalysts: GE9X engine redesign 12/21 + DZ Bank Sell 12/22 + further downgrade 12/23 persist). Holiday-thin half-day tape reinforces sit-out.",
+  "decision_reason": "Midday inherits market-open NO_TRADE. Zero open positions (Step 3 N/A), zero open orders (Step 5 N/A). Daily loss limit not breached (P&L $0.00). Market pulse unchanged — SPY +0.18% vs. open, still 'mixed' on MA20/MA50. Both screener survivors (TSLA RSI<40, GE 48h catalysts) remain blocked; no 'exceptional' catalyst to justify midday entry. ~25 min left to 13:00 ET early close.",
   "tsla_snapshot": {
     "ask": 395.47,
     "bid": 395.22,
@@ -53,7 +54,7 @@
     "mom_1m_pct": 2.2,
     "earnings_next": "~2027-01-27 (21 TD out)",
     "rr_ratio": "1:2.00 (passes)",
-    "blocking_rules": ["routine Step 4 #2 RSI 38.34 < 40 floor"]
+    "blocking_rules": ["routine Step 4 #2 RSI 38.34 < 40 floor (unchanged at midday)"]
   },
   "ge_snapshot": {
     "ask": 358.54,
@@ -66,7 +67,7 @@
     "mom_1m_pct": 10.8,
     "earnings_next": "~2027-01-19/20 (16 TD out)",
     "rr_ratio": "1:2.00 (passes)",
-    "blocking_rules": ["routine Step 4 #3 (48h catalysts: GE9X engine redesign 12/21 + DZ Bank Sell 12/22 + downgrade 12/23)"]
+    "blocking_rules": ["routine Step 4 #3 (48h catalysts: GE9X engine redesign 12/21 + DZ Bank Sell 12/22 + downgrade 12/23) — unchanged at midday"]
   },
   "outage_reconciliation": {
     "closed_during_outage": [
@@ -81,10 +82,10 @@
     "last_confirmed_equity_before_outage_date": "2026-10-08 EOD",
     "reconciliation_confirmed_date": "2026-12-23 midday"
   },
-  "lessons_written_this_session": ["2026-12-24 market-open — strategy target bump to 10% works; R/R gate now passes, blockers shifted to RSI-floor (TSLA) and 48h-catalyst (GE)"],
-  "shadow_trades_logged_this_session": ["TSLA (routine RSI floor)", "GE (routine #3 48h catalysts)"],
-  "shadow_trades_review_this_session": "2026-12-23 rows (ARM, AVGO) still 1 TD old — no +5d/+10d review due; end-of-day's job",
-  "operator_action_required": "None. Midday scan 12:30 ET inherits HOLD/NO_TRADE posture; half-day early close at 13:00 ET limits remaining windows.",
+  "lessons_written_this_session": [],
+  "shadow_trades_logged_this_session": [],
+  "shadow_trades_review_this_session": "2026-12-24 TSLA/GE rows still 0 TD old (same day); 2026-12-23 rows (ARM, AVGO) still 1 TD old — no +5d/+10d review due; end-of-day's job",
+  "operator_action_required": "None. Half-day early close 13:00 ET (~25 min from midday fire); no further routines today (end-of-day scheduled 16:15 ET but market will be closed; Friday 2026-12-25 full close).",
   "push_notification_sent": true,
   "push_reason": "Run Footer section 1 (mandatory one-line summary)."
 }
