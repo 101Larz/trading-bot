@@ -19,6 +19,8 @@ Each lesson follows this template:
 
 ## Lessons
 
+### 2026-12-24 — NO_TRADE pre-market. Two Phase-D survivors (TSLA Sharpe +0.654, GE +0.648) both fail the 1:2 R/R gate at default 5% stop × 8% minimum target → 1:1.60. GE additionally fails criterion #4 on a 48h negative-catalyst cluster (GE9X engine redesign 12/21 + DZ Bank Sell 12/22 + further downgrade 12/23) despite Korean Air $36B order on 12/19. This is the **third consecutive session** blocked primarily by the R/R Minimum gate (ARM 12/23 carry, TSLA + GE 12/24). Pattern: the gate as currently calibrated (fixed 8% minimum target, 5% stop) blocks every default-sized entry; a tighter stop (<4%) or a thesis-driven higher structural target is required. Not a rule to loosen on one miss — tracking for weekly review per shadow-trade protocol.
+
 ### 2026-12-23 — No trades closed. First full post-recovery trading day flat at $94,053.80 across four reads; ARM still fails literal MA alignment + 1:2 R/R gate, AVGO still RSI 71.6 > 70 cap. Discipline held on a holiday-thin, post-PCE binary tape — zero trades is the correct output when zero setups clear the gates.
 
 ---
