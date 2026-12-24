@@ -8,7 +8,7 @@
 | Winning Trades | 1 |
 | Losing Trades | 12 |
 | Win Rate | 7.7% |
-| Total Realized P&L | -$5,944.89 |
+| Total Realized P&L | -$5,943.89 |
 | Avg Win | +$22.42 |
 | Avg Loss | -$497.28 |
 | Best Trade | VGK +$22.42 |
@@ -559,6 +559,51 @@ Decision: **HOLD (NO_TRADE)** — identical to this morning's pre-market. Operat
 | Stop Loss | $844.72 |
 | Confidence | MEDIUM |
 | Thesis | Hard drive demand, AI data center storage |
+
+---
+
+### Trade Exit 2026-10-15
+
+| Field | Value |
+|-------|-------|
+| Symbol | KLAC |
+| Side | SELL |
+| Shares | 39 |
+| Avg Entry Price | $196.79 |
+| Avg Exit Price | $172.03 |
+| Realized P&L | -$965.82 |
+| Hold Days | 15 |
+| Exit Reason | GTC stop-out during Alpaca 401 outage (reconciled 2026-12-23) |
+
+---
+
+### Trade Exit 2026-10-30
+
+| Field | Value |
+|-------|-------|
+| Symbol | NVDA |
+| Side | SELL |
+| Shares | 34 |
+| Avg Entry Price | $224.59 |
+| Avg Exit Price | $206.37 |
+| Realized P&L | -$619.37 |
+| Hold Days | 39 |
+| Exit Reason | GTC stop-out during Alpaca 401 outage (reconciled 2026-12-23) |
+
+---
+
+### Trade Exit 2026-11-05
+
+| Field | Value |
+|-------|-------|
+| Symbol | TSLA |
+| Side | SELL |
+| Shares | 19 |
+| Avg Entry Price | $377.78 |
+| Avg Exit Price | $351.92 |
+| Realized P&L | -$491.29 |
+| Hold Days | 29 |
+| Exit Reason | GTC stop-out during Alpaca 401 outage (reconciled 2026-12-23) |
 
 ---
 
