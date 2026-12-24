@@ -99,16 +99,21 @@ def send_all(subject: str, body: str, kind: str = "info"):
 
 
 def send_daily_digest(journal_date: str | None = None):
-    """Read today's journal and blast it to all channels."""
-    date = journal_date or datetime.utcnow().strftime("%Y-%m-%d")
-    journal_path = Path(__file__).parent.parent / "journal" / f"{date}.md"
+    """Send today's journal (or, if missing, today's research log) to all channels."""
+    date = journal_date or datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    root = Path(__file__).parent.parent
+    journal_path = root / "journal" / f"{date}.md"
+    research_path = root / "memory" / "research" / f"{date}.md"
 
-    if not journal_path.exists():
-        send_all(f"Trading Agent — No Journal for {date}", "No journal file found for today.")
-        return
-
-    body = journal_path.read_text(encoding="utf-8")
-    send_all(f"Trading Agent Daily Digest — {date}", body)
+    if journal_path.exists():
+        send_all(f"Trading Agent Daily Digest — {date}", journal_path.read_text(encoding="utf-8"))
+    elif research_path.exists():
+        send_all(
+            f"Trading Agent Daily Digest — {date} (no journal, research log instead)",
+            research_path.read_text(encoding="utf-8"),
+        )
+    else:
+        send_failure(f"Daily digest {date}: neither journal/{date}.md nor memory/research/{date}.md exists.")
 
 
 def send_trade_alert(symbol: str, side: str, qty: float, price: float, reasoning: str):

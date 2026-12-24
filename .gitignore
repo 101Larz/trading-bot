@@ -16,8 +16,8 @@ build/
 .pytest_cache/
 .mypy_cache/
 
-# Logs & journals (optional — remove if you want journals in git)
-journal/*.md
+# Journals are committed on purpose: routines run in throw-away cloud sessions,
+# so anything not in git is lost (this is why the journal was always empty).
 
 # OS
 .DS_Store
