@@ -72,7 +72,7 @@
 | Zero-trade week streak | 10 closed + Week 11 Days 1-3 at zero |
 | Routines blocked running total | 171 (unchanged — this routine succeeded) |
 
-**SPY close read (21:16 UTC):** last $750.38 quote, bar-derived current $731.48, MA20 $718.07, MA50 $738.74 → above MA20, below MA50 ("mixed"), RSI-14 47.58 (neutral). Entry criterion #5 (not in confirmed downtrend) continues to pass.
+**SPY close read (21:16 UTC):** last $750.38 quote (stale: bid/ask was $706.60 / $750.38, so ignore it), bar-derived current $731.48, MA20 $718.07, MA50 $738.74 → above MA20, below MA50 ("mixed"), RSI-14 47.58 (neutral). Entry criterion #5 (not in confirmed downtrend) continues to pass.
 
 **Positions closed today:** none. The three outage stop-outs (KLAC 10-15, NVDA 10-30, TSLA 11-05) were already reconciled in the 11:05 ET / 12:34 ET midday blocks earlier today and already have lessons at the top of `memory/lessons.md`.
 
