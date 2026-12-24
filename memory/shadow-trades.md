@@ -28,6 +28,8 @@ Log a row for every symbol that reached the buy checklist or was a top-3 screene
 |------|--------|-------------------|------------------|------------|-----------------------|-----------|-------|------------|--------|---------|
 | 2026-12-23 | ARM | screener carry (no live quote read) | #1 trend (literal "Price > MA20 AND Price > MA50" fails — MA alignment "mixed"); R/R gate (1:1.6 < 1:2 min) | HIGH on screener Sharpe (+0.784), setup | Sole Phase-D survivor on nightly Markov+momentum+technical screen; semis sector thaw | | | | | |
 | 2026-12-23 | AVGO | screener carry (no live quote read) | #2 momentum (RSI-14 = 71.6 > 70 entry cap) | — | Phase B+C pass as semi-with-AI exposure; fails entry overbought cap | | | | | |
+| 2026-12-24 | TSLA | $411.15 (ask; bar $394.02) | Risk/Reward Min gate (1:1.60 < 1:2 min at 5% stop × 8% target) | HIGH on screener Sharpe (+0.654), Phase A–D clean | AI/autonomy momentum + FSD EU rollout + RSI 38 oversold bounce on bullish Markov Bull regime | | | | | |
+| 2026-12-24 | GE | $374.81 (ask; bar $356.07) | Risk/Reward Min gate (1:1.60) + Entry criterion #4 (48h catalysts: GE9X engine redesign 12/21 + DZ Bank Sell 12/22 + further downgrade 12/23) | HIGH on screener Sharpe (+0.648), Phase A–D clean | Aerospace order flow (Korean Air $36B 12/19, Eva Airways $239M 12/23) + bullish MA alignment on Industrials sector thaw | | | | | |
 
 ## Rule Scorecard (updated by weekly review)
 
