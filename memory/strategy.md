@@ -103,7 +103,7 @@ The screener re-runs every session — check today's `memory/research/YYYY-MM-DD
 
 Every trade must have a planned risk/reward of at least **1:2** before entry:
 - Calculate max loss: entry price × stop% × shares
-- Calculate target gain: entry price × 8% × shares (minimum target)
+- Calculate target gain: entry price × 10% × shares (minimum target; 10% target ÷ 5% stop = 1:2)
 - If target gain < 2× max loss → NO_TRADE
 
 This filters out setups where the potential win is too small relative to the risk taken.

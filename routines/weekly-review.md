@@ -25,7 +25,7 @@ Run: `python scripts/research.py positions`
 For each open position:
 - How long has it been held?
 - Is the thesis still intact?
-- Is it approaching a profit target (up ≥15%) or stop-loss (down ≥8%)?
+- Is it approaching a profit target (up ≥15%) or stop-loss (down ≥5%)?
 - Any weekend risk (earnings Monday AM, geopolitical events)?
 
 Flag any positions to close **before the weekend** if weekend risk is high. Execute if warranted.

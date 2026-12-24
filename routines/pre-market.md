@@ -105,7 +105,7 @@ If fewer than 3 candidates survive after earnings + RSI gates, note **NO_TRADE**
 
 ## Step 4 — Check Stop-Losses on Open Positions
 
-For each open position, check if it is down ≥8% from entry price. If so, flag it in the journal with: "⚠️ STOP-LOSS CANDIDATE: [SYMBOL] — down [X]% from entry."
+For each open position, check if it is down ≥5% from entry price. If so, flag it in the journal with: "⚠️ STOP-LOSS CANDIDATE: [SYMBOL] — down [X]% from entry."
 
 Do not close positions yet — execution happens in the market-open routine.
 

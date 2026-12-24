@@ -66,7 +66,7 @@ These rules are **hardcoded**. No trade may bypass them.
 |------|-------|
 | Max single-position size | 8% of portfolio value |
 | Max total exposure | 80% of portfolio value (keep ≥20% cash) |
-| Stop-loss per position | 8% below entry |
+| Stop-loss per position | 5% below entry (matches memory/strategy.md) |
 | Daily loss limit | 3% of portfolio value — halt all trading if breached |
 | Order type | Limit orders only (within 0.25% of ask for buys) |
 | Market hours | 9:30 AM – 4:00 PM ET weekdays only |
