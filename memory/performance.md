@@ -23,6 +23,36 @@
 
 ---
 
+### 2026-12-24 (Thursday) — Market-Open **NO_TRADE, blockers shifted off R/R gate**
+
+| Field | Value |
+|-------|------:|
+| Firing time | 14:46 UTC = 09:46 ET |
+| `/v2/account` | **200 OK** |
+| Portfolio value (live) | $94,053.80 |
+| Cash | $94,053.80 (100.0%) |
+| Open positions | 0 |
+| Open orders | 0 |
+| Day P&L | $0.00 (0.00%) |
+| Trades executed today | 0 (NO_TRADE — signal-quality gates) |
+| Trades Week 11 | 0 of 3 (Day 4 of 4; half-day; Fri closed) |
+| Trades Dec MTD | 0 (18 business days zero fills) |
+| Zero-trade week streak | 10 closed + Week 11 Days 1-4 at zero |
+| Routines blocked running total | 171 (unchanged — this routine succeeded) |
+
+**Strategy update applied:** commit `4a21a84` (merged between pre-market 09:05 ET and market-open 09:46 ET) raised the minimum profit target to 10%; with the 5% hard stop, the 1:2 R/R gate is now reachable at default position sizing. Re-ran both screener survivors with live 09:46 ET quotes:
+
+- **TSLA** ask $395.47, 11 shares @ limit $396.46, 5% stop $375.70, 10% target $435.02 → max loss $217.51, target gain $435.02, **R/R = 1 : 2.00 (passes)**. Blocked by routine Step 4 #2 — RSI 38.34 is 1.66 points below the 40 floor.
+- **GE** ask $358.54, 13 shares @ limit $359.44, 5% stop $340.61, 10% target $394.39 → max loss $233.05, target gain $466.10, **R/R = 1 : 2.00 (passes)**. Blocked by routine Step 4 #3 — 48h negative-catalyst cluster persists (GE9X engine redesign 12/21 + DZ Bank Sell 12/22 + further downgrade 12/23).
+
+**Pattern note:** three prior sessions (ARM 12/23 carry, TSLA + GE 12/24 pre-market) were blocked primarily by an unreachable R/R gate (8% target × 5% stop = 1:1.60). The strategy change moved the blocker off R/R and back to signal-quality gates (RSI floor and 48h catalyst). Behaving as designed.
+
+**Decision:** HOLD (NO_TRADE). No fills.
+
+**Trades Executed:** _None — NO_TRADE._
+
+---
+
 ### 2026-12-23 (Wednesday) — End of Day **NO_TRADE day booked, flat across 4 reads**
 
 | Field | Value |

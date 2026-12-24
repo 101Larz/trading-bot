@@ -30,6 +30,8 @@ Log a row for every symbol that reached the buy checklist or was a top-3 screene
 | 2026-12-23 | AVGO | screener carry (no live quote read) | #2 momentum (RSI-14 = 71.6 > 70 entry cap) | — | Phase B+C pass as semi-with-AI exposure; fails entry overbought cap | | | | | |
 | 2026-12-24 | TSLA | $411.15 (ask; bar $394.02) | Risk/Reward Min gate (1:1.60 < 1:2 min at 5% stop × 8% target) | HIGH on screener Sharpe (+0.654), Phase A–D clean | AI/autonomy momentum + FSD EU rollout + RSI 38 oversold bounce on bullish Markov Bull regime | | | | | |
 | 2026-12-24 | GE | $374.81 (ask; bar $356.07) | Risk/Reward Min gate (1:1.60) + Entry criterion #4 (48h catalysts: GE9X engine redesign 12/21 + DZ Bank Sell 12/22 + further downgrade 12/23) | HIGH on screener Sharpe (+0.648), Phase A–D clean | Aerospace order flow (Korean Air $36B 12/19, Eva Airways $239M 12/23) + bullish MA alignment on Industrials sector thaw | | | | | |
+| 2026-12-24 | TSLA | $395.47 (ask; bar $394.02) at 09:46 ET market-open | Market-open routine Step 4 #2 (RSI 38.34 < 40 floor). R/R gate now PASSES under updated strategy (5% stop × 10% target = 1:2.00) — blocker shifted vs pre-market. | HIGH on screener Sharpe (+0.654) | AI/autonomy momentum + FSD EU rollout; bullish MA alignment; +8.38% 5-day; earnings 21 TD out | | | | | |
+| 2026-12-24 | GE | $358.54 (ask; bar $356.07) at 09:46 ET market-open | Market-open routine Step 4 #3 (48h negative catalysts persist: GE9X redesign 12/21 + DZ Bank Sell 12/22 + further downgrade 12/23). R/R gate now PASSES under updated strategy. | HIGH on screener Sharpe (+0.648) | Aerospace order flow (Korean Air $36B 12/19, Eva Airways $239M 12/23) + bullish MA alignment on Industrials | | | | | |
 
 ## Rule Scorecard (updated by weekly review)
 
