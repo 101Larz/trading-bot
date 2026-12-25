@@ -1,14 +1,15 @@
 {
-  "last_routine": "pre-market",
-  "last_run_utc": "2026-12-25T14:03:46Z",
-  "last_run_et": "2026-12-25 09:03 ET",
-  "last_run_cet": "2026-12-25 15:03 CET",
-  "status": "success",
-  "routine": "Pre-Market Research",
-  "session_id": "session_01WQwb7Sribo9RtrWBwbDVTQ",
-  "week": "Week 11 Day 5 (Friday, Christmas Day, US full close — pre-market fired on schedule; no trading possible today)",
-  "prior_routine": "nightly-screener",
-  "prior_routine_utc": "2026-12-25T00:06:32Z",
+  "last_routine": "market-open",
+  "last_run_utc": "2026-12-25T14:45:00Z",
+  "last_run_et": "2026-12-25 09:45 ET",
+  "last_run_cet": "2026-12-25 15:45 CET",
+  "status": "skipped",
+  "status_reason": "US markets fully closed for Christmas Day; routine stops at Step 1 per market-open.md spec.",
+  "routine": "Market Open Execution",
+  "session_id": "session_01WQwb7TGcHEPTeNb41frD9f",
+  "week": "Week 11 Day 5 (Friday, Christmas Day, US full close — market-open fired on schedule; no trading possible today)",
+  "prior_routine": "pre-market",
+  "prior_routine_utc": "2026-12-25T14:03:46Z",
   "alpaca_status": "200 OK",
   "portfolio_value_usd": 94053.8,
   "cash_usd": 94053.8,
@@ -16,7 +17,7 @@
   "buying_power_usd": 376215.2,
   "equity_usd": 94053.8,
   "last_equity_usd": 94053.8,
-  "balance_asof": "2026-12-25 14:03 UTC",
+  "balance_asof": "2026-12-25 14:45 UTC",
   "day_pnl_usd": 0.0,
   "day_pnl_pct": 0.0,
   "open_positions_count": 0,
@@ -28,19 +29,20 @@
   "positions_closed_today": 0,
   "trades_week": 0,
   "trades_month_mtd": 0,
-  "zero_trade_week_streak": "10 closed + Week 11 Days 1-5 at zero (12/25 is full-close holiday; pre-market still ran per cron, no trades possible)",
+  "zero_trade_week_streak": "10 closed + Week 11 Days 1-5 at zero (12/25 is full-close holiday; market-open ran per cron, stopped at Step 1)",
   "routines_blocked_total": 171,
   "daily_loss_limit_pct": -3.0,
   "daily_loss_limit_usd": -2821.61,
   "daily_loss_limit_breached": false,
   "us_market_status_today": "FULL CLOSE — Christmas Day. No trading.",
+  "market_open_check": "Market is closed (python scripts/trade.py open)",
   "screener_run_date": "2026-12-25",
   "screener_phase_b_survivors": 2,
   "screener_phase_c_survivors": 2,
   "screener_phase_d_survivors": 2,
   "screener_candidates": ["GE", "GOOGL"],
   "screener_data_errors": ["MMC"],
-  "next_session": "Monday 2026-12-28 09:00 ET pre-market",
+  "next_session": "Monday 2026-12-28 09:00 ET pre-market (next market-open routine fires Monday 09:45 ET)",
   "monday_trade_prep": {
     "GE": {
       "rank": 1,
@@ -118,11 +120,9 @@
     "rows_at_5d": 0,
     "rows_at_10d": 0,
     "verdicts_written": 0,
-    "notes": "Pre-market does not add shadow rows (that is market-open Step 6's job). ARM/AVGO (2026-12-23) at 2 calendar days, TSLA/GE (2026-12-24) at 1 calendar day. Reviews not yet due; next review window is end-of-day 2026-12-30 for ARM/AVGO (+5d)."
+    "notes": "Market-open on a full-close holiday does not add shadow rows (Step 6 requires live candidate evaluation, which requires an open market). ARM/AVGO (2026-12-23) at 2 calendar days, TSLA/GE (2026-12-24) at 1 calendar day. Reviews not yet due; next review window is end-of-day 2026-12-30 for ARM/AVGO (+5d)."
   },
-  "lessons_written_this_session": [
-    "2026-12-25 pre-market process note appended to top of memory/lessons.md: Christmas full-close pre-market fired on schedule, Alpaca 200 OK, no trades possible, Monday prep complete (GE #1, GOOGL #2 — both pass R/R gate; GOOGL MA20<MA50 strict stack blocker and Rule #10 thesis gate carried to Monday)"
-  ],
+  "lessons_written_this_session": [],
   "shadow_trades_logged_this_session": [],
   "outage_reconciliation": {
     "status": "closed 2026-12-23 midday; carrying-forward reconciliation record only",
@@ -138,7 +138,7 @@
     "last_confirmed_equity_before_outage_date": "2026-10-08 EOD",
     "reconciliation_confirmed_date": "2026-12-23 midday"
   },
-  "operator_action_required": "None. Christmas Day full close; next session Monday 2026-12-28 09:00 ET pre-market will read memory/screener_results.md and evaluate GE and GOOGL for entry (with special attention to GOOGL thesis-quality gate given prior 2026-06-10 loss, and literal MA20>MA50 check on live Monday quote).",
+  "operator_action_required": "None. Christmas Day full close; market-open stopped at Step 1 per routine spec. Next session Monday 2026-12-28 09:00 ET pre-market (nightly screener re-runs Sunday night), followed by Monday 09:45 ET market-open which owns live evaluation of GE and GOOGL.",
   "push_notification_sent": true,
-  "push_reason": "Run Footer section 1 (mandatory one-line summary) + section 3 (pre-market research summary pointing to memory/research/2026-12-25.md)."
+  "push_reason": "Run Footer section 1 (mandatory one-line summary) — Market-Open routine fired on Christmas full-close, status skipped."
 }
