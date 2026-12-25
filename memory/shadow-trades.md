@@ -35,5 +35,19 @@ Log a row for every symbol that reached the buy checklist or was a top-3 screene
 
 ## Rule Scorecard (updated by weekly review)
 
+Scorecard is cumulative over all shadow rows ever logged. "Verdict" is filled only when a rule has ≥3 reviewed rows (+5d / +10d filled).
+
 | Rule | Times it blocked a trade | Good passes | Missed wins | Verdict |
 |------|--------------------------|-------------|-------------|---------|
+| R/R Minimum (1:2 at prior 8% target × 5% stop = 1:1.60 unreachable) | 3 (ARM 12/23, TSLA 12/24 pre, GE 12/24 pre) | 0 | 0 | **RESOLVED by rule change** (commit `4a21a84` on 12/24 moved target to 10% → 1:2.00; blocker shifted off R/R from market-open 12/24 onward). Cannot score missed wins/good passes until +5d review window (2026-12-30 / 2026-12-31) completes. |
+| Entry #1 trend (literal MA20>MA50 bullish stack fails) | 1 (ARM 12/23) | 0 | 0 | Awaiting +5d review on 2026-12-30. |
+| Entry #2 momentum / RSI entry cap (>70) | 1 (AVGO 12/23) | 0 | 0 | Awaiting +5d review on 2026-12-30. |
+| Market-open Step 4 #2 — RSI floor (<40, routine-level stricter than strategy 35 floor) | 1 (TSLA 12/24 market-open) | 0 | 0 | Awaiting +5d review on 2026-12-31. |
+| Entry #4 — 48h negative-catalyst window | 2 (GE 12/24 pre-market + 09:46 ET market-open on the same cluster) | 0 | 0 | Awaiting +5d review on 2026-12-31. |
+
+### Weekly Review Answers — Week 11 (2026-12-21 → 2026-12-25)
+
+1. **Rule that saved us the most this week?** None scored yet — no shadow row has reached its +5d review date. First reviews due 2026-12-30 (ARM/AVGO) and 2026-12-31 (TSLA/GE).
+2. **Rule that cost us the most?** None scored yet (same reason).
+3. **Rule at ≥3 MISSED WINs with consistent pattern?** No — zero MISSED WIN verdicts have been written yet. The R/R-minimum gate did hit 3 blocks this week, but those are not **missed wins**, they are **blocks pending outcome measurement**. No loosening proposal is warranted; the rule change on 12/24 already addressed the arithmetic (8% → 10% target brought R/R to exactly 1:2.00 so the gate is reachable). No lesson proposal written to `memory/lessons.md` under "Rule review proposals" this week.
+4. **Avg loss of taken trades vs avg gain of skipped?** Taken: 12 losers × avg −$497.28 = −$5,967.32; 1 winner (+$22.42). Skipped (this week, awaiting outcome): N/A — verdicts not yet written. Cannot compare until +5d / +10d reviews populate.

@@ -15,7 +15,9 @@
 | Worst Trade | KLAC -$965.82 (stop-out during 401 outage, 2026-10-15) |
 | Open Positions | **0** (reconciled 2026-12-23 midday — all three prior positions auto-closed by broker GTC stops during 401 outage) |
 | Cash | $94,053.80 (100.0%) |
-| Last Live Equity Read | $94,053.80 @ 2026-12-25 21:15 UTC |
+| Last Live Equity Read | $94,053.80 @ 2026-12-25 22:10 UTC (weekly-review run) |
+| Week 11 (2026-12-21 → 2026-12-25) | **0 trades / $0.00 P&L / 0.00%**; cumulative zero-trade week streak = 11 closed weeks |
+| Week 11 vs SPY est. | ~−100 to −200 bps on a ~+1–2% Santa-rally tape (correct risk call; no setups cleared the gates) |
 
 ---
 
