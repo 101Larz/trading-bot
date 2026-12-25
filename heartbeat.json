@@ -1,25 +1,27 @@
 {
-  "last_routine": "midday-scan",
-  "last_run_utc": "2026-12-25T17:33:00Z",
-  "last_run_et": "2026-12-25 12:33 ET",
-  "last_run_cet": "2026-12-25 18:33 CET",
-  "status": "skipped",
-  "status_reason": "US markets fully closed for Christmas Day; midday-scan routine stops at Step 1 per routine spec.",
-  "routine": "Midday Scan",
-  "session_id": "session_01WQwb7ShZh9yQmYPmDmbp7e",
-  "week": "Week 11 Day 5 (Friday, Christmas Day, US full close — midday-scan fired on schedule; no trading possible today)",
-  "prior_routine": "market-open",
-  "prior_routine_utc": "2026-12-25T14:45:00Z",
-  "alpaca_status": "200 OK (from prior routine; not re-read at midday per Step 1 stop)",
+  "last_routine": "end-of-day",
+  "last_run_utc": "2026-12-25T21:15:00Z",
+  "last_run_et": "2026-12-25 16:15 ET",
+  "last_run_cet": "2026-12-25 22:15 CET",
+  "status": "success",
+  "status_reason": "End-of-day routine ran on the Christmas full-close. All steps that do not require an open market were completed (account/positions/orders read, journal reflection, performance log row, lessons zero-trade note, shadow review check, daily digest). No trades to summarise.",
+  "routine": "End of Day",
+  "session_id": "session_01WQwb7SjqN2aaH1cm4uHmSV",
+  "week": "Week 11 Day 5 (Friday, Christmas Day, US full close — end-of-day booked a zero-trade day; 5 of 5 routines fired per cron)",
+  "prior_routine": "midday-scan",
+  "prior_routine_utc": "2026-12-25T17:33:00Z",
+  "alpaca_status": "200 OK (live read at 21:15 UTC)",
   "portfolio_value_usd": 94053.8,
   "cash_usd": 94053.8,
   "cash_pct": 100.0,
   "buying_power_usd": 376215.2,
   "equity_usd": 94053.8,
   "last_equity_usd": 94053.8,
-  "balance_asof": "2026-12-25 14:45 UTC (market-open read; unchanged at midday)",
+  "balance_asof": "2026-12-25 21:15 UTC (end-of-day live read)",
   "day_pnl_usd": 0.0,
   "day_pnl_pct": 0.0,
+  "day_realized_pnl_usd": 0.0,
+  "day_unrealized_pnl_usd": 0.0,
   "open_positions_count": 0,
   "open_orders_count": 0,
   "open_positions": [],
@@ -29,7 +31,7 @@
   "positions_closed_today": 0,
   "trades_week": 0,
   "trades_month_mtd": 0,
-  "zero_trade_week_streak": "10 closed + Week 11 Days 1-5 at zero (12/25 is full-close holiday; pre-market, market-open and midday-scan all ran per cron, all stopped at Step 1)",
+  "zero_trade_week_streak": "10 closed + Week 11 Days 1-5 at zero (5 of 5 routines on 12/25 booked NO_TRADE; next trading session Monday 2026-12-28)",
   "routines_blocked_total": 171,
   "daily_loss_limit_pct": -3.0,
   "daily_loss_limit_usd": -2821.61,
@@ -42,7 +44,7 @@
   "screener_phase_d_survivors": 2,
   "screener_candidates": ["GE", "GOOGL"],
   "screener_data_errors": ["MMC"],
-  "next_session": "Monday 2026-12-28 09:00 ET pre-market (end-of-day routine still fires today 16:15 ET and will book another zero-trade day)",
+  "next_session": "Monday 2026-12-28 09:00 ET pre-market (owns live evaluation of GE Rank 1 and GOOGL Rank 2)",
   "monday_trade_prep": {
     "GE": {
       "rank": 1,
@@ -114,15 +116,15 @@
     "above_ma20": true,
     "above_ma50": true,
     "entry_criterion_5_passes": true,
-    "notes": "SPX ~6% MTD down as of 12/15 per JPMWM 12/22 note; Santa window (last 5 TDs + first 2 of next year) now entered. Forward P/E below 5-/10-year averages. Mixed-to-cautious, not a confirmed downtrend."
+    "notes": "SPX ~6% MTD down as of 12/15 per JPMWM 12/22 note; Santa window (last 5 TDs + first 2 of next year) in effect. Forward P/E below 5-/10-year averages. Mixed-to-cautious, not a confirmed downtrend."
   },
   "shadow_trade_review": {
     "rows_at_5d": 0,
     "rows_at_10d": 0,
     "verdicts_written": 0,
-    "notes": "Midday-scan on a full-close holiday adds no shadow rows (shadow rows require live candidate evaluation at market-open Step 6, which requires an open market). ARM/AVGO (2026-12-23) at 2 calendar days, TSLA/GE (2026-12-24) at 1 calendar day. Reviews not yet due; next review window is end-of-day 2026-12-30 for ARM/AVGO (+5d)."
+    "notes": "No reviews due. ARM/AVGO (2026-12-23 decision) at 2 TDs since decision — next +5d review 2026-12-31 end-of-day. TSLA/GE (2026-12-24 decision) at 1 TD. Skipped silently per protocol."
   },
-  "lessons_written_this_session": [],
+  "lessons_written_this_session": ["2026-12-25 zero-trade EOD note at top of memory/lessons.md"],
   "shadow_trades_logged_this_session": [],
   "outage_reconciliation": {
     "status": "closed 2026-12-23 midday; carrying-forward reconciliation record only",
@@ -138,7 +140,7 @@
     "last_confirmed_equity_before_outage_date": "2026-10-08 EOD",
     "reconciliation_confirmed_date": "2026-12-23 midday"
   },
-  "operator_action_required": "None. Christmas Day full close; midday-scan stopped at Step 1 per routine spec. End-of-day fires at 16:15 ET today (also expected to skip). Next trading session Monday 2026-12-28 09:00 ET pre-market, followed by Monday 09:45 ET market-open which owns live evaluation of GE and GOOGL.",
+  "operator_action_required": "None. Christmas Day full close, 5-of-5 routines fired per cron and booked NO_TRADE correctly. Next trading session Monday 2026-12-28 09:00 ET pre-market, followed by 09:45 ET market-open which owns live evaluation of GE (Rank 1) and GOOGL (Rank 2).",
   "push_notification_sent": true,
-  "push_reason": "Run Footer section 1 (mandatory one-line summary) — Midday-Scan routine fired on Christmas full-close, status skipped."
+  "push_reason": "Run Footer section 1 (mandatory one-line summary) — End-of-Day routine fired on Christmas full-close, status success, zero-trade day booked."
 }

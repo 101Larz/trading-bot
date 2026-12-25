@@ -15,11 +15,44 @@
 | Worst Trade | KLAC -$965.82 (stop-out during 401 outage, 2026-10-15) |
 | Open Positions | **0** (reconciled 2026-12-23 midday — all three prior positions auto-closed by broker GTC stops during 401 outage) |
 | Cash | $94,053.80 (100.0%) |
-| Last Live Equity Read | $94,053.80 @ 2026-12-24 21:16 UTC |
+| Last Live Equity Read | $94,053.80 @ 2026-12-25 21:15 UTC |
 
 ---
 
 ## Trade History
+
+---
+
+### 2026-12-25 (Friday) — End of Day **Christmas Day full-close, zero-trade day booked, 4th skipped intraday routine**
+
+| Field | Value |
+|-------|------:|
+| Firing time | 21:15 UTC = 16:15 ET |
+| `/v2/account` | **200 OK** |
+| Start-of-day equity | $94,053.80 |
+| End-of-day equity | $94,053.80 |
+| Day P&L ($) | $0.00 |
+| Day P&L (%) | 0.00% |
+| Cash | $94,053.80 (100.0%) |
+| Open positions | 0 |
+| Open orders at close | 0 (confirmed via `trade.py orders` → `[]`) |
+| Trades today | 0 |
+| Positions closed today | 0 |
+| Trades Week 11 | 0 of 3 (Day 5 of 5; Christmas Day full close) |
+| Trades Dec MTD | 0 (19 business days zero fills) |
+| Zero-trade week streak | 10 closed + Week 11 Days 1-5 at zero |
+| Routines blocked running total | 171 (unchanged — this routine succeeded; the four 12/25 "skipped at Step 1" routines were correct operational behaviour on a full-close holiday, not route blocks) |
+| US market status | **FULL CLOSE** (Christmas Day) — NYSE + Nasdaq both closed |
+
+**Intraday recap:** no live trading possible — all four intraday routines (nightly screener at 00:06 UTC / 01:06 CET, pre-market 09:02 ET, market-open 09:46 ET, midday-scan 12:33 ET) fired per cron and stopped at their Step 1 full-close guards (pre-market is a research-only routine and completed Monday prep normally; nightly screener likewise is a scanner and does not require an open market). Monday 12/28 candidates from the nightly screener: **GE Rank 1** (Sharpe +0.616, RSI 60.73, bullish MA stack, +13.6% 1M; 48h-catalyst cluster expected to roll off by Monday 09:30 ET), **GOOGL Rank 2** (Sharpe +0.605, RSI 56.50, mixed MA stack — MA20<MA50, +7.3% 1M; Rule #10 thesis-specificity gate active due to 2026-06-10 historical loss on generic "AI exposure"). Both candidates pre-pass the 1:2 R/R gate at default 8% sizing (5% stop × 10% target).
+
+**Shadow-trade review (Step 7c):** no reviews due. ARM/AVGO (2026-12-23) at 2 TDs since decision — next review 2026-12-31 end-of-day for +5d. TSLA/GE (2026-12-24) at 1 TD. Skipped silently per protocol.
+
+**Lessons written:** one zero-trade note added to top of `memory/lessons.md` (Step 7b).
+
+**Decision:** HOLD (NO_TRADE). Fifth consecutive zero-trade day of Week 11 booked. Next session Monday 2026-12-28 09:00 ET pre-market.
+
+**Trades Executed:** _None — US markets fully closed for Christmas Day._
 
 ---
 
