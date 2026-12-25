@@ -1,22 +1,22 @@
 {
-  "last_routine": "nightly-screener",
-  "last_run_utc": "2026-12-25T00:06:32Z",
-  "last_run_et": "2026-12-24 19:06 ET",
-  "last_run_cet": "2026-12-25 01:06 CET",
+  "last_routine": "pre-market",
+  "last_run_utc": "2026-12-25T14:03:46Z",
+  "last_run_et": "2026-12-25 09:03 ET",
+  "last_run_cet": "2026-12-25 15:03 CET",
   "status": "success",
-  "routine": "Nightly Markov Screener",
-  "session_id": "session_01WQwb7RZyFhYtxdRKKPJ8eF",
-  "week": "Week 11 Day 5 (Friday, Christmas Day, US full close; nightly screen for Monday 2026-12-28 pre-market)",
-  "prior_routine": "end-of-day",
-  "prior_routine_utc": "2026-12-24T21:16:16Z",
-  "alpaca_status": "not read this routine (screener-only; Alpaca is pre-market's responsibility)",
+  "routine": "Pre-Market Research",
+  "session_id": "session_01WQwb7Sribo9RtrWBwbDVTQ",
+  "week": "Week 11 Day 5 (Friday, Christmas Day, US full close — pre-market fired on schedule; no trading possible today)",
+  "prior_routine": "nightly-screener",
+  "prior_routine_utc": "2026-12-25T00:06:32Z",
+  "alpaca_status": "200 OK",
   "portfolio_value_usd": 94053.8,
   "cash_usd": 94053.8,
   "cash_pct": 100.0,
   "buying_power_usd": 376215.2,
   "equity_usd": 94053.8,
   "last_equity_usd": 94053.8,
-  "balance_asof": "2026-12-24 21:16 UTC (carry-forward from end-of-day heartbeat)",
+  "balance_asof": "2026-12-25 14:03 UTC",
   "day_pnl_usd": 0.0,
   "day_pnl_pct": 0.0,
   "open_positions_count": 0,
@@ -28,53 +28,100 @@
   "positions_closed_today": 0,
   "trades_week": 0,
   "trades_month_mtd": 0,
-  "zero_trade_week_streak": "10 closed + Week 11 Days 1-4 at zero (nightly screener on Day 5 is non-trading)",
+  "zero_trade_week_streak": "10 closed + Week 11 Days 1-5 at zero (12/25 is full-close holiday; pre-market still ran per cron, no trades possible)",
   "routines_blocked_total": 171,
   "daily_loss_limit_pct": -3.0,
   "daily_loss_limit_usd": -2821.61,
   "daily_loss_limit_breached": false,
+  "us_market_status_today": "FULL CLOSE — Christmas Day. No trading.",
   "screener_run_date": "2026-12-25",
   "screener_phase_b_survivors": 2,
   "screener_phase_c_survivors": 2,
   "screener_phase_d_survivors": 2,
   "screener_candidates": ["GE", "GOOGL"],
   "screener_data_errors": ["MMC"],
-  "screener_universe_shift": {
-    "dropped_from_phase_d": ["TSLA (regime Bull->Sideways, signal -0.127)"],
-    "dropped_from_phase_c_b_pass": ["CAT (regime Bull->Sideways, signal -0.011)"],
-    "newly_phase_d": ["GOOGL (new Rank 2, Sharpe +0.605)"],
-    "carried_phase_d": ["GE (was Rank 2, now Rank 1)"]
+  "next_session": "Monday 2026-12-28 09:00 ET pre-market",
+  "monday_trade_prep": {
+    "GE": {
+      "rank": 1,
+      "live_price_bar": 360.12,
+      "live_rsi": 60.73,
+      "ma20": 338.71,
+      "ma50": 324.71,
+      "ma_alignment": "bullish (MA20 > MA50)",
+      "sharpe": 0.616,
+      "momentum_1m_pct": 13.6,
+      "earnings_estimated": "2027-01-19 to 2027-01-20",
+      "earnings_tds_out": 17,
+      "earnings_gate": "PASS",
+      "forty_eight_hour_catalyst_status": "EXPECTED TO ROLL OFF by Monday (12/21 redesign + 12/22 Sell + 12/23 downgrade all >48h old at Monday 09:30 ET; trailing window 12/26-12/28)",
+      "dividend_ex_div_date": "2026-12-28 (Monday) — $0.47/share",
+      "preliminary_thesis_candidate": "GE Aerospace in Markov-confirmed Bull regime with +13.6% 1M momentum, clean MA20>MA50 alignment, RSI headroom, and two concrete multi-billion-dollar airframer order wins (Korean Air $36B 12/19, Eva Airways $239M 12/23) — Monday entry targets continuation on Dec orderflow before Jan 19-20 earnings",
+      "indicative_sizing": {
+        "limit_price_est_usd": 361.02,
+        "shares": 20,
+        "stop_price_usd": 342.97,
+        "target_price_usd": 397.12,
+        "position_value_usd": 7220.4,
+        "position_pct": 7.68,
+        "max_loss_usd": 361.0,
+        "target_gain_usd": 722.0,
+        "r_r": "1:2.00 PASS",
+        "min_hold_days": 3
+      }
+    },
+    "GOOGL": {
+      "rank": 2,
+      "live_price_bar": 292.91,
+      "live_rsi": 56.5,
+      "ma20": 282.66,
+      "ma50": 292.46,
+      "ma_alignment": "mixed (literal Price>MA20 AND Price>MA50 PASS, but MA20<MA50 — strict bullish stack NOT yet confirmed)",
+      "sharpe": 0.605,
+      "momentum_1m_pct": 7.3,
+      "earnings_estimated": "2027-02-03 (Wall Street Horizon INFERRED)",
+      "earnings_tds_out": 25,
+      "earnings_gate": "PASS",
+      "forty_eight_hour_catalyst_status": "No concentrated 48h cluster; FTC $1B COPPA settlement is a prior overhang",
+      "historical_caution": "Only prior GOOGL trade (2026-06-10) lost -$330 on MEDIUM confidence with generic 'AI exposure / large-cap tech' thesis (Patterns #2 + #5). Monday pre-market MUST produce a specific one-sentence catalyst+timing+invalidation thesis OR this is NO_TRADE per Rule #10.",
+      "indicative_sizing": {
+        "limit_price_est_usd": 293.64,
+        "shares": 25,
+        "stop_price_usd": 278.96,
+        "target_price_usd": 323.0,
+        "position_value_usd": 7341.0,
+        "position_pct": 7.8,
+        "max_loss_usd": 367.0,
+        "target_gain_usd": 734.0,
+        "r_r": "1:2.00 PASS",
+        "min_hold_days": 3
+      },
+      "monday_preconditions": [
+        "MA20 cross above MA50 confirmed on live 09:00 ET snapshot",
+        "specific one-sentence thesis naming catalyst + timing + invalidation (NOT 'AI exposure')",
+        "HIGH confidence — MEDIUM = NO_TRADE per Rule #7/#10"
+      ]
+    }
   },
-  "decision": "HOLD (NO_TRADE — nightly screener is a scanner only, no orders placed)",
-  "decision_reason": "Nightly Markov+momentum+technical screen on 95-ticker universe produced 2 Phase-D survivors (GE #1, GOOGL #2) for Monday 2026-12-28 pre-market. TSLA dropped out on regime flip Bull->Sideways; GOOGL newly promoted (previous historical trade was 2026-06-10 -$330 on MEDIUM confidence with generic thesis — Monday's Entry #10 'thesis specific' gate is the live filter here, not the screener). No positions, no orders; US market is in full close for Christmas Day, next session Monday 2026-12-28.",
-  "ge_snapshot": {
-    "regime": "Bull",
-    "markov_signal": 0.1,
-    "stat_bull_pct": 43.6,
-    "sharpe": 0.616,
-    "rsi_14": 60.7,
-    "ma_alignment": "bullish",
-    "mom_1m_pct": 13.6,
-    "notes": "Still the top candidate after yesterday was Rank 2. 48h-catalyst blocker from 12/24 routines (GE9X redesign 12/21 + DZ Bank Sell 12/22 + downgrade 12/23) rolls off by 12/26; by Monday the trailing 48h window is 12/26-12/28 and should be clear absent fresh news. R/R passes under 10% target x 5% stop."
-  },
-  "googl_snapshot": {
-    "regime": "Bull",
-    "markov_signal": 0.077,
-    "stat_bull_pct": 41.5,
-    "sharpe": 0.605,
-    "rsi_14": 56.5,
-    "ma_alignment": "mixed",
-    "mom_1m_pct": 7.3,
-    "notes": "NEW entrant. Prior GOOGL trade 2026-06-10: -$330 on MEDIUM confidence with generic 'AI exposure / large-cap tech' thesis (Patterns #2 + #5). Monday pre-market must build a SPECIFIC one-sentence catalyst-plus-timing thesis AND verify literal Entry #1 (Price > MA20 AND Price > MA50) on live quotes - screener aggregate alignment reads 'mixed', implying MA20 vs MA50 ordering is not yet clean."
+  "spy_macro_snapshot": {
+    "price_bar": 740.23,
+    "last_quote_stale": 758.79,
+    "ma20": 720.7,
+    "ma50": 736.45,
+    "rsi_14": 56.62,
+    "above_ma20": true,
+    "above_ma50": true,
+    "entry_criterion_5_passes": true,
+    "notes": "SPX ~6% MTD down as of 12/15 per JPMWM 12/22 note; Santa window (last 5 TDs + first 2 of next year) now entered. Forward P/E below 5-/10-year averages. Mixed-to-cautious, not a confirmed downtrend."
   },
   "shadow_trade_review": {
     "rows_at_5d": 0,
     "rows_at_10d": 0,
     "verdicts_written": 0,
-    "notes": "Nightly screener does not log shadow rows (that is market-open Step 6's responsibility). ARM/AVGO (2026-12-23) at 2 calendar days, TSLA/GE (2026-12-24) at 1 calendar day. Reviews not yet due."
+    "notes": "Pre-market does not add shadow rows (that is market-open Step 6's job). ARM/AVGO (2026-12-23) at 2 calendar days, TSLA/GE (2026-12-24) at 1 calendar day. Reviews not yet due; next review window is end-of-day 2026-12-30 for ARM/AVGO (+5d)."
   },
   "lessons_written_this_session": [
-    "2026-12-25 universe-shift process note appended to top of memory/lessons.md (GE still Rank 1, GOOGL newly Rank 2 and historically loaded on prior MEDIUM-confidence loss; TSLA + CAT dropped on regime flip)"
+    "2026-12-25 pre-market process note appended to top of memory/lessons.md: Christmas full-close pre-market fired on schedule, Alpaca 200 OK, no trades possible, Monday prep complete (GE #1, GOOGL #2 — both pass R/R gate; GOOGL MA20<MA50 strict stack blocker and Rule #10 thesis gate carried to Monday)"
   ],
   "shadow_trades_logged_this_session": [],
   "outage_reconciliation": {
@@ -91,7 +138,7 @@
     "last_confirmed_equity_before_outage_date": "2026-10-08 EOD",
     "reconciliation_confirmed_date": "2026-12-23 midday"
   },
-  "operator_action_required": "None. Christmas Day full close; next session Monday 2026-12-28 09:00 ET pre-market will read memory/screener_results.md and evaluate GE and GOOGL for entry (with special attention to GOOGL thesis-quality gate given prior 2026-06-10 loss).",
+  "operator_action_required": "None. Christmas Day full close; next session Monday 2026-12-28 09:00 ET pre-market will read memory/screener_results.md and evaluate GE and GOOGL for entry (with special attention to GOOGL thesis-quality gate given prior 2026-06-10 loss, and literal MA20>MA50 check on live Monday quote).",
   "push_notification_sent": true,
-  "push_reason": "Run Footer section 1 (mandatory one-line summary) + section 3 (nightly screener research summary)."
+  "push_reason": "Run Footer section 1 (mandatory one-line summary) + section 3 (pre-market research summary pointing to memory/research/2026-12-25.md)."
 }
