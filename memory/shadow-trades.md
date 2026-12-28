@@ -33,6 +33,7 @@ Log a row for every symbol that reached the buy checklist or was a top-3 screene
 | 2026-12-24 | TSLA | $395.47 (ask; bar $394.02) at 09:46 ET market-open | Market-open routine Step 4 #2 (RSI 38.34 < 40 floor). R/R gate now PASSES under updated strategy (5% stop × 10% target = 1:2.00) — blocker shifted vs pre-market. | HIGH on screener Sharpe (+0.654) | AI/autonomy momentum + FSD EU rollout; bullish MA alignment; +8.38% 5-day; earnings 21 TD out | | | | | |
 | 2026-12-24 | GE | $358.54 (ask; bar $356.07) at 09:46 ET market-open | Market-open routine Step 4 #3 (48h negative catalysts persist: GE9X redesign 12/21 + DZ Bank Sell 12/22 + further downgrade 12/23). R/R gate now PASSES under updated strategy. | HIGH on screener Sharpe (+0.648) | Aerospace order flow (Korean Air $36B 12/19, Eva Airways $239M 12/23) + bullish MA alignment on Industrials | | | | | |
 | 2026-12-28 | GOOGL | $292.91 (bar; ask $305.92 pre-market, spread wide) at 09:02 ET pre-market | Entry #1 strict bullish MA stack (MA20 $282.66 < MA50 $292.46 — no cross over weekend) + Rule #10 (no specific one-sentence catalyst) + Pattern #2/#5 historical caution (2026-06-10 lost −$330 on identical "generic AI/large-cap tech" MEDIUM-confidence setup) | below HIGH | Phase B+C+D literal pass with Sharpe +0.605, RSI 56.5, +7.3% 1M — but no specific Monday catalyst and MA20<MA50 structural gap unchanged vs 12/25 | | | | | |
+| 2026-12-28 | GOOGL | $288.21 (ask; bar $292.91) at 09:46 ET market-open | Entry #1 strict bullish MA stack (MA20 $282.66 < MA50 $292.46 — no cross confirmed live); Rule #10 (no specific one-sentence catalyst); Pattern #2/#5 historical caution (2026-06-10 lost −$330 on identical "generic AI/large-cap tech" MEDIUM-confidence setup); live ask $288.21 BELOW bar $292.91 is additional confirmation the MA20>MA50 cross is not imminent | below HIGH | Phase D literal pass Sharpe +0.605, RSI 56.5, +7.3% 1M — but strict bullish MA stack unconfirmed, no fresh Monday catalyst, historical loss pattern binding | | | | | |
 
 ## Rule Scorecard (updated by weekly review)
 
@@ -45,6 +46,7 @@ Scorecard is cumulative over all shadow rows ever logged. "Verdict" is filled on
 | Entry #2 momentum / RSI entry cap (>70) | 1 (AVGO 12/23) | 0 | 0 | Awaiting +5d review on 2026-12-30. |
 | Market-open Step 4 #2 — RSI floor (<40, routine-level stricter than strategy 35 floor) | 1 (TSLA 12/24 market-open) | 0 | 0 | Awaiting +5d review on 2026-12-31. |
 | Entry #4 — 48h negative-catalyst window | 2 (GE 12/24 pre-market + 09:46 ET market-open on the same cluster) | 0 | 0 | Awaiting +5d review on 2026-12-31. |
+| Entry #1 strict bullish MA stack (MA20<MA50) + Rule #10 specific thesis + Pattern #2/#5 historical | 2 (GOOGL 12/28 pre-market + 09:46 ET market-open — same blockers, live ask $288.21 below bar confirms cross not imminent) | 0 | 0 | Awaiting +5d review on 2027-01-05. |
 
 ### Weekly Review Answers — Week 11 (2026-12-21 → 2026-12-25)
 
