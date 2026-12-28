@@ -13,15 +13,63 @@
 | Avg Loss | -$497.28 |
 | Best Trade | VGK +$22.42 |
 | Worst Trade | KLAC -$965.82 (stop-out during 401 outage, 2026-10-15) |
-| Open Positions | **0** (reconciled 2026-12-23 midday — all three prior positions auto-closed by broker GTC stops during 401 outage) |
-| Cash | $94,053.80 (100.0%) |
-| Last Live Equity Read | $94,053.80 @ 2026-12-25 22:10 UTC (weekly-review run) |
+| Open Positions | **1** (GE 13 shares @ $360.40 entered 2026-12-28 09:47 ET market-open; Day 1 UPL −$15.21 at close) |
+| Cash | $89,368.60 (95.03%) |
+| Last Live Equity Read | $94,038.59 @ 2026-12-28 21:15 UTC (end-of-day run) |
 | Week 11 (2026-12-21 → 2026-12-25) | **0 trades / $0.00 P&L / 0.00%**; cumulative zero-trade week streak = 11 closed weeks |
 | Week 11 vs SPY est. | ~−100 to −200 bps on a ~+1–2% Santa-rally tape (correct risk call; no setups cleared the gates) |
+| Week 12 (2026-12-28 → 2027-01-01) Day 1 | **1 trade placed (GE BUY 13 @ $360.40), 0 trades closed, Day P&L −$15.21 / −0.016%**; zero-trade week streak BROKEN on Week 12 Day 1 |
 
 ---
 
 ## Trade History
+
+---
+
+### 2026-12-28 (Monday) — End of Day **Zero-trade-week streak BROKEN on Day 1; GE BUY 13 @ $360.40 executed at market-open, held cleanly through close**
+
+| Field | Value |
+|-------|------:|
+| Firing time | 21:15 UTC = 16:15 ET |
+| `/v2/account` | **200 OK** |
+| Start-of-day equity | $94,053.80 |
+| End-of-day equity | $94,038.59 |
+| Day P&L ($) | −$15.21 |
+| Day P&L (%) | −0.016% |
+| Cash | $89,368.60 (95.03%) |
+| Long market value | $4,669.99 (GE only) |
+| Open positions | **1 (GE)** |
+| Open orders at close | 1 (GE 15% trailing-stop GTC, `d4c50a02-d4be-4ad4-9402-b0646ce13136`) |
+| Trades today | 1 placed (GE BUY) |
+| Positions closed today | 0 |
+| Trades Week 12 | 1 of 1 (Day 1 of 5; zero-trade week streak **BROKEN**) |
+| Trades Dec MTD | 1 (20 business days, 1 fill) |
+| Zero-trade week streak | 11 closed (Weeks 1–11); Week 12 streak BROKEN on Day 1 |
+| Daily loss limit −3.00% / −$2,821.59 | **NOT breached** (buffer $2,806.38) |
+| Routines blocked running total | 171 (unchanged — this routine succeeded) |
+| US market status | **OPEN** 09:30–16:00 ET regular session, first full session after Christmas long weekend |
+
+**Trades Executed:**
+| Time (ET) | Symbol | Side | Qty | Fill | Order IDs |
+|-----------|--------|------|-----|------|-----------|
+| 09:47 | GE | BUY | 13 | $360.40 avg | buy `a2784fd4-24b5-407d-a661-db80641f48b3`, trailing stop `d4c50a02-d4be-4ad4-9402-b0646ce13136` |
+
+**Open position at close:**
+| Symbol | Qty | Avg Entry | Close | Market Value | UPL | UPL% | % of equity | Day held |
+|--------|----:|----------:|------:|-------------:|----:|-----:|-----------:|---------:|
+| GE | 13 | $360.40 | $359.23 | $4,669.99 | −$15.21 | −0.325% | 4.97% | 0/3 TDs |
+
+**Trailing-stop progression (GE 15% GTC):** placement 14:47 UTC HWM $360.26 / stop $306.22 → midday 17:34 UTC HWM $360.5899 / stop $306.50 → EOD 21:15 UTC HWM $360.68 / stop $306.578. Functioning as designed.
+
+**Manual stop watch (GE):** hard stop $342.38 buffer $16.85 / 4.69% — NOT triggered. Early-weakness stop $349.59 (−3%, first 3 TDs) buffer $9.64 / 2.68% — NOT triggered.
+
+**Macro at close:** SPY bar $740.23 > MA20 $720.70 > MA50 $736.45 (mixed stack — MA20 < MA50; Entry #5 passes on price > MA20 with buffer). SPY RSI 56.62 neutral. Intraday SPY macro **improved** (market-open ask $735.52 below MA50 → midday ask $737.23 above MA50 → EOD bar $740.23). No fresh US macro prints the full week of 12/28; next FOMC 2027-01-27, next jobs 2027-01-08.
+
+**Decision:** HOLD GE (Day 1 of planned ≥3 TD hold). No exits, no new entries at midday or EOD. Clean day-1 ride. Next routine: Pre-Market Tuesday 2026-12-29 09:00 ET.
+
+**Shadow-trade review (Step 7c):** no reviews due at today's EOD. First +5d review window: 2026-12-31 EOD (ARM/AVGO 12/23 decisions; TSLA/GE 12/24 decisions). GOOGL 12/28 pre-market + market-open rows at 0 TD; +5d review 2027-01-05 EOD.
+
+**Lessons written:** one zero-trade note added to top of `memory/lessons.md` (Step 7b) covering the Day-1 GE hold observation; no closed-trade lesson block (zero trades closed); no Patroonanalyse update.
 
 ---
 
