@@ -1,6 +1,6 @@
 # Nightly Screener Results
 
-**Run:** 2026-12-25 02:06 CEST
+**Run:** 2026-12-28 02:06 CEST
 **Universe:** 95 tickers
 **Phase B survivors (Markov):** 2
 **Phase C survivors (Momentum):** 2
@@ -53,6 +53,7 @@ operator can see why nothing passed and whether the thresholds are tight.
 | MRVL | Bear | +0.128 | 47.8% | +1.044 | +22.7% | 55.6 | ✓ | · | · | · | · |
 | XLE | Bull | +0.127 | 38.7% | +1.224 | +2.6% | 48.3 | ✓ | · | · | · | · |
 | LRCX | Bear | +0.126 | 45.1% | +0.123 | -3.1% | 40.4 | · | · | · | · | · |
+| PM | Bull | +0.126 | 37.9% | +0.693 | +0.9% | 41.7 | ✓ | · | · | · | · |
 | ABBV | Bull | +0.125 | 38.1% | +0.834 | -0.6% | 55.4 | ✓ | ✓ | · | · | · |
 | CVX | Bull | +0.110 | 38.6% | +1.144 | -0.6% | 46.8 | ✓ | · | · | · | · |
 | GS | Sideways | +0.107 | 40.2% | +0.331 | +2.9% | 49.9 | ✓ | · | · | · | · |
@@ -73,7 +74,6 @@ operator can see why nothing passed and whether the thresholds are tight.
 | STX | Bear | +0.091 | 47.4% | +1.535 | +27.4% | 59.3 | ✓ | ✓ | · | · | · |
 | MMM | Bull | +0.089 | 37.7% | +0.738 | -1.5% | 41.9 | · | ✓ | · | · | · |
 | AAPL | Bull | +0.089 | 36.2% | +1.156 | -2.8% | 49.8 | ✓ | ✓ | · | · | · |
-| PM | Sideways | +0.087 | 37.8% | +0.667 | +0.0% | 38.1 | ✓ | · | · | · | · |
 | MCO | Bull | +0.082 | 37.8% | +0.206 | -0.0% | 46.6 | ✓ | · | · | · | · |
 | GOOGL | Bull | +0.077 | 41.5% | +0.605 | +7.3% | 56.5 | ✓ | ✓ | ✓ | ✓ | ✓ |
 | XLF | Bull | +0.077 | 32.0% | +0.438 | -0.3% | 49.1 | ✓ | ✓ | · | · | · |
