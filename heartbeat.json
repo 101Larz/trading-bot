@@ -1,22 +1,22 @@
 {
-  "last_routine": "nightly-screener",
-  "last_run_utc": "2026-12-29T00:06:00Z",
-  "last_run_et": "2026-12-28 19:06 ET",
-  "last_run_cet": "2026-12-29 01:06 CET",
+  "last_routine": "pre-market",
+  "last_run_utc": "2026-12-29T14:03:00Z",
+  "last_run_et": "2026-12-29 09:03 ET",
+  "last_run_cet": "2026-12-29 15:03 CET",
   "status": "success",
-  "status_reason": "Nightly Markov Screener: 95 tickers scanned, Phase B 6 -> C 6 -> D 3. Top 3 for Tuesday 2026-12-29 pre-market: STX (Rank 1, Sharpe +1.554, RSI 66.94, +19.2% 1M, $566.77), AMD (Rank 2, Sharpe +1.319, RSI 61.24, +14.0% 1M, $507.39), ARM (Rank 3, Sharpe +0.609, RSI 68.90, +9.1% 1M, $158.45). Material universe shift: GE (Rank 1 yesterday) -> regime Sideways (Phase B fail); GOOGL (Rank 2 yesterday) -> regime Bear. Open GE position remains intact per strategy exit criteria (bullish MA stack holds: price $340.14 vs MA20 $340.47 / MA50 $325.65; RSI 62.65; hard stop $342.38 and trailing $306.578 unviolated; regime flip is Markov re-score, not an exit trigger). All 3 new survivors are semiconductor-complex (STX storage, AMD CPU/GPU, ARM IP) sharing the Export Controls Modernization Act of 2026 (passed US House 12/22) as a single dominant negative macro overlay. Fresh 12/28 negative headlines on AMD (12:31 UTC) and ARM (19:02 UTC). STX cleanest on Entry #4 48h-catalyst (last negative is 12/03 Goldman downgrade, offset by 11/30 Morgan Stanley high-conviction buy). Pattern flags: STX historical -$922 loss 2026-10-02 (Patterns #1/#2/#4) and $566.77 > $500/share cap enforces Rule #9; AMD historical -$520 loss 2026-07-16 and $507.39 > $500/share cap also hits Rule #9; ARM no prior trade, BofA PT cut $230->$175 on 12/14. Sector-concentration (Entry #8) binds pre-market to AT MOST ONE semi entry. Alpaca /v2/account 200 OK at 00:06 UTC; equity $94,038.59, cash $89,368.60 (95.03%), 1 position (GE), 1 open order (GE trailing stop). MMC data-source outage persists (10th consecutive session, single-ticker, non-blocking). Research block written to memory/research/2026-12-29.md; lesson/process note prepended to memory/lessons.md. Shadow rows NOT written tonight (screener = scanner; market-open Step 6 owns shadow rows). SPY macro: bar $738.58 > MA20 $721.33 > MA50 $735.83, RSI 59.48, Entry #5 passes with buffer. Decision: HOLD (screener run only, pre-market owns evaluation).",
-  "routine": "Nightly Screener",
-  "session_id": "session_01WQwb7QKwP98XrHcH8XA2Mh",
-  "prior_routine": "end-of-day",
-  "prior_routine_utc": "2026-12-28T21:15:00Z",
-  "alpaca_status": "200 OK (live nightly-screener read 00:06 UTC)",
-  "portfolio_value_usd": 94038.59,
-  "cash_usd": 89368.6,
-  "cash_pct": 95.03,
-  "buying_power_usd": 370550.37,
-  "equity_usd": 94038.59,
-  "last_equity_usd": 94053.8,
-  "balance_asof": "2026-12-29 00:06 UTC (nightly-screener)",
+  "status_reason": "Pre-Market Research complete. Alpaca /v2/account 200 OK at 14:03 UTC; equity $94,032.34, cash $89,368.59 (95.04%), 1 position (GE 13 @ $360.40 UPL -$21.45 / -0.458%), 1 open order (GE 15% trailing-stop GTC HWM $360.68 stop $306.578). Step 3A reconciliation PASS (performance.md open entries match live). All 3 nightly-screener Phase-D survivors evaluated against strategy.md Entry criteria -> all 3 NO_TRADE. (1) STX $566.77: Entry #1 literal FAIL (price $0.48 below MA50 $567.25) + Entry #1 strict FAIL (MA20<MA50 by $2.99) + Rule #10 generic-thesis gate (last bullish catalyst Morgan Stanley high-conviction 11/30 is >20 TDs stale; 2026-10-02 -$922 loss on identical 'storage/AI' thesis Patterns #1/#2/#4); 48h-catalyst window CLEAN on STX. (2) AMD $507.39: Entry #4 FAIL on fresh <24h negative (fiscal.ai 2026-12-28 12:31 UTC export-controls price decline) + Entry #1 strict FAIL (MA20 $456.81 < MA50 $483.88 by $27.07) + Rule #10 generic 'semi recovery' thesis (2026-07-16 -$520 loss Patterns #1/#2/#4) + Rule #9 $500+/share cap. (3) ARM $158.45: Entry #1 literal HARD FAIL (price below BOTH MAs by wide margin: -$14.25 to MA20 $172.70, -$28.23 to MA50 $186.68) + Entry #4 FAIL on fresh <24h negative (fiscal.ai 2026-12-28 19:02 UTC same export-controls macro) + Rule #10 (dominant specific catalyst is NEGATIVE BofA PT cut $230->$175 on 12/14). GE position HOLD Day 2 of >=3 TD minimum hold; bullish MA stack INTACT at live snapshot (MA20 $340.05 > MA50 $325.24, gap +$14.81); RSI 62.93; hard stop $342.38 + early-weakness $349.59 + broker trail $306.578 all unviolated; UPL drift -$6.24 inside normal Day-2 variance. SPY macro PASSES: ask $738.19 > MA20 $721.33 ($16.86 buffer) > MA50 $735.83 ($2.36 buffer); RSI 59.48 neutral; Entry #5 clear. 3 shadow rows written (STX/AMD/ARM at pre-market decision prices); +5d review 2027-01-05 EOD, +10d 2027-01-12 EOD. Research block appended to memory/research/2026-12-29.md; lesson/process note prepended to memory/lessons.md. MMC data-source outage persists (11th consecutive session; single-ticker; non-blocking). Decision: HOLD (NO_TRADE on all 3 Phase-D survivors; HOLD GE). Market-Open 09:45 ET owns live re-check.",
+  "routine": "Pre-Market Research",
+  "session_id": "session_01WQwb7S1JWK1TzSzHqmu9A8",
+  "prior_routine": "nightly-screener",
+  "prior_routine_utc": "2026-12-29T00:06:00Z",
+  "alpaca_status": "200 OK (live pre-market read 14:03 UTC)",
+  "portfolio_value_usd": 94032.34,
+  "cash_usd": 89368.59,
+  "cash_pct": 95.04,
+  "buying_power_usd": 370532.86,
+  "equity_usd": 94032.34,
+  "last_equity_usd": 94038.59,
+  "balance_asof": "2026-12-29 14:03 UTC (pre-market)",
   "open_positions_count": 1,
   "open_orders_count": 1,
   "open_positions": [
@@ -25,12 +25,12 @@
       "qty": 13,
       "side": "long",
       "avg_entry_price": 360.4,
-      "last_close_price": 359.23,
-      "live_bar_at_screener_read": 340.14,
-      "market_value_at_close": 4669.99,
-      "unrealized_pl_at_close": -15.21,
-      "unrealized_plpc_at_close": -0.00325,
-      "position_pct_of_equity_at_close": 4.97,
+      "last_price_at_pre_market_read": 358.75,
+      "live_bar_at_pre_market_read": 340.14,
+      "market_value": 4663.75,
+      "unrealized_pl": -21.45,
+      "unrealized_plpc": -0.00458,
+      "position_pct_of_equity": 4.96,
       "stop_price_manual_hard": 342.38,
       "stop_price_early_weakness_3d": 349.59,
       "target_price": 396.44,
@@ -40,19 +40,17 @@
       "trailing_stop_order_id": "d4c50a02-d4be-4ad4-9402-b0646ce13136",
       "buy_order_id": "a2784fd4-24b5-407d-a661-db80641f48b3",
       "entry_date": "2026-12-28",
-      "days_held_tds": 0,
+      "days_held_tds": 1,
       "min_hold_tds_strategy": 3,
       "earnings_date": "2027-01-21",
-      "earnings_tds_out": 17,
-      "live_MA20": 340.47,
-      "live_MA50": 325.65,
-      "live_RSI14": 62.65,
+      "earnings_tds_out": 16,
+      "live_MA20": 340.05,
+      "live_MA50": 325.24,
+      "live_RSI14": 62.93,
       "ma_stack_bullish": true,
-      "bar_vs_MA20_delta_pct": -0.097,
-      "screener_regime_today": "Sideways",
-      "screener_regime_yesterday": "Bull",
-      "exit_criteria_check": "HOLD — strategy.md exit requires MA20<MA50 (currently MA20 > MA50 with +$14.82 buffer) or -5% hard stop or -3%/3d early weakness, none triggered; regime flip is a Markov re-score not a strategy exit",
-      "thesis": "GE Aerospace in Markov-Bull-signal regime with +13.6% 1M momentum (now re-scored Sideways regime but signal still positive) and clean MA20>MA50 alignment, catalyst = continuation of December aerospace orderflow (Korean Air $36B 12/19 + Eva Airways $239M 12/23 feeding engine services backlog), timing = Day 2 of >=3 TD hold ahead of Jan 21 earnings (17 TDs out), invalidation = break below MA20 ($340.47) or fresh engine-program negative headline"
+      "bar_vs_MA20_delta_pct": 0.027,
+      "exit_criteria_check": "HOLD -- strategy exit requires MA20<MA50 (currently MA20 > MA50 with +$14.81 buffer) or -5% hard stop or -3%/3d early weakness, none triggered. UPL -0.458% well inside bands. One-bar $340.14 print below MA20 $340.05 by 0.03% is single-bar noise not a trend break.",
+      "thesis": "GE Aerospace in Markov-Bull-signal regime with +13.6% 1M momentum (now re-scored Sideways regime but signal still positive and bullish MA stack INTACT) and clean MA20>MA50 alignment, catalyst = continuation of December aerospace orderflow (Korean Air $36B 12/19 + Eva Airways $239M 12/23 feeding engine services backlog), timing = Day 2 of >=3 TD hold ahead of Jan 21 earnings (16 TDs out), invalidation = break below MA20 ($340.05) or fresh engine-program negative headline"
     }
   ],
   "open_orders": [
@@ -75,87 +73,48 @@
   "screener_phase_b_survivors": 6,
   "screener_phase_c_survivors": 6,
   "screener_phase_d_survivors": 3,
-  "screener_candidates": [
-    {
-      "rank": 1,
-      "symbol": "STX",
-      "regime": "Bull",
-      "markov_signal": 0.168,
-      "stat_bull_pct": 47.6,
-      "sharpe": 1.554,
-      "rsi_14": 66.94,
-      "ma_alignment_literal": "price_above_both_MAs_but_MA20<MA50",
-      "momentum_1m_pct": 19.2,
-      "last_price": 566.77,
-      "live_ma20": 564.26,
-      "live_ma50": 567.25,
-      "earnings_date_est": "2027-01-27",
-      "earnings_tds_out_est": 20,
-      "flags": [
-        "Rule #9 >$500/share cap (max 2 shares OR mandatory day-1 early weakness)",
-        "Historical -$922 loss 2026-10-02 (Patterns #1/#2/#4)",
-        "Goldman downgrade Buy->Neutral 12/03 (but offset by Morgan Stanley high-conviction buy 11/30)"
-      ],
-      "entry4_48h_window": "CLEAN at pre-market (no 12/27-12/28 headline; last negative 12/07 Morgan Stanley PT cut, >5 TDs stale)"
-    },
-    {
-      "rank": 2,
-      "symbol": "AMD",
-      "regime": "Bull",
-      "markov_signal": 0.071,
-      "stat_bull_pct": 45.4,
-      "sharpe": 1.319,
-      "rsi_14": 61.24,
-      "ma_alignment_literal": "price_above_both_MAs_but_MA20<MA50",
-      "momentum_1m_pct": 14.0,
-      "last_price": 507.39,
-      "live_ma20": 456.81,
-      "live_ma50": 483.88,
-      "earnings_date_est": "2027-02-03",
-      "earnings_tds_out_est": 25,
-      "flags": [
-        "Rule #9 >$500/share cap (max 2 shares OR mandatory day-1 early weakness)",
-        "Historical -$520 loss 2026-07-16 (Patterns #1/#2/#4)",
-        "FRESH 12/28 negative catalyst: Export Controls Act price decline (<24h)",
-        "Export Controls Modernization Act of 2026 passed US House 12/22"
-      ],
-      "entry4_48h_window": "FAIL at pre-market (12/28 fiscal.ai headline <24h stale at 09:00 ET 12/29)"
-    },
-    {
-      "rank": 3,
-      "symbol": "ARM",
-      "regime": "Bull",
-      "markov_signal": 0.073,
-      "stat_bull_pct": 45.9,
-      "sharpe": 0.609,
-      "rsi_14": 68.9,
-      "ma_alignment_literal": "price_above_both_MAs_but_MA20<MA50",
-      "momentum_1m_pct": 9.1,
-      "last_price": 158.45,
-      "live_ma20": 172.7,
-      "live_ma50": 186.68,
-      "earnings_date_est": "2027-02-15 (fiscal Q3 end 12/31)",
-      "earnings_tds_out_est": 33,
-      "flags": [
-        "No prior Larz trade history",
-        "FRESH 12/28 negative catalyst: Export Controls Act price decline (<24h)",
-        "BofA PT cut $230->$175 on 12/14 (<15 TDs stale)"
-      ],
-      "entry4_48h_window": "FAIL at pre-market (12/28 fiscal.ai headline <24h stale at 09:00 ET 12/29)"
-    }
-  ],
-  "screener_universe_shift": {
-    "dropped_out": [
-      {"symbol": "GE", "reason": "regime Bull -> Sideways (Phase B regime gate fail; signal +0.207 still positive)"},
-      {"symbol": "GOOGL", "reason": "regime Bear + signal 0.000 (Phase B regime+signal gates fail)"}
-    ],
-    "newly_promoted": [
-      {"symbol": "STX", "rank": 1, "reason": "Sharpe +1.554 leader, bullish regime, +19.2% 1M"},
-      {"symbol": "AMD", "rank": 2, "reason": "Sharpe +1.319, bullish regime, +14.0% 1M"},
-      {"symbol": "ARM", "rank": 3, "reason": "Re-promoted after 12/23-12/24 absence; Sharpe +0.609"}
+  "pre_market_evaluation": {
+    "top_3_evaluated": ["STX", "AMD", "ARM"],
+    "earnings_gate_pass": ["STX", "AMD", "ARM"],
+    "rsi_gate_pass": ["STX", "AMD", "ARM"],
+    "no_trade_decisions": [
+      {
+        "symbol": "STX",
+        "last_price": 566.77,
+        "primary_blockers": [
+          "Entry #1 literal FAIL (price $566.77 < MA50 $567.25 by $0.48)",
+          "Entry #1 strict bullish MA stack FAIL (MA20 $564.26 < MA50 $567.25)",
+          "Rule #10 (no fresh specific one-sentence catalyst with NOW timing; last bullish catalyst Morgan Stanley high-conviction 11/30 is >20 TDs stale; Patterns #1/#2/#4 historical caution from 2026-10-02 -$922 loss on identical thesis)"
+        ],
+        "constraints": ["Rule #9 $566.77>$500/share cap -> max 2 shares + mandatory day-1 early weakness stop"],
+        "entry_4_48h_window": "CLEAN"
+      },
+      {
+        "symbol": "AMD",
+        "last_price": 507.39,
+        "primary_blockers": [
+          "Entry #4 FAIL on fresh <24h negative catalyst (fiscal.ai 2026-12-28 12:31 UTC 'AMD Shares Decline Following President Trump's Decision on Chip Export Restrictions' ~20h stale)",
+          "Entry #1 strict bullish MA stack FAIL (MA20 $456.81 < MA50 $483.88 by $27.07)",
+          "Rule #10 generic 'semi recovery' thesis (2026-07-16 -$520 loss Patterns #1/#2/#4)"
+        ],
+        "constraints": ["Rule #9 $507.39>$500/share cap"],
+        "entry_4_48h_window": "FAIL"
+      },
+      {
+        "symbol": "ARM",
+        "last_price": 158.45,
+        "primary_blockers": [
+          "Entry #1 literal HARD FAIL (price $158.45 below BOTH MAs: -$14.25 to MA20 $172.70, -$28.23 to MA50 $186.68)",
+          "Entry #4 FAIL on fresh <24h negative catalyst (fiscal.ai 2026-12-28 19:02 UTC same export-controls macro ~14h stale)",
+          "Rule #10 (dominant specific catalyst is NEGATIVE: BofA PT cut $230->$175 on 12/14)"
+        ],
+        "constraints": [],
+        "entry_4_48h_window": "FAIL"
+      }
     ]
   },
   "spy_macro_snapshot": {
+    "price_live_ask": 738.19,
     "price_bar": 738.58,
     "ma20": 721.33,
     "ma50": 735.83,
@@ -165,19 +124,19 @@
     "entry_criterion_5_passes": true,
     "notes": "Santa window still open (last 2 TDs 2026 + first TDs 2027). No US macro prints this week. Next FOMC 2027-01-27. Next jobs 2027-01-08."
   },
-  "data_errors": ["MMC: only 0 bars after yahoo + yahoo-direct failures (10th consecutive session; single-ticker; non-blocking)"],
-  "shadow_trades_logged_this_session": [],
-  "shadow_trades_review_due_this_session": "none (screener is a scanner; next +5d reviews 2026-12-31 EOD for ARM/AVGO/TSLA/GE 12/23-12/24; GOOGL +5d 2027-01-05 EOD)",
+  "data_errors": ["MMC: only 0 bars after yahoo + yahoo-direct failures (11th consecutive session; single-ticker; non-blocking)"],
+  "shadow_trades_logged_this_session": ["STX_2026-12-29", "AMD_2026-12-29", "ARM_2026-12-29"],
+  "shadow_trades_review_due_this_session": "none (first reviews due 2026-12-31 EOD for ARM/AVGO/TSLA/GE 12/23-12/24 decisions; GOOGL +5d 2027-01-05 EOD; STX/AMD/ARM +5d 2027-01-05 EOD)",
   "lessons_written_this_session": [
-    "process_note_2026-12-29_nightly_screener_universe_shift"
+    "process_note_2026-12-29_pre-market_three_semi_no_trade"
   ],
   "performance_log_updated": false,
   "performance_summary_stats_updated": [],
   "pr_number": null,
   "pr_merged": null,
   "merge_failed": null,
-  "operator_action_required": "None. Nightly screener complete. Pre-market Step 6 inputs ranked (likely NO_TRADE outcome absent 48h-catalyst roll-off on AMD/ARM; STX cleanest but >$500 cap + Rule #10 specific-thesis gate must clear). Open GE position remains in strategy-exit-compliant state.",
-  "next_session": "Pre-Market Research Tuesday 2026-12-29 09:00 ET.",
+  "operator_action_required": "None. Pre-market complete. All 3 Phase-D survivors NO_TRADE (STX blocked by Entry #1 structure + Rule #10; AMD blocked by fresh 12/28 export-controls news; ARM blocked by price below both MAs + fresh 12/28 news). GE position HOLD Day 2 of >=3 TD minimum hold; bullish stack intact, all stops unviolated. Market-Open 09:45 ET owns execution.",
+  "next_session": "Market Open Execution Tuesday 2026-12-29 09:45 ET.",
   "push_notification_sent": false,
   "push_reason": "Run Footer sections 1 (summary) + 3 (research) notifications sent at end of routine."
 }
