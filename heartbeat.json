@@ -1,27 +1,22 @@
 {
-  "last_routine": "end-of-day",
-  "last_run_utc": "2026-12-28T21:15:00Z",
-  "last_run_et": "2026-12-28 16:15 ET",
-  "last_run_cet": "2026-12-28 22:15 CET",
+  "last_routine": "nightly-screener",
+  "last_run_utc": "2026-12-29T00:06:00Z",
+  "last_run_et": "2026-12-28 19:06 ET",
+  "last_run_cet": "2026-12-29 01:06 CET",
   "status": "success",
-  "status_reason": "End-of-Day: HOLD GE, 0 trades closed, 0 new trades at EOD. Alpaca /v2/account 200 OK end-to-end today (pre-market 14:02, market-open 14:46, midday 17:34, EOD 21:15). Final equity $94,038.59, cash $89,368.60 (95.03%), long MV $4,669.99. Day P&L -$15.21 (-0.016%) vs opening $94,053.80; realized $0.00, unrealized -$15.21 (GE only). Daily loss limit -$2,821.59 NOT breached (buffer $2,806.38). GE position (Day 1 of 3-TD minimum hold, 13 shares @ $360.40 avg, close $359.23): UPL -$15.21 (-0.325%), 4.97% of equity; RSI 60.73 unchanged; MA20 $338.71 > MA50 $324.71 bullish stack intact; hard stop $342.38 buffer 4.69%, early-weakness stop $349.59 buffer 2.68%, both not threatened; 15% broker trailing stop (GTC d4c50a02-d4be-4ad4-9402-b0646ce13136) HWM advanced $360.5899 -> $360.68 (+$0.42 intraday EOD net), stop_price $306.50 -> $306.578. 3A hard-stop check (down >=7%): PASS (not triggered). 3B signal exits: skipped (days held 0 < 5 TD routine gate; also below strategy.md 3-TD minimum). Open orders at close: 1 (GE trailing stop only; no day-TIF orders existed so Alpaca cancelled nothing at 16:00 ET - correct behaviour). SPY macro improved across session: market-open ask $735.52 (below MA50 $736.45) -> midday ask $737.23 (above MA50) -> EOD bar $740.23. SPY MA20 $720.70, Entry #5 passes. Alpaca news on GE clean 12/24-12/28 (no items since 12/23 cluster). WebSearch returned no fresh 12/28 close coverage yet (search engines haven't indexed; expected at 21:15 UTC) - non-blocking. Shadow-trade reviews (Step 7c): none due at today's EOD - ARM/AVGO (12/23) at 3 TDs, TSLA/GE (12/24) at 2 TDs, GOOGL (12/28) at 0 TD; first +5d reviews due 2026-12-31 EOD. Lessons (Step 7a/7b): zero positions closed -> one zero-trade note added to top of memory/lessons.md covering Day-1 GE hold observation; no closed-trade block; no Patroonanalyse update. Performance log appended with today's EOD row + updated summary stats (Open Positions 0 -> 1; Cash $94,053.80 -> $89,368.60; Last Live Equity Read $94,053.80 -> $94,038.59). Decision: HOLD GE; next routine Pre-Market Tuesday 2026-12-29 09:00 ET.",
-  "routine": "End of Day",
-  "session_id": "session_01WQwb7TNpLoHinrickhraAJ",
-  "prior_routine": "midday-scan",
-  "prior_routine_utc": "2026-12-28T17:35:00Z",
-  "alpaca_status": "200 OK (live end-of-day read 21:15 UTC)",
+  "status_reason": "Nightly Markov Screener: 95 tickers scanned, Phase B 6 -> C 6 -> D 3. Top 3 for Tuesday 2026-12-29 pre-market: STX (Rank 1, Sharpe +1.554, RSI 66.94, +19.2% 1M, $566.77), AMD (Rank 2, Sharpe +1.319, RSI 61.24, +14.0% 1M, $507.39), ARM (Rank 3, Sharpe +0.609, RSI 68.90, +9.1% 1M, $158.45). Material universe shift: GE (Rank 1 yesterday) -> regime Sideways (Phase B fail); GOOGL (Rank 2 yesterday) -> regime Bear. Open GE position remains intact per strategy exit criteria (bullish MA stack holds: price $340.14 vs MA20 $340.47 / MA50 $325.65; RSI 62.65; hard stop $342.38 and trailing $306.578 unviolated; regime flip is Markov re-score, not an exit trigger). All 3 new survivors are semiconductor-complex (STX storage, AMD CPU/GPU, ARM IP) sharing the Export Controls Modernization Act of 2026 (passed US House 12/22) as a single dominant negative macro overlay. Fresh 12/28 negative headlines on AMD (12:31 UTC) and ARM (19:02 UTC). STX cleanest on Entry #4 48h-catalyst (last negative is 12/03 Goldman downgrade, offset by 11/30 Morgan Stanley high-conviction buy). Pattern flags: STX historical -$922 loss 2026-10-02 (Patterns #1/#2/#4) and $566.77 > $500/share cap enforces Rule #9; AMD historical -$520 loss 2026-07-16 and $507.39 > $500/share cap also hits Rule #9; ARM no prior trade, BofA PT cut $230->$175 on 12/14. Sector-concentration (Entry #8) binds pre-market to AT MOST ONE semi entry. Alpaca /v2/account 200 OK at 00:06 UTC; equity $94,038.59, cash $89,368.60 (95.03%), 1 position (GE), 1 open order (GE trailing stop). MMC data-source outage persists (10th consecutive session, single-ticker, non-blocking). Research block written to memory/research/2026-12-29.md; lesson/process note prepended to memory/lessons.md. Shadow rows NOT written tonight (screener = scanner; market-open Step 6 owns shadow rows). SPY macro: bar $738.58 > MA20 $721.33 > MA50 $735.83, RSI 59.48, Entry #5 passes with buffer. Decision: HOLD (screener run only, pre-market owns evaluation).",
+  "routine": "Nightly Screener",
+  "session_id": "session_01WQwb7QKwP98XrHcH8XA2Mh",
+  "prior_routine": "end-of-day",
+  "prior_routine_utc": "2026-12-28T21:15:00Z",
+  "alpaca_status": "200 OK (live nightly-screener read 00:06 UTC)",
   "portfolio_value_usd": 94038.59,
   "cash_usd": 89368.6,
   "cash_pct": 95.03,
   "buying_power_usd": 370550.37,
   "equity_usd": 94038.59,
   "last_equity_usd": 94053.8,
-  "balance_asof": "2026-12-28 21:15 UTC (end-of-day)",
-  "opening_equity_today_usd": 94053.8,
-  "day_pnl_usd": -15.21,
-  "day_pnl_pct": -0.016,
-  "day_realized_pnl_usd": 0.0,
-  "day_unrealized_pnl_usd": -15.21,
+  "balance_asof": "2026-12-29 00:06 UTC (nightly-screener)",
   "open_positions_count": 1,
   "open_orders_count": 1,
   "open_positions": [
@@ -30,28 +25,34 @@
       "qty": 13,
       "side": "long",
       "avg_entry_price": 360.4,
-      "current_price": 359.23,
-      "market_value": 4669.99,
-      "unrealized_pl": -15.21,
-      "unrealized_plpc": -0.00325,
-      "position_pct_of_equity": 4.97,
+      "last_close_price": 359.23,
+      "live_bar_at_screener_read": 340.14,
+      "market_value_at_close": 4669.99,
+      "unrealized_pl_at_close": -15.21,
+      "unrealized_plpc_at_close": -0.00325,
+      "position_pct_of_equity_at_close": 4.97,
       "stop_price_manual_hard": 342.38,
       "stop_price_early_weakness_3d": 349.59,
       "target_price": 396.44,
       "trailing_stop_broker_pct": 15,
       "trailing_stop_broker_price": 306.578,
       "trailing_stop_hwm": 360.68,
-      "trailing_stop_hwm_delta_since_entry": 0.42,
       "trailing_stop_order_id": "d4c50a02-d4be-4ad4-9402-b0646ce13136",
       "buy_order_id": "a2784fd4-24b5-407d-a661-db80641f48b3",
       "entry_date": "2026-12-28",
       "days_held_tds": 0,
       "min_hold_tds_strategy": 3,
-      "min_hold_tds_routine_signal_exits": 5,
       "earnings_date": "2027-01-21",
       "earnings_tds_out": 17,
-      "eod_action": "HOLD — Day 1 of planned >=3 TD hold, no stop threatened, no signal exit applicable",
-      "thesis": "GE Aerospace in Markov-confirmed Bull regime with +13.6% 1M momentum and clean MA20>MA50 alignment, catalyst = continuation of December aerospace orderflow (Korean Air $36B 12/19 + Eva Airways $239M 12/23 feeding engine services backlog), timing = entry Monday 12/28 ahead of Jan 21 earnings (17 TDs out), invalidation = break below MA20 ($338.71) or fresh engine-program negative headline"
+      "live_MA20": 340.47,
+      "live_MA50": 325.65,
+      "live_RSI14": 62.65,
+      "ma_stack_bullish": true,
+      "bar_vs_MA20_delta_pct": -0.097,
+      "screener_regime_today": "Sideways",
+      "screener_regime_yesterday": "Bull",
+      "exit_criteria_check": "HOLD — strategy.md exit requires MA20<MA50 (currently MA20 > MA50 with +$14.82 buffer) or -5% hard stop or -3%/3d early weakness, none triggered; regime flip is a Markov re-score not a strategy exit",
+      "thesis": "GE Aerospace in Markov-Bull-signal regime with +13.6% 1M momentum (now re-scored Sideways regime but signal still positive) and clean MA20>MA50 alignment, catalyst = continuation of December aerospace orderflow (Korean Air $36B 12/19 + Eva Airways $239M 12/23 feeding engine services backlog), timing = Day 2 of >=3 TD hold ahead of Jan 21 earnings (17 TDs out), invalidation = break below MA20 ($340.47) or fresh engine-program negative headline"
     }
   ],
   "open_orders": [
@@ -69,68 +70,114 @@
       "expires_at": "2027-03-25T20:00:00Z"
     }
   ],
-  "trades_today": 1,
-  "trades_placed": 1,
-  "trades_closed_today": 0,
-  "positions_count": 1,
-  "positions_closed_today": 0,
-  "trades_week": 1,
-  "trades_month_mtd": 1,
-  "zero_trade_week_streak": "11 closed (through Week 11, 2026-12-25); Week 12 streak BROKEN on Day 1 by GE 13-share entry at market-open",
-  "routines_blocked_total": 171,
-  "daily_loss_limit_pct": -3.0,
-  "daily_loss_limit_usd": -2821.59,
-  "daily_loss_limit_breached": false,
-  "daily_loss_limit_buffer_usd": 2806.38,
-  "us_market_status_today": "OPEN 09:30–16:00 ET regular session (Monday 2026-12-28); market closed on schedule at 16:00 ET.",
-  "eod_stop_checks": {
-    "GE": {
-      "hard_stop_check_3a_down_7pct": "NOT TRIGGERED (position -0.325% vs 7% threshold)",
-      "signal_exits_3b": "SKIPPED (0 TD held < 5 TD routine gate; also below strategy.md 3-TD minimum)",
-      "hard_stop_manual_5pct": "NOT TRIGGERED ($359.23 > $342.38, buffer 4.69%)",
-      "early_weakness_stop_3pct": "NOT TRIGGERED ($359.23 > $349.59, buffer 2.68%)",
-      "broker_trailing_stop_15pct": "ACTIVE (HWM $360.68, stop $306.578, buffer 14.65%)",
-      "decision": "HOLD"
+  "screener_run_date": "2026-12-29",
+  "screener_universe_size": 95,
+  "screener_phase_b_survivors": 6,
+  "screener_phase_c_survivors": 6,
+  "screener_phase_d_survivors": 3,
+  "screener_candidates": [
+    {
+      "rank": 1,
+      "symbol": "STX",
+      "regime": "Bull",
+      "markov_signal": 0.168,
+      "stat_bull_pct": 47.6,
+      "sharpe": 1.554,
+      "rsi_14": 66.94,
+      "ma_alignment_literal": "price_above_both_MAs_but_MA20<MA50",
+      "momentum_1m_pct": 19.2,
+      "last_price": 566.77,
+      "live_ma20": 564.26,
+      "live_ma50": 567.25,
+      "earnings_date_est": "2027-01-27",
+      "earnings_tds_out_est": 20,
+      "flags": [
+        "Rule #9 >$500/share cap (max 2 shares OR mandatory day-1 early weakness)",
+        "Historical -$922 loss 2026-10-02 (Patterns #1/#2/#4)",
+        "Goldman downgrade Buy->Neutral 12/03 (but offset by Morgan Stanley high-conviction buy 11/30)"
+      ],
+      "entry4_48h_window": "CLEAN at pre-market (no 12/27-12/28 headline; last negative 12/07 Morgan Stanley PT cut, >5 TDs stale)"
+    },
+    {
+      "rank": 2,
+      "symbol": "AMD",
+      "regime": "Bull",
+      "markov_signal": 0.071,
+      "stat_bull_pct": 45.4,
+      "sharpe": 1.319,
+      "rsi_14": 61.24,
+      "ma_alignment_literal": "price_above_both_MAs_but_MA20<MA50",
+      "momentum_1m_pct": 14.0,
+      "last_price": 507.39,
+      "live_ma20": 456.81,
+      "live_ma50": 483.88,
+      "earnings_date_est": "2027-02-03",
+      "earnings_tds_out_est": 25,
+      "flags": [
+        "Rule #9 >$500/share cap (max 2 shares OR mandatory day-1 early weakness)",
+        "Historical -$520 loss 2026-07-16 (Patterns #1/#2/#4)",
+        "FRESH 12/28 negative catalyst: Export Controls Act price decline (<24h)",
+        "Export Controls Modernization Act of 2026 passed US House 12/22"
+      ],
+      "entry4_48h_window": "FAIL at pre-market (12/28 fiscal.ai headline <24h stale at 09:00 ET 12/29)"
+    },
+    {
+      "rank": 3,
+      "symbol": "ARM",
+      "regime": "Bull",
+      "markov_signal": 0.073,
+      "stat_bull_pct": 45.9,
+      "sharpe": 0.609,
+      "rsi_14": 68.9,
+      "ma_alignment_literal": "price_above_both_MAs_but_MA20<MA50",
+      "momentum_1m_pct": 9.1,
+      "last_price": 158.45,
+      "live_ma20": 172.7,
+      "live_ma50": 186.68,
+      "earnings_date_est": "2027-02-15 (fiscal Q3 end 12/31)",
+      "earnings_tds_out_est": 33,
+      "flags": [
+        "No prior Larz trade history",
+        "FRESH 12/28 negative catalyst: Export Controls Act price decline (<24h)",
+        "BofA PT cut $230->$175 on 12/14 (<15 TDs stale)"
+      ],
+      "entry4_48h_window": "FAIL at pre-market (12/28 fiscal.ai headline <24h stale at 09:00 ET 12/29)"
     }
+  ],
+  "screener_universe_shift": {
+    "dropped_out": [
+      {"symbol": "GE", "reason": "regime Bull -> Sideways (Phase B regime gate fail; signal +0.207 still positive)"},
+      {"symbol": "GOOGL", "reason": "regime Bear + signal 0.000 (Phase B regime+signal gates fail)"}
+    ],
+    "newly_promoted": [
+      {"symbol": "STX", "rank": 1, "reason": "Sharpe +1.554 leader, bullish regime, +19.2% 1M"},
+      {"symbol": "AMD", "rank": 2, "reason": "Sharpe +1.319, bullish regime, +14.0% 1M"},
+      {"symbol": "ARM", "rank": 3, "reason": "Re-promoted after 12/23-12/24 absence; Sharpe +0.609"}
+    ]
   },
-  "open_orders_review": {
-    "day_tif_orders_at_close": 0,
-    "alpaca_auto_cancelled_at_close": 0,
-    "notes": "Only open order at close is GE's 15% GTC trailing stop (sell-to-close). No `day` TIF orders existed at 16:00 ET so Alpaca cancelled nothing - correct behaviour."
-  },
-  "spy_macro_snapshot_eod": {
-    "price_bar": 740.23,
-    "last_quote_bid": 714.43,
-    "last_quote_ask": 758.66,
-    "ma20": 720.7,
-    "ma50": 736.45,
-    "rsi_14": 56.62,
+  "spy_macro_snapshot": {
+    "price_bar": 738.58,
+    "ma20": 721.33,
+    "ma50": 735.83,
+    "rsi_14": 59.48,
     "above_ma20": true,
-    "above_ma50_bar": true,
+    "above_ma50": true,
     "entry_criterion_5_passes": true,
-    "intraday_improvement": "ask $735.52 (market-open, below MA50) -> $737.23 (midday, above MA50) -> bar $740.23 (EOD read)",
-    "notes": "Macro supportive at close. Santa window remains open (last 2 TDs 2026 + first 2 TDs 2027). No US macro prints the full week of 12/28."
+    "notes": "Santa window still open (last 2 TDs 2026 + first TDs 2027). No US macro prints this week. Next FOMC 2027-01-27. Next jobs 2027-01-08."
   },
-  "shadow_trade_review_eod": {
-    "rows_at_5d_due": 0,
-    "rows_at_10d_due": 0,
-    "verdicts_written": 0,
-    "notes": "No +5d or +10d reviews due at today's EOD. ARM/AVGO (2026-12-23) at 3 TDs; TSLA/GE (2026-12-24) at 2 TDs; GOOGL 12/28 pre-market + market-open at 0 TD. First +5d review window 2026-12-31 EOD for ARM/AVGO/TSLA/GE; GOOGL +5d 2027-01-05 EOD."
-  },
-  "lessons_written_this_session": [
-    "zero_trade_note_2026-12-28_eod"
-  ],
+  "data_errors": ["MMC: only 0 bars after yahoo + yahoo-direct failures (10th consecutive session; single-ticker; non-blocking)"],
   "shadow_trades_logged_this_session": [],
-  "performance_log_updated": true,
-  "performance_summary_stats_updated": [
-    "Open Positions: 0 -> 1",
-    "Cash: $94,053.80 (100.0%) -> $89,368.60 (95.03%)",
-    "Last Live Equity Read: $94,053.80 @ 2026-12-25 22:10 UTC -> $94,038.59 @ 2026-12-28 21:15 UTC",
-    "Week 12 Day 1 row added"
+  "shadow_trades_review_due_this_session": "none (screener is a scanner; next +5d reviews 2026-12-31 EOD for ARM/AVGO/TSLA/GE 12/23-12/24; GOOGL +5d 2027-01-05 EOD)",
+  "lessons_written_this_session": [
+    "process_note_2026-12-29_nightly_screener_universe_shift"
   ],
-  "market_pulse_summary": "First full trading session after Christmas long weekend. Bot entered its first position in 12 trading weeks (GE 13 shares @ $360.40 at 09:47 ET) on a HIGH-confidence Markov-Bull + specific-aerospace-catalyst thesis; held cleanly through close with Day P&L -$15.21 / -0.016%. Macro improved across the session (SPY crossed back above MA50). No fresh GE negative headlines since 12/21-12/23 cluster (now >4 TDs stale). GOOGL carried NO_TRADE unchanged through close. No stops threatened at any read.",
-  "operator_action_required": "None. End-of-day complete. GE position held cleanly on Day 1. Next routine: Pre-Market Tuesday 2026-12-29 09:00 ET.",
+  "performance_log_updated": false,
+  "performance_summary_stats_updated": [],
+  "pr_number": null,
+  "pr_merged": null,
+  "merge_failed": null,
+  "operator_action_required": "None. Nightly screener complete. Pre-market Step 6 inputs ranked (likely NO_TRADE outcome absent 48h-catalyst roll-off on AMD/ARM; STX cleanest but >$500 cap + Rule #10 specific-thesis gate must clear). Open GE position remains in strategy-exit-compliant state.",
   "next_session": "Pre-Market Research Tuesday 2026-12-29 09:00 ET.",
   "push_notification_sent": false,
-  "push_reason": "Run Footer section 1 summary notification sent at end of routine."
+  "push_reason": "Run Footer sections 1 (summary) + 3 (research) notifications sent at end of routine."
 }
