@@ -144,8 +144,8 @@
     "Last Live Equity Read (updated to $93,959.23 @ 2026-12-29 21:15 UTC)",
     "Week 12 cumulative row (Day 1+2 = −$94.57 / −0.100% unrealized GE only)"
   ],
-  "pr_number": null,
-  "pr_merged": null,
+  "pr_number": 549,
+  "pr_merged": true,
   "merge_failed": null,
   "operator_action_required": "None. End-of-Day complete. GE Day-2 close HOLD; all stops unviolated; UPL -2.018% drift inside Day-2 variance but early-weakness buffer narrowed to 1.00%. SPY resolved higher back above MA50 at close. No macro-reversal exit triggered. Day 3 tomorrow is the last day early-weakness stop is in play — if GE drifts past $349.59 intraday, the stop fires regardless of structural checks.",
   "next_session": "Pre-Market Research Wednesday 2026-12-30 09:00 ET.",
