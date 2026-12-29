@@ -13,16 +13,60 @@
 | Avg Loss | -$497.28 |
 | Best Trade | VGK +$22.42 |
 | Worst Trade | KLAC -$965.82 (stop-out during 401 outage, 2026-10-15) |
-| Open Positions | **1** (GE 13 shares @ $360.40 entered 2026-12-28 09:47 ET market-open; Day 1 UPL −$15.21 at close) |
-| Cash | $89,368.60 (95.03%) |
-| Last Live Equity Read | $94,038.59 @ 2026-12-28 21:15 UTC (end-of-day run) |
+| Open Positions | **1** (GE 13 shares @ $360.40 entered 2026-12-28 09:47 ET market-open; Day 2 UPL −$94.56 / −2.018% at EOD 12/29) |
+| Cash | $89,368.59 (95.11%) |
+| Last Live Equity Read | $93,959.23 @ 2026-12-29 21:15 UTC (end-of-day run) |
 | Week 11 (2026-12-21 → 2026-12-25) | **0 trades / $0.00 P&L / 0.00%**; cumulative zero-trade week streak = 11 closed weeks |
 | Week 11 vs SPY est. | ~−100 to −200 bps on a ~+1–2% Santa-rally tape (correct risk call; no setups cleared the gates) |
-| Week 12 (2026-12-28 → 2027-01-01) Day 1 | **1 trade placed (GE BUY 13 @ $360.40), 0 trades closed, Day P&L −$15.21 / −0.016%**; zero-trade week streak BROKEN on Week 12 Day 1 |
+| Week 12 (2026-12-28 → 2027-01-01) Day 2 | **1 trade placed cumulatively (GE BUY 12/28), 0 trades closed Week 12 (Day 1+2); Day-1 P&L −$15.21 / −0.016% + Day-2 P&L −$79.36 / −0.0844% = Week-12 cumulative −$94.57 / −0.100% (unrealized GE only)**; zero-trade week streak BROKEN on Week 12 Day 1 |
 
 ---
 
 ## Trade History
+
+---
+
+### 2026-12-29 (Tuesday) — End of Day **GE Day 2 of ≥3 TD min hold; zero trades placed today; UPL deepened to −$94.56 but all stops unviolated**
+
+| Field | Value |
+|-------|------:|
+| Firing time | 21:15 UTC = 16:15 ET |
+| `/v2/account` | **200 OK** |
+| Start-of-day equity | $94,038.59 |
+| End-of-day equity | **$93,959.23** |
+| Day P&L ($) | **−$79.36** |
+| Day P&L (%) | **−0.0844%** |
+| Cash | $89,368.59 (95.11%) |
+| Long market value | $4,590.64 (GE only) |
+| Open positions | **1 (GE)** |
+| Open orders at close | 1 (GE 15% trailing-stop GTC, `d4c50a02-d4be-4ad4-9402-b0646ce13136`) |
+| Trades today | 0 placed |
+| Positions closed today | 0 |
+| Trades Week 12 cumulative | 1 (Day 1 GE buy; Day 2 flat) |
+| Trades Dec MTD | 1 (21 business days, 1 fill) |
+| Zero-trade week streak | 11 closed (Weeks 1–11); Week 12 streak BROKEN on Day 1 |
+| Daily loss limit −3.00% / −$2,821.16 | **NOT breached** (buffer $2,741.80 / 2.916%) |
+| Routines blocked running total | 171 (unchanged — this routine succeeded) |
+| US market status | **OPEN** 09:30–16:00 ET regular session, 2nd full session after Christmas long weekend |
+
+**Trades Executed today:** NONE.
+
+**Open position at close:**
+| Symbol | Qty | Avg Entry | Close | Market Value | UPL | UPL% | % of equity | Days held |
+|--------|----:|----------:|------:|-------------:|----:|-----:|-----------:|----------:|
+| GE | 13 | $360.40 | $353.13 | $4,590.64 | **−$94.56** | **−2.018%** | 4.89% | 2/3 TDs |
+
+**Trailing-stop progression (GE 15% GTC):** 12/28 close HWM $360.68 / stop $306.578 → 12/29 pre-mkt HWM $360.68 / stop $306.578 → 12/29 open HWM $360.68 / stop $306.578 → 12/29 midday HWM $360.68 / stop $306.578 → 12/29 EOD HWM $360.68 / stop $306.578 (**unchanged all day** — GE never printed above the 12/28 HWM, so the trail did not walk).
+
+**Manual stop watch (GE EOD):** hard stop $342.38 buffer $10.75 / **3.04%** — NOT triggered. Early-weakness stop $349.59 (−3%, first 3 TDs) buffer $3.54 / **1.00%** — NOT triggered, but **narrowed from 2.55% pre-market → 2.02% open → 1.24% midday → 1.00% EOD**. Day 3 tomorrow is the last day the early-weakness stop is active.
+
+**Macro at close:** SPY bar $738.58, live last $736.24 > MA20 $721.33 > MA50 $735.83 (**bar above MA50 by $2.75 / +0.37%**). SPY RSI 59.48 neutral. Intraday arc: open $738.00 → midday $735.81 (−0.30%, $0.02 below MA50) → close $738.58 (+0.37% vs midday, back above MA50). **Macro-reversal exit criterion NOT triggered** — SPY closed above 50-day MA. No fresh US macro prints this week; next FOMC 2027-01-27, next jobs 2027-01-08.
+
+**Decision:** HOLD GE (Day 2 of ≥3 TD min hold). No exits, no new entries today. Clean Day-2 hold despite UPL drift to −2.018%; thesis intact; all structural checks pass (MA stack bullish, RSI neutral, news clean, earnings 15 TDs out). Next routine: Pre-Market Wednesday 2026-12-30 09:00 ET (owns Day-3 hold check and AMD/ARM 48h-catalyst roll-off).
+
+**Shadow-trade review (Step 7c):** no +5d/+10d reviews due at today's EOD. First review window: 2026-12-30 EOD at earliest (ARM/AVGO 12/23 decisions); TSLA/GE 12/24 rows at 2026-12-31 EOD; GOOGL 12/28 rows + STX/AMD/ARM 12/29 rows (6 added today) at 2027-01-05 EOD / +10d 2027-01-12 EOD.
+
+**Lessons written:** one zero-trade note / Day-2 process observation added to top of `memory/lessons.md` (Step 7b). No closed-trade lesson block (zero trades closed); no Patroonanalyse update.
 
 ---
 
