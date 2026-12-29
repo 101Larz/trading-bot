@@ -1,22 +1,26 @@
 {
-  "last_routine": "market-open",
-  "last_run_utc": "2026-12-29T14:47:00Z",
-  "last_run_et": "2026-12-29 09:47 ET",
-  "last_run_cet": "2026-12-29 15:47 CET",
+  "last_routine": "midday-scan",
+  "last_run_utc": "2026-12-29T17:35:00Z",
+  "last_run_et": "2026-12-29 12:35 ET",
+  "last_run_cet": "2026-12-29 18:35 CET",
   "status": "success",
-  "status_reason": "Market-Open Execution complete. Alpaca /v2/account 200 OK at 14:46 UTC; equity $94,015.70 (-$16.64 vs pre-market 14:03 UTC, driven by GE UPL drift -$21.45 -> -$36.53 over 43 min), cash $89,368.59 (95.06%), 1 position (GE 13 @ $360.40 UPL -$36.53 / -0.78%), 1 open order (GE 15% trailing-stop GTC HWM $360.68 stop $306.578 unchanged). All 3 Phase-D survivors re-confirmed NO_TRADE at live quote with blocker composition SHIFTED by gap moves: (1) STX gap-up $566.77 -> $602.71 (+6.3%) means Entry #1 literal now PASSES, but Step 4 #2 RSI 66.94 > 65 routine cap now the operative blocker + Entry #1 strict stack still FAILS (MA20<MA50 by $2.99) + Rule #10 generic-thesis still FAILS (MS 11/30 >20 TDs stale; Patterns #1/#2/#4 historical). 4.2% bid-ask spread. (2) AMD gap-down $507.39 -> $479.10 (-5.57%) confirms export-controls overhang: Entry #1 literal now ALSO FAILS (ask < MA50 by $4.78) + Entry #4 fresh 12/28 negative still in 48h window + strict stack FAILS + Rule #10. (3) ARM gap-up $158.45 -> ask $195.00 bid $172.80 (11.4% spread at open): Step 4 #2 RSI 68.90 > 65 + Entry #4 fresh 12/28 + strict stack FAILS + Rule #10 catalyst NEGATIVE. GE HOLD Day 2 of >=3 TD min hold: all stops unviolated (hard $342.38 buffer 4.16%; early-weakness $349.59 buffer 2.02%; broker trail $306.578 buffer 14.42%); bullish MA stack INTACT (MA20 $340.05 > MA50 $325.24 by $14.81); RSI 62.93; GE news feed 12/27-12/29 clean. SPY macro PASSES ($738.00 > MA20 $721.33 by $16.67). 3 market-open shadow rows written (STX/AMD/ARM at live ask prices with shifted blockers). Rule Scorecard: Entry #4 export-controls at 3 blocks on 12/29 alone; Step 4 #2 RSI cap at 2 new blocks; Entry #1 gap-down below MA50 at 1 new block (AMD). MMC outage persists (12th session; single-ticker; non-blocking). Decision: NO_TRADE all 3 Phase-D survivors; HOLD GE Day 2. Next routine: Midday Scan 12:30 ET.",
-  "routine": "Market Open Execution",
-  "session_id": "session_01WQwb7RLDm9JAZpqB11sMR5",
-  "prior_routine": "pre-market",
-  "prior_routine_utc": "2026-12-29T14:03:00Z",
-  "alpaca_status": "200 OK (live market-open read 14:46 UTC)",
-  "portfolio_value_usd": 94015.70,
+  "status_reason": "Midday Scan complete. Alpaca /v2/account 200 OK at 17:35 UTC; equity $93,967.34 (-$48.36 vs market-open 14:46 UTC $94,015.70; -$71.25 / -0.076% day P&L vs EOD 12/28 $94,038.59), cash $89,368.59 (95.11%), 1 position (GE 13 @ $360.40 UPL -$86.45 / -1.85%), 1 open order (GE 15% trailing-stop GTC HWM $360.68 stop $306.578 unchanged — price never printed above HWM today). Daily loss limit -3.00% / -$2,821.16 NOT breached (buffer $2,749.91 / 2.924%). GE HOLD Day 2 of >=3 TD min hold: all stops unviolated (hard $342.38 buffer 3.26%; early-weakness $349.59 buffer 1.24%; broker trail $306.578 buffer 13.37%); bullish MA stack INTACT (MA20 $340.05 > MA50 $325.24 by $14.81); RSI 62.93 neutral; Step 3A hard 7% not triggered; Step 3B signal exits blocked by routine 5-day gate (Day 2 of 5). UPL drift today: market-open -$36.53 -> midday -$86.45 (Δ -$49.92 over ~3h, -0.106% of equity, inside Day-2 variance; early-weakness buffer narrowed 2.02% -> 1.24%). GE news feed 12/26-12/29 clean; WebSearch 12/29 GE news empty. No market-pulse surprise (WebSearch returned stale 2025 coverage — thin-tape day). SPY macro drift: ask $738.00 at market-open -> last $735.81 midday (-$2.19 / -0.30%); still above MA20 by $14.48 so Entry #5 passes with room, but SPY is $0.02 below MA50 — not yet a macro exit trigger (requires confirmed 50-day MA break). No new entries at midday per routine; STX/AMD/ARM blockers from market-open are structural and do not clear mid-session. Only open order is GE trailing stop (nothing to cancel). No shadow rows added (midday is position-management, not entry evaluation). MMC outage persists (13th session; single-ticker; non-blocking). Decision: HOLD GE; NO new entries. Next routine: End-of-Day 16:15 ET.",
+  "routine": "Midday Scan",
+  "session_id": "session_01WQwb7TyxwR2HpND1QmEeDW",
+  "prior_routine": "market-open",
+  "prior_routine_utc": "2026-12-29T14:47:00Z",
+  "alpaca_status": "200 OK (live midday read 17:35 UTC)",
+  "portfolio_value_usd": 93967.34,
   "cash_usd": 89368.59,
-  "cash_pct": 95.06,
-  "buying_power_usd": 370486.27,
-  "equity_usd": 94015.70,
+  "cash_pct": 95.11,
+  "buying_power_usd": 370350.86,
+  "equity_usd": 93967.34,
   "last_equity_usd": 94038.59,
-  "balance_asof": "2026-12-29 14:46 UTC (market-open 09:46 ET)",
+  "balance_asof": "2026-12-29 17:35 UTC (midday 12:35 ET)",
+  "day_pnl_usd": -71.25,
+  "day_pnl_pct": -0.00076,
+  "daily_loss_limit_breached": false,
+  "daily_loss_limit_buffer_usd": 2749.91,
   "open_positions_count": 1,
   "open_orders_count": 1,
   "open_positions": [
@@ -25,14 +29,14 @@
       "qty": 13,
       "side": "long",
       "avg_entry_price": 360.4,
-      "last_price_at_market_open_read": 357.59,
-      "live_bar_at_market_open_read": 359.23,
-      "live_ask": 361.80,
+      "last_price_at_midday_read": 353.75,
+      "live_bar_at_midday_read": 359.23,
+      "live_ask": 353.92,
       "live_bid": 339.81,
-      "market_value": 4647.11,
-      "unrealized_pl": -36.53,
-      "unrealized_plpc": -0.0078,
-      "position_pct_of_equity": 4.94,
+      "market_value": 4598.75,
+      "unrealized_pl": -86.45,
+      "unrealized_plpc": -0.01845,
+      "position_pct_of_equity": 4.89,
       "stop_price_manual_hard": 342.38,
       "stop_price_early_weakness_3d": 349.59,
       "target_price": 396.44,
@@ -50,9 +54,22 @@
       "live_MA50": 325.24,
       "live_RSI14": 62.93,
       "ma_stack_bullish": true,
-      "ma20_buffer_pct_at_live_price": 5.14,
-      "exit_criteria_check": "HOLD -- Day 2 of planned >=3 TD min hold; only hard stop (-5%) and early-weakness stop (-3%/3d) can close before Day 3; neither triggered. Bullish MA stack intact (MA20 > MA50 by $14.81). UPL -0.78% well inside bands. GE news feed 12/27-12/29 clean; no fresh negative catalyst. Broker 15% trailing GTC unchanged at HWM $360.68 / stop $306.578 (buffer 14.42%).",
-      "thesis": "GE Aerospace in Markov-Bull-signal regime with +13.6% 1M momentum (now re-scored Sideways regime but signal still positive and bullish MA stack INTACT at Day 2) and clean MA20>MA50 alignment, catalyst = continuation of December aerospace orderflow (Korean Air $36B 12/19 + Eva Airways $239M 12/23 feeding engine services backlog), timing = Day 2 of >=3 TD hold ahead of Jan 21 earnings (16 TDs out), invalidation = break below MA20 ($340.05) or fresh engine-program negative headline"
+      "ma20_buffer_pct_at_live_price": 4.08,
+      "step_3a_hard7_triggered": false,
+      "step_3a_hard5_manual_triggered": false,
+      "step_3b_signal_exits_eligible": false,
+      "step_3b_block_reason": "Day 2 of routine's 5-day gate for signal exits",
+      "exit_criteria_check": "HOLD -- Day 2 of planned >=3 TD min hold; routine 5-day gate blocks Step 3B signal exits; only Step 3A hard 7% (strategy.md hard 5%) and early-weakness 3% (first 3 TDs) can close before Day 3; none triggered. Bullish MA stack intact (MA20 > MA50 by $14.81). UPL -1.85% drift inside Day-2 variance but early-weakness buffer narrowed from 2.02% at market-open to 1.24% at midday. GE news feed clean 12/27-12/29; no fresh negative catalyst. Broker 15% trailing GTC unchanged at HWM $360.68 / stop $306.578 (buffer 13.37%).",
+      "thesis": "GE Aerospace in Markov-Bull-signal regime with +13.6% 1M momentum (now re-scored Sideways regime but signal still positive and bullish MA stack INTACT at Day 2) and clean MA20>MA50 alignment, catalyst = continuation of December aerospace orderflow (Korean Air $36B 12/19 + Eva Airways $239M 12/23 feeding engine services backlog), timing = Day 2 of >=3 TD hold ahead of Jan 21 earnings (16 TDs out), invalidation = break below MA20 ($340.05) or fresh engine-program negative headline",
+      "upl_drift_today": {
+        "market_open_upl_usd": -36.53,
+        "midday_upl_usd": -86.45,
+        "delta_usd": -49.92,
+        "delta_pct_of_equity": -0.00053,
+        "elapsed_minutes": 169,
+        "early_weakness_buffer_pct_at_market_open": 2.02,
+        "early_weakness_buffer_pct_at_midday": 1.24
+      }
     }
   ],
   "open_orders": [
@@ -70,84 +87,61 @@
       "expires_at": "2027-03-25T20:00:00Z"
     }
   ],
-  "screener_run_date": "2026-12-29",
-  "screener_universe_size": 95,
-  "screener_phase_b_survivors": 6,
-  "screener_phase_c_survivors": 6,
-  "screener_phase_d_survivors": 3,
-  "market_open_evaluation": {
-    "top_3_evaluated": ["STX", "AMD", "ARM"],
-    "live_quotes_at_market_open": {
-      "STX": {"last": 602.71, "bid": 578.55, "ask": 602.71, "delta_vs_pre_mkt_pct": 6.34, "spread_pct": 4.17},
-      "AMD": {"last": 479.10, "bid": 476.00, "ask": 479.10, "delta_vs_pre_mkt_pct": -5.57, "spread_pct": 0.65},
-      "ARM": {"last": 195.00, "bid": 172.80, "ask": 195.00, "delta_vs_pre_mkt_pct_ask": 23.07, "delta_vs_pre_mkt_pct_bid": 9.06, "spread_pct": 11.39}
-    },
-    "no_trade_decisions": [
-      {
-        "symbol": "STX",
-        "live_ask": 602.71,
-        "primary_blockers": [
-          "Market-open Step 4 #2 RSI cap FAIL (RSI 66.94 > 65 routine cap, tighter than strategy.md 70 cap)",
-          "Entry #1 strict bullish MA stack FAIL (MA20 $564.26 < MA50 $567.25 by $2.99, unchanged vs pre-market)",
-          "Rule #10 generic-thesis FAIL (Morgan Stanley high-conviction 11/30 >20 TDs stale; Patterns #1/#2/#4 from 2026-10-02 -$922 loss on identical 'storage/AI' thesis)"
-        ],
-        "notes": ["Entry #1 literal now PASSES at live ask (price > both MAs) thanks to +6.3% gap-up with no fresh catalyst", "Bid-ask spread 4.2%"],
-        "entry_4_48h_window": "CLEAN"
-      },
-      {
-        "symbol": "AMD",
-        "live_ask": 479.10,
-        "primary_blockers": [
-          "Entry #1 literal FAIL at gap-down open (ask $479.10 < MA50 $483.88 by $4.78)",
-          "Entry #4 48h negative-catalyst window still active (12/28 export-controls headline ~22h stale at session)",
-          "Entry #1 strict bullish MA stack FAIL (MA20 $456.81 < MA50 $483.88 by $27.07)",
-          "Rule #10 generic 'semi recovery' thesis (2026-07-16 -$520 loss Patterns #1/#2/#4)"
-        ],
-        "notes": ["Gap-down -5.57% from pre-market confirms export-controls overhang is still actively pressing", "Spread 0.65% normal"],
-        "entry_4_48h_window": "FAIL"
-      },
-      {
-        "symbol": "ARM",
-        "live_ask": 195.00,
-        "live_bid": 172.80,
-        "primary_blockers": [
-          "Market-open Step 4 #2 RSI cap FAIL (RSI 68.90 > 65 routine cap)",
-          "Entry #4 48h negative-catalyst window still active (12/28 export-controls)",
-          "Entry #1 strict bullish MA stack FAIL (MA20 $172.70 < MA50 $186.68 by $13.98)",
-          "Rule #10 dominant specific catalyst remains NEGATIVE (BofA PT cut $230->$175 on 12/14)",
-          "11.4% bid-ask spread makes mid-point execution unreliable even if gates cleared"
-        ],
-        "notes": ["Entry #1 literal passes at ask $195.00 (bid $172.80 exactly at MA20 — true-fill economics poor)"],
-        "entry_4_48h_window": "FAIL"
-      }
-    ]
-  },
   "spy_macro_snapshot": {
-    "price_live_ask": 738.00,
-    "price_live_bid": 737.66,
+    "price_live_ask": 735.81,
+    "price_live_bid": 735.79,
     "price_bar": 738.58,
     "ma20": 721.33,
     "ma50": 735.83,
     "rsi_14": 59.48,
     "above_ma20": true,
-    "above_ma50_literal_last": true,
+    "above_ma50_literal_last": false,
+    "ma50_diff_at_last": -0.02,
     "strict_stack_ma20_above_ma50": false,
     "entry_criterion_5_passes": true,
-    "notes": "Mixed strict stack (MA20<MA50 by $14.50) but Entry #5 passes on price > MA20 with $16.67 buffer. Stable macro backdrop at open."
+    "intraday_drift_vs_open_usd": -2.19,
+    "intraday_drift_vs_open_pct": -0.003,
+    "notes": "SPY last $735.81 slipped $0.02 BELOW MA50 $735.83; Entry #5 (checks MA20) still passes with $14.48 buffer. Not yet a macro-reversal exit trigger (requires confirmed break below 50-day MA — needs EOD close confirmation). Watch at EOD."
   },
-  "data_errors": ["MMC: only 0 bars after yahoo + yahoo-direct failures (12th consecutive session; single-ticker; non-blocking)"],
-  "shadow_trades_logged_this_session": ["STX_2026-12-29_market-open", "AMD_2026-12-29_market-open", "ARM_2026-12-29_market-open"],
+  "step_3_health_summary": {
+    "daily_loss_limit_breached": false,
+    "step_3a_hard7_triggered_any_position": false,
+    "step_3b_signal_exits_eligible_any_position": false,
+    "ma_stack_broken_any_position": false,
+    "fresh_negative_catalyst_any_position": false,
+    "action": "HOLD all positions; no exits triggered"
+  },
+  "step_4_market_pulse": {
+    "fresh_midday_headline_moving_market": false,
+    "websearch_queries_tried": [
+      "stock market news midday today December 29 2026",
+      "S&P 500 performance today December 29 2026",
+      "GE Aerospace news December 29 2026"
+    ],
+    "websearch_results": "no fresh 12/29 2026 midday item; stale 2025 coverage dominant — confirms quiet thin-holiday-tape",
+    "ge_news_latest_item_age_tds": 5,
+    "ge_fresh_negative_in_48h": false,
+    "thesis_intact": true
+  },
+  "step_5_orders_review": {
+    "unfilled_buys_this_morning": 0,
+    "orders_cancelled": 0,
+    "orders_remaining": 1,
+    "notes": "Only open order is the GE 15% trailing-stop GTC — unchanged; HWM $360.68 did not walk today (price never printed above open high)."
+  },
+  "data_errors": ["MMC: only 0 bars after yahoo + yahoo-direct failures (13th consecutive session; single-ticker; non-blocking)"],
+  "shadow_trades_logged_this_session": [],
   "shadow_trades_review_due_this_session": "none (first reviews due 2026-12-31 EOD for ARM/AVGO/TSLA/GE 12/23-12/24 decisions; GOOGL 12/28 +5d 2027-01-05 EOD; STX/AMD/ARM 12/29 pre-mkt + market-open +5d 2027-01-05 EOD)",
   "lessons_written_this_session": [
-    "process_note_2026-12-29_market-open_three_semi_no_trade_live_reconfirm"
+    "process_note_2026-12-29_midday_ge_day2_hold_quiet_tape"
   ],
   "performance_log_updated": false,
   "performance_summary_stats_updated": [],
   "pr_number": null,
   "pr_merged": null,
   "merge_failed": null,
-  "operator_action_required": "None. Market-open complete. All 3 Phase-D survivors NO_TRADE re-confirmed at live quote with blocker composition shifted by gap moves (STX gap-up clears Entry #1 literal but Step 4 #2 RSI cap is now operative; AMD gap-down adds Entry #1 literal fail on top of Entry #4; ARM gap-up clears Entry #1 literal at ask but Step 4 #2 RSI cap + Entry #4 + 11.4% spread all block). GE position HOLD Day 2 of >=3 TD minimum hold; bullish stack intact, all stops unviolated; UPL -$36.53 drift inside normal variance. Midday Scan 12:30 ET owns live GE re-check and whether export-controls 48h window begins to clear on AMD/ARM pre-close.",
-  "next_session": "Midday Scan Tuesday 2026-12-29 12:30 ET.",
+  "operator_action_required": "None. Midday scan complete. GE Day-2 HOLD; all stops unviolated; UPL -1.85% drift inside Day-2 variance but early-weakness buffer narrowed to 1.24%. SPY $0.02 below MA50 at last — Entry #5 still passes but macro-reversal exit criterion begins to tick if EOD closes below 50-day MA. No new entries at midday (routine mandate). End-of-Day 16:15 ET owns final Day-2 close read and the SPY MA50 close check.",
+  "next_session": "End-of-Day Tuesday 2026-12-29 16:15 ET.",
   "push_notification_sent": false,
-  "push_reason": "Run Footer section 1 (summary) notification sent at end of routine; no BLOCKED step this routine so no fail notification; market-open is not pre-market or nightly screener so no research notification required."
+  "push_reason": "Run Footer section 1 (summary) notification sent at end of routine; no BLOCKED step this routine so no fail notification; midday is not pre-market or nightly screener so no research notification required."
 }
