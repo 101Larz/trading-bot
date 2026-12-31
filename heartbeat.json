@@ -1,22 +1,22 @@
 {
-  "last_routine": "midday-scan",
-  "last_run_utc": "2026-12-31T17:40:00Z",
-  "last_run_et": "2026-12-31 12:40 ET",
-  "last_run_cet": "2026-12-31 18:40 CET",
+  "last_routine": "end-of-day",
+  "last_run_utc": "2026-12-31T21:16:00Z",
+  "last_run_et": "2026-12-31 16:16 ET",
+  "last_run_cet": "2026-12-31 22:16 CET",
   "status": "success",
-  "status_reason": "Midday Scan Thursday 2026-12-31 12:33 ET (17:33 UTC): Alpaca /v2/account 200 OK; HARD 5% STOP FIRED on GE at 17:34 UTC — GE last $339.42 vs entry $360.40 = -5.82% breached the $342.38 trigger. Executed cancel-all (GE 15% trailing-stop GTC d4c50a02-d4be-4ad4-9402-b0646ce13136 cancelled, HTTP 207) then limit-close GE 13 @ $326.93 (bid $327.75 - 0.25% per strategy.md). Order 88f2b540-e36d-4724-a44e-290e8883967c filled within 2 seconds at $339.17 avg (Alpaca paper simulator gave mid-fill well above the stale yfinance bid). REALIZED P&L -$275.99 / -5.89%, hold 4 TDs / 3 cal days. Post-close equity $93,777.80, 100% cash, 0 positions, 0 open orders. Daily P&L -$86.97 / -0.0926% (daily loss limit -3% NOT breached, buffer $2,728.97 / 2.908%). Conflict resolution: midday routine Step 3A text (>=7% hard-stop threshold) is stale vs CLAUDE.md Non-Negotiable Risk Rules + strategy.md Exit Criteria (both 5%). CLAUDE.md wins. Patroonanalyse check: NO pattern from the table repeated — #1 stop on time, #2 HIGH confidence, #3 single position, #4 marginal ($360 < $500 cap), #5 specific thesis, #6 +13.6% 1M at entry, #7 first GE trade. Thesis at exit was structurally intact (Dec aerospace orderflow + fresh 12/31 US Army $169.9M contract + MA stack bullish $15 gap + RSI 52.91 + earnings 13 TDs out) — loss from broad-tape risk-off drift on NYE half-day, not thesis break. SPY macro live at 17:37 UTC: $719.90 BELOW MA20 $721.26 AND BELOW MA50 $734.66 by -$14.76 / -2.01% — first session this week where live breaks both MAs. Simultaneous GE hard-stop + SPY break consistent with broad-tape risk-off drift. Half-day 13:00 ET bar close owns operative macro MA50 check but MOOT since portfolio is 100% cash. STX/WDC unchanged NO_TRADE (Rule #10 + Pattern — same stack as market-open; midday is not entry-eval). No new shadow rows at midday. Mandatory post-close admin: one lesson block appended to top of memory/lessons.md (Patroonanalyse checked — no pattern repeated, stop fired on time, loss -5.5x smaller than historical avg -$497.28); Summary Statistics in memory/performance.md updated (Total Closed 13->14, Losing 12->13, Win Rate 7.7%->7.1%, Total Realized -$5,943.89 -> -$6,219.88, Avg Loss -$497.28 -> -$480.18); full trade entry appended to Trade History; journal midday block appended; research log midday block appended. Trade notification sent via scripts/notify.py trade. Decision: GE CLOSED on hard 5% stop; NO_TRADE on STX/WDC; portfolio 100% cash entering Thursday 13:00 ET half-day close + Friday 2027-01-01 full-close NYE.",
-  "routine": "Midday Scan",
-  "session_id": "session_01WQwb7RsqYaUuYq5pFLVxGV",
-  "prior_routine": "market-open",
-  "prior_routine_utc": "2026-12-31T14:48:00Z",
-  "alpaca_status": "200 OK (midday live read 17:33-17:37 UTC; fill at 17:36 UTC)",
+  "status_reason": "End-of-Day Thursday 2026-12-31 16:15 ET (21:15 UTC) post half-day 13:00 ET close. Alpaca /v2/account 200 OK at 21:16 UTC; equity $93,777.80 (100% cash) unchanged vs midday post-close read (zero trades between midday 12:36 ET GE close and EOD). Day P&L -$86.97 / -0.0926% vs 12/30 close $93,864.77; daily loss limit -3% NOT breached (buffer $2,728.97 / 2.908%). Realized today -$275.99 (GE hard 5% stop at midday); unrealized $0.00. SPY Alpaca daily close $723.07 < MA50 $734.66 by -$11.59 / -1.58% AND < MA20 $721.26 by $1.81 -- first session this week where SPY closes below both MAs. Macro-reversal exit criterion FIRES at bar close but MOOT (portfolio already 100% cash after midday GE close). Week 12 CLOSES: equity $94,053.80 -> $93,777.80 = -$276.00 / -0.293%; 1 trade placed + 1 closed (GE -$275.99 / -5.89% hard 5% stop); win rate 0% (1 loss / 1 closed); zero-trade week streak 11 BROKEN on Week 12 Day 1; SPY Week 12 -2.32% so bot outperformed by ~200 bps relatively by being mostly cash. Shadow-trade +5d reviews on four 12/24 TSLA/GE rows: TSLA pre-mkt $411.15 -> $389.96 -5.15% GOOD PASS; TSLA mkt-open $395.47 -> $389.96 -1.39% NEUTRAL; GE pre-mkt $374.81 -> $340.86 -9.06% GOOD PASS; GE mkt-open $358.54 -> $340.86 -4.93% GOOD PASS. No MISSED WIN / LUCKY PASS triggered; no Step 7c lesson block. Rule Scorecard updated: Entry #4 48h-catalyst gate now 2 good passes (first scored verdicts; rule working as designed, corroborated by live GE taken-trade loss); R/R-Min retired gate 2 good passes on the retired gate. STX/WDC NO_TRADE unchanged across all four Thursday routines (Rule #10 specific-thesis gate the sole operative blocker). EOD lesson block appended to top of memory/lessons.md (process note covering half-day close scope + Week 12 close + first scored +5d verdicts + Pattern observation); EOD snapshot appended to memory/performance.md EOD Snapshots section; Summary Statistics confirm no-change vs midday (zero trades EOD); research block appended to memory/research/2026-12-31.md; journal EOD section appended to journal/2026-12-31.md; shadow-trades.md updated with +5d verdicts for all four 12/24 rows. Friday 2027-01-01 NYSE full-close NYE -- no routines fire. Nightly screener Sun 2027-01-03 ~01:05 CET. Pre-Market Monday 2027-01-05 09:00 ET owns first live 2027 session. MMC data-source outage persists (23rd consecutive session; single-ticker; non-blocking). Routine Step 3A >=7% hard-stop text still stale vs CLAUDE.md Non-Negotiable 5% -- recommend reconciliation at January weekly review (operator decides).",
+  "routine": "End of Day",
+  "session_id": "session_01WQwb7QwACNzJuuSf68x9os",
+  "prior_routine": "midday-scan",
+  "prior_routine_utc": "2026-12-31T17:40:00Z",
+  "alpaca_status": "200 OK (EOD live read 21:16 UTC)",
   "portfolio_value_usd": 93777.80,
   "cash_usd": 93777.80,
   "cash_pct": 100.00,
   "buying_power_usd": 375111.20,
   "equity_usd": 93777.80,
   "last_equity_usd": 93864.77,
-  "balance_asof": "2026-12-31 17:37 UTC (midday post-close)",
+  "balance_asof": "2026-12-31 21:16 UTC (EOD post half-day close)",
   "day_pnl_usd": -86.97,
   "day_pnl_pct": -0.0926,
   "day_realized_pnl_usd": -275.99,
@@ -47,80 +47,73 @@
       "realized_pnl_usd": -275.99,
       "realized_pnl_pct": -5.89,
       "exit_trigger": "Hard 5% stop at $342.38 (strategy.md Exit Criteria / CLAUDE.md Non-Negotiable); routine Step 3A text (>=7%) stale vs CLAUDE.md -- CLAUDE.md wins",
-      "buy_order_id": "a2784fd4-24b5-407d-a661-db80641f48b3",
-      "sell_order_id": "88f2b540-e36d-4724-a44e-290e8883967c",
-      "trailing_stop_cancelled_order_id": "d4c50a02-d4be-4ad4-9402-b0646ce13136",
-      "thesis_at_exit": "Structurally intact (Dec aerospace orderflow; MA stack bullish $15 gap; RSI 52.91 neutral; earnings 13 TDs out; fresh positive 12/31 US Army $169.9M contract). Loss from broad-tape risk-off drift on NYE half-day, not thesis break.",
-      "patroonanalyse_check": "NO pattern from the table repeated. Stop fired on time (#1 not repeated). Process worked as designed. Loss -5.5x smaller than historical avg -$497.28.",
-      "notifications_sent": ["notify.py trade (Slack OK)"]
+      "patroonanalyse_check": "NO pattern from the table repeated. Stop fired on time. Loss -5.5x smaller than historical avg -$497.28."
     }
   ],
-  "screener_run_date": "2026-12-31",
-  "screener_universe_count": 95,
-  "screener_phase_b_survivors": 3,
-  "screener_phase_c_survivors": 2,
-  "screener_phase_d_survivors": 2,
-  "screener_candidates": 2,
-  "screener_top_candidates_midday_status": [
+  "week12_close": {
+    "week_start_equity": 94053.80,
+    "week_end_equity": 93777.80,
+    "week_pnl_usd": -276.00,
+    "week_pnl_pct": -0.293,
+    "trades_placed": 1,
+    "trades_closed": 1,
+    "win_rate_week_pct": 0.0,
+    "zero_trade_week_streak_broken_on_day_1": true,
+    "spy_week_pct": -2.32,
+    "relative_vs_spy_bps": 203
+  },
+  "screener_top_candidates_eod_status": [
     {
       "rank": 1,
       "ticker": "STX",
-      "midday_verdict": "NO_TRADE (unchanged from market-open; midday is not entry-eval)",
-      "blockers": ["Rule #10 (only positive catalyst Morgan Stanley 11/30 21 TDs stale)", "Pattern #1/#2/#4 (2026-10-02 -$922 identical thesis)", "Entry #7 HIGH confidence unachievable", "Rule #9 >$500 cap"]
+      "eod_verdict": "NO_TRADE (unchanged from midday; EOD is not entry-eval)",
+      "blockers": ["Rule #10 (only positive catalyst Morgan Stanley 11/30 is 21 TDs stale)", "Pattern #1/#2/#4 (2026-10-02 -$922 identical thesis)", "Entry #7 HIGH confidence unachievable", "Rule #9 >$500 cap"]
     },
     {
       "rank": 2,
       "ticker": "WDC",
-      "midday_verdict": "NO_TRADE (unchanged from market-open; midday is not entry-eval)",
+      "eod_verdict": "NO_TRADE (unchanged from midday; EOD is not entry-eval)",
       "blockers": ["Rule #10 (dominant 30-day catalysts negative analyst PT cuts)", "Pattern #5 (generic storage/AI/neocloud)", "Entry #7 HIGH confidence unachievable"]
     }
   ],
-  "spy_macro_snapshot_midday": {
-    "price_last_live": 719.90,
-    "bid": 719.87,
-    "ask": 719.90,
+  "spy_macro_snapshot_eod": {
+    "bar_close_alpaca_daily": 723.07,
+    "bar_high": 729.16,
+    "bar_low": 718.72,
+    "bar_open": 728.30,
     "ma20": 721.26,
-    "ma50_live_rebuilt": 734.66,
-    "ma50_eod_bar_close_12_30": 735.34,
+    "ma50": 734.66,
     "rsi_14": 53.29,
-    "above_ma20_live": false,
-    "above_ma50_live": false,
-    "ma20_diff_live_usd": -1.36,
-    "ma50_diff_live_usd": -14.76,
-    "above_ma50_at_last_eod_bar_close": true,
-    "ma50_diff_at_last_eod_bar_close_usd": 0.93,
-    "entry_criterion_5_passes_at_live": false,
-    "macro_reversal_exit_triggered_at_last_bar_close": false,
-    "macro_reversal_exit_triggered_live": "LIVE BELOW MA50 by -$14.76 AND BELOW MA20 by -$1.36 -- first session this week breaking both MAs. Half-day 13:00 ET bar close owns operative check. MOOT since portfolio is 100% cash after GE close.",
-    "notes": "Simultaneous GE hard-stop fire + SPY break of both MA20 and MA50 is consistent with broad-tape risk-off NYE half-day drift. If SPY closes below MA50 at 13:00 ET, the macro-reversal exit would fire -- but the operative portfolio is 100% cash so no reduction action is needed."
+    "above_ma20_at_bar_close": false,
+    "above_ma50_at_bar_close": false,
+    "ma20_diff_bar_close_usd": 1.81,
+    "ma50_diff_bar_close_usd": -11.59,
+    "ma50_diff_bar_close_pct": -1.58,
+    "entry_criterion_5_passes_at_bar_close": false,
+    "macro_reversal_exit_triggered_at_bar_close": true,
+    "macro_reversal_exit_action_taken": "MOOT -- portfolio is 100% cash after the midday GE close; reduce-all-to-50% has nothing to act on.",
+    "notes": "First session this week where SPY closes below both MA20 and MA50. Simultaneous GE hard-stop at midday + SPY break of both MAs consistent with broad-tape risk-off NYE half-day drift."
   },
-  "nyse_calendar_note": "Thursday 2026-12-31 is NYSE early close at 13:00 ET (half-day). Midday 12:33 ET fired 27 min before the half-day close; GE hard-stop fire + fill completed at 12:36 ET with ~25 min of session remaining. EOD 16:15 ET runs post-close on the operative MA50 bar close check (moot since portfolio is 100% cash). Friday 2027-01-01 full close (New Year's Day). Mon 2027-01-05 is first full 2027 session.",
+  "nyse_calendar_note": "Thursday 2026-12-31 was NYSE early close at 13:00 ET (half-day). EOD 16:15 ET ran post-close silence. Friday 2027-01-01 is NYSE full-close for New Year's Day -- no routines fire. Nightly screener resumes Sun 2027-01-03 ~01:05 CET. Pre-Market Monday 2027-01-05 09:00 ET is the first live 2027 session.",
   "data_errors": [
-    "MMC: only 0 bars after yahoo + yahoo-direct failures (22nd consecutive session; single-ticker; non-blocking)",
-    "Yahoo yfinance GE bid $327.75 at 17:34 UTC vs actual Alpaca fill $339.17 is a stale-quote divergence -- Alpaca paper simulator delivered a materially better fill than the yfinance snapshot suggested; positive note, not a failure",
-    "Yahoo crumb fetch rate-limited (HTTP 429) on live snapshots; bar reads succeeded without crumb; non-blocking"
+    "MMC: only 0 bars after yahoo + yahoo-direct failures (23rd consecutive session; single-ticker; non-blocking)",
+    "Yahoo crumb fetch rate-limited (HTTP 429) on EOD live snapshots; Alpaca daily bars used for +5d review prices (/v2/stocks/.../bars?timeframe=1Day); non-blocking"
   ],
   "shadow_trades_logged_this_session": [],
-  "shadow_trades_review_due_this_session": "No +5d/+10d reviews triggered at midday (not a review routine). TSLA/GE 12/24 pre-market rows reach their +5d window at EOD 16:15 ET today (5 session closes: 12/24, 12/28, 12/29, 12/30, 12/31). GOOGL 12/28 rows + STX/AMD/ARM 12/29 rows + today's 12/31 rows due 2027-01-05 EOD / 2027-01-07 EOD.",
+  "shadow_trades_review_due_this_session": "TSLA pre-mkt 12/24 +5d $411.15 -> $389.96 -5.15% GOOD PASS; TSLA mkt-open 12/24 +5d $395.47 -> $389.96 -1.39% NEUTRAL; GE pre-mkt 12/24 +5d $374.81 -> $340.86 -9.06% GOOD PASS; GE mkt-open 12/24 +5d $358.54 -> $340.86 -4.93% GOOD PASS. Four rows filled; no MISSED WIN / LUCKY PASS triggered; no Step 7c lesson block. Rule Scorecard updated for Entry #4 (2 good passes) and R/R-Min retired gate (2 good passes).",
   "lessons_written_this_session": [
-    "closed_trade_lesson_2026-12-31_GE_hard_5pct_stop_fired_midday_275.99_realized_5.89pct_hold_4TD_3cal_patroonanalyse_no_pattern_repeated_stop_fired_on_time_loss_5.5x_smaller_than_historical_avg"
+    "eod_process_note_2026-12-31_week12_close_macro_reversal_fire_moot_four_shadow_5d_verdicts_scored_3_good_pass_1_neutral_rule_scorecard_updated_entry4_and_rr_min_retired_gate"
   ],
   "performance_log_updated": true,
   "performance_summary_stats_updated": [
-    "Total Closed Trades: 13 -> 14",
-    "Losing Trades: 12 -> 13",
-    "Win Rate: 7.7% -> 7.1%",
-    "Total Realized P&L: -$5,943.89 -> -$6,219.88",
-    "Avg Loss: -$497.28 -> -$480.18",
-    "Open Positions: 1 -> 0",
-    "Cash: $89,368.59 (95.14%) -> $93,777.80 (100.00%)",
-    "Week 12 realized P&L: $0.00 -> -$275.99 / -0.293%"
+    "Last Live Equity Read: midday 17:37 UTC -> EOD 21:16 UTC (no change, zero trades EOD)",
+    "Week 12 CLOSED: -$276.00 / -0.293% final; zero-trade-week streak 11 BROKEN on Day 1"
   ],
   "pr_number": null,
   "pr_merged": false,
   "merge_failed": null,
-  "operator_action_required": "None immediate. GE hard 5% stop fired on time at midday (12:36 ET); realized -$275.99 / -5.89%. Patroonanalyse showed no repeated pattern -- the process worked as designed. Portfolio 100% cash entering Thursday 13:00 ET half-day close + Friday 2027-01-01 full-close NYE. EOD 16:15 ET owns closed-trade reflection, Week 12 close summary, and the +5d shadow review on TSLA/GE 12/24 pre-market rows. SPY macro live below both MA20 and MA50 at midday; macro-reversal exit would fire at 13:00 ET half-day close below MA50 but is moot since portfolio is already 100% cash. Note: midday routine Step 3A text (>=7% hard-stop threshold) is stale vs CLAUDE.md Non-Negotiable 5% rule -- recommend reconciliation at next weekly review (operator decision).",
-  "next_session": "End-of-Day Thursday 2026-12-31 16:15 ET (post-close silence on half-day).",
+  "operator_action_required": "None immediate. Friday 2027-01-01 is NYSE full-close for New Year's Day -- no routines fire. Portfolio 100% cash at $93,777.80 entering the long weekend. Nightly screener Sun 2027-01-03 ~01:05 CET. Pre-Market Monday 2027-01-05 09:00 ET is the first live 2027 session. Routine Step 3A >=7% hard-stop threshold reconciliation vs CLAUDE.md Non-Negotiable 5% is recommended at the January weekly review (operator decides).",
+  "next_session": "Nightly Screener Sun 2027-01-03 ~01:05 CET / Sat 2027-01-02 00:05 UTC; then Pre-Market Monday 2027-01-05 09:00 ET.",
   "push_notification_sent": true,
-  "push_reason": "Run Footer: notify.py trade sent at close execution (Slack OK); notify.py summary to be sent at end of routine (midday on hard-stop fire is material; summary notification carries the closed-trade recap)."
+  "push_reason": "Run Footer: notify.py digest dispatched EOD journal; notify.py summary dispatched one-line run summary (end-of-day on a closed-trade day is material enough to warrant the summary channel)."
 }

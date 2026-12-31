@@ -15,10 +15,10 @@
 | Worst Trade | KLAC -$965.82 (stop-out during 401 outage, 2026-10-15) |
 | Open Positions | **0** (GE closed 2026-12-31 12:36 ET at midday on hard 5% stop at $342.38; 13 sh filled @ $339.17 avg, realized −$275.99 / −5.89%, hold 4 TDs / 3 cal days) |
 | Cash | **$93,777.80 (100.00%)** |
-| Last Live Equity Read | **$93,777.80 @ 2026-12-31 17:37 UTC (midday run, post-close)** |
+| Last Live Equity Read | **$93,777.80 @ 2026-12-31 21:16 UTC (EOD run; 100% cash; no change vs midday post-close read since zero trades placed between midday and EOD)** |
 | Week 11 (2026-12-21 → 2026-12-25) | **0 trades / $0.00 P&L / 0.00%**; cumulative zero-trade week streak = 11 closed weeks |
 | Week 11 vs SPY est. | ~−100 to −200 bps on a ~+1–2% Santa-rally tape (correct risk call; no setups cleared the gates) |
-| Week 12 (2026-12-28 → 2027-01-01) Day 4 midday | **1 trade placed + 1 trade closed cumulatively (GE BUY 12/28 → GE SELL hard-5%-stop 12/31 midday, −$275.99 realized); Week-12 realized P&L = −$275.99 / −0.293%**; daily loss limit −3% / −$2,815.94 NOT breached (buffer $2,539.95 at midday); zero-trade week streak BROKEN on Week 12 Day 1 |
+| Week 12 (2026-12-28 → 2026-12-31; Fri 01/01 full-close) CLOSED | **1 trade placed + 1 trade closed (GE BUY 12/28 → GE SELL hard-5%-stop 12/31 midday, −$275.99 / −5.89% realized); Week-12 realized P&L = −$276.00 / −0.293%**; daily loss limit never breached (max −0.0926% on 12/31); zero-trade-week streak **BROKEN on Week 12 Day 1**; SPY Week 12 −2.32% → bot outperformed by ~200 bps on relative basis by being mostly cash on a down week |
 
 ---
 
@@ -3236,6 +3236,80 @@ Web searches for market context (S&P 500 futures, catalysts, held-position news,
 **Blocker:** credential rotation. TSLA earnings 5-td exit zone opens **Wed 2026-10-14 close** — if credentials remain down past tomorrow afternoon, bot is mechanically trapped through earnings 10/21.
 
 ## EOD Snapshots
+
+### 2026-12-31 (Thursday) — EOD **Week 12 CLOSES with GE −$275.99 realized at midday; portfolio 100% cash; SPY macro-reversal fired at bar close but MOOT; 4/4 shadow +5d reviews completed (3 GOOD PASS + 1 NEUTRAL); Friday 01/01 full-close NYE**
+
+| Field | Value |
+|-------|------:|
+| Firing time | 21:15 UTC = 16:15 ET (post half-day 13:00 ET close) |
+| `/v2/account` | **200 OK** (21:16 UTC) |
+| Start-of-day equity (12/30 close) | $93,864.77 |
+| End-of-day equity | **$93,777.80** |
+| Day P&L ($) | **−$86.97** |
+| Day P&L (%) | **−0.0926%** |
+| Realized P&L today | **−$275.99** (GE hard 5% stop at 12:36 ET midday) |
+| Unrealized P&L today | $0.00 (100% cash after midday close) |
+| Cash | **$93,777.80 (100.00%)** |
+| Long market value | $0.00 |
+| Buying power | $375,111.20 |
+| Open positions at close | **0** |
+| Open orders at close | **0** |
+| Trades placed today | 1 (GE SELL limit-close) |
+| Positions closed today | **1 (GE)** |
+| Trades Week 12 cumulative | 1 placed + 1 closed |
+| Trades Dec MTD | 1 placed + 1 closed (22 business days, 1 full round-trip) |
+| Zero-trade week streak | 11 closed; broken on Week 12 Day 1 |
+| Daily loss limit −3% / −$2,815.94 | **NOT breached** (realized −0.294% / buffer $2,728.97 / 2.908%) |
+| Routines blocked running total | 171 (unchanged — this routine succeeded) |
+| US market status at EOD | **CLOSED** (NYSE half-day 09:30–13:00 ET for NYE; EOD runs post-close) |
+
+**Trades Executed today (complete):**
+| Time (ET) | Symbol | Side | Qty | Fill | Reasoning |
+|-----------|--------|------|----:|-----:|-----------|
+| 12:36 | GE | SELL (limit $326.93) | 13 | **$339.17** | Hard 5% stop at $342.38 fired at 12:34 ET midday (GE last $339.42 vs entry $360.40 = −5.82%); cancel trailing GTC → limit-close bid − 0.25% per strategy.md; Alpaca paper simulator mid-fill materially above stale yfinance bid $327.75. |
+
+**Positions Closed today:**
+| Symbol | Entry Price | Exit Price | Qty | Entry → Exit | Hold | P&L | P&L % | Exit Reason |
+|--------|------------:|-----------:|----:|-------------|-----:|----:|------:|-------------|
+| GE | $360.40 | $339.17 | 13 | 2026-12-28 09:47 ET → 2026-12-31 12:36 ET | 4 TDs / 3 cal | **−$275.99** | **−5.89%** | Hard 5% stop at $342.38 (strategy.md Exit / CLAUDE.md Non-Negotiable). |
+
+**Open positions at close:** **NONE.** Portfolio 100% cash at $93,777.80.
+
+**Macro at close:** SPY Alpaca daily bar close **$723.07** < MA50 $734.66 by **$11.59 / −1.58%** AND < MA20 $721.26 by $1.81. **Macro-reversal exit criterion FIRES at bar close** (reduce all positions to 50%) — **MOOT** since portfolio is already 100% cash after the GE midday close. First session this week where SPY closed below both MA20 and MA50. The simultaneous GE hard-stop fire at midday + SPY break of both MAs is consistent with a broad-tape risk-off drift on the NYE half-day. TSLA Alpaca daily close $389.96 (used for +5d shadow review). GE Alpaca daily close $340.86 (used for +5d shadow review; our exit at $339.17 was $1.69 below the final close — within normal half-day volatility, and the hard 5% stop at $342.38 was not retraced above during the balance of the session, so the stop-fire was not premature).
+
+**Decision:** Portfolio stays 100% cash into Friday 2027-01-01 full-close and the long weekend. No new entries (STX / WDC NO_TRADE unchanged across all four Thursday routines — Rule #10 specific-thesis gate is the operative sole blocker; shadow verdicts below confirm the gate works). Next live routine: Pre-Market Monday 2027-01-05 09:00 ET.
+
+**Shadow-trade +5d reviews (Step 7c) — TSLA/GE 12/24 rows reach their +5d window today.** Session closes counted: 12/24 (half), 12/28, 12/29, 12/30, 12/31 (half) = 5 session closes. Prices sourced from Alpaca `/v2/stocks/.../bars?timeframe=1Day` 12/31 close (yfinance crumb was 429-throttled on EOD snapshots).
+- **TSLA 12/24 pre-market** decision $411.15 → +5d $389.96 → **−5.15% → GOOD PASS** (would have breached hard 5% stop within the 5-session window; retired R/R-Min gate was arithmetically correct).
+- **TSLA 12/24 market-open** decision $395.47 → +5d $389.96 → **−1.39% → NEUTRAL** (inside ±3% band; +10d owns the decisive read on 2027-01-07 EOD).
+- **GE 12/24 pre-market** decision $374.81 → +5d $340.86 → **−9.06% → GOOD PASS** (would have hard-stopped on −5% within the window; corroborated by the actual GE 12/28 entry stopping out 12/31 at −5.89%; Entry #4 48h-catalyst gate was the decisive signal).
+- **GE 12/24 market-open** decision $358.54 → +5d $340.86 → **−4.93% → GOOD PASS** (would have hard-stopped on −5% within the window, or at +10d 2027-01-07 EOD at latest).
+
+No MISSED WIN / LUCKY PASS → no new Step 7c lesson block triggered. Rule Scorecard updated: Entry #4 48h-catalyst gate → 2 good passes (first scored verdicts; rule working as designed); R/R-Min retired gate → 2 good passes on the retired gate (arithmetic was correct even where the gate itself was unreachable before 12/24 commit `4a21a84`).
+
+**Week 12 Close Summary:**
+- Equity: 12/28 open $94,053.80 → 12/31 EOD $93,777.80 → **Week 12 P&L −$276.00 / −0.293%**.
+- Trades: 1 opened (GE 12/28 BUY 13 @ $360.40) + 1 closed (GE 12/31 SELL 13 @ $339.17 realized **−$275.99 / −5.89%**).
+- Win rate Week 12: 0% (1 loss / 1 closed); cumulative season 1 / 14 = 7.1%.
+- Zero-trade week streak: 11 closed → **BROKEN on Week 12 Day 1** (12/28 GE entry).
+- SPY (Alpaca daily): 12/28 close $740.23 → 12/31 close $723.07 = **−2.32% week**. Bot (−0.293%) outperformed SPY (−2.32%) by ~200 bps in relative terms by being mostly cash on a down week.
+- Daily loss limits: never breached on any session day (max −0.0926% on 12/31).
+
+**Lessons written this session:**
+- EOD process-note lesson at the top of `memory/lessons.md` covering: half-day close scope, macro-reversal fire-but-moot, Week 12 close summary, +5d shadow review verdicts (3 GOOD PASS + 1 NEUTRAL on four 12/24 rows), the Thursday operational note on wide-spread half-day fills (already banked at midday).
+- No closed-trade lesson block written at EOD (the closed GE trade's lesson was already written at the top of `memory/lessons.md` at midday — EOD confirms it via the Patroonanalyse check and the +5d corroboration from the GE shadow rows).
+
+**Push-notification posture this routine:** `notify.py digest` dispatched EOD journal; `notify.py summary` dispatched one-line run summary. No `notify.py fail` — no step was blocked. No `notify.py research` — EOD is not a research routine.
+
+**Carry-forward to Monday 2027-01-05 09:00 ET (next live session):**
+- Portfolio 100% cash at $93,777.80; no open-position gates to watch over Friday 01/01 full-close + weekend.
+- Nightly screener Sun 2027-01-03 ~01:05 CET will provide the first Monday candidate list after a Thu close + Fri full-close + weekend gap; Markov regime re-scores across the gap may materially shift Phase B survivors.
+- STX / WDC remain Rule #10 blocked on last read (still generic storage/AI/neocloud; no fresh specific NOW catalyst) but Monday's nightly re-scores may change the stack.
+- MMC data-source outage goes to 24th consecutive session when the Sunday screener fires (single-ticker; non-blocking).
+- Routine Step 3A ≥7% hard-stop threshold reconciliation vs CLAUDE.md Non-Negotiable 5% should be raised at the Jan weekly review (operator decides).
+- Last confirmed equity: $93,777.80 (2026-12-31 EOD).
+
+---
 
 ### 2026-10-19 (Monday) — EOD **BLOCKED (Alpaca 401, 20th consecutive routine) — TSLA OPERATOR-CLOSE DAY 3 OF 4 ENDED WITH NO ACTION — ONLY TUE 10/20 RTH REMAINS BEFORE EARNINGS**
 
