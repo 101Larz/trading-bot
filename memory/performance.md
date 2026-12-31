@@ -4,25 +4,87 @@
 
 | Metric | Value |
 |--------|-------|
-| Total Closed Trades | 13 |
+| Total Closed Trades | **14** |
 | Winning Trades | 1 |
-| Losing Trades | 12 |
-| Win Rate | 7.7% |
-| Total Realized P&L | -$5,943.89 |
+| Losing Trades | **13** |
+| Win Rate | **7.1%** |
+| Total Realized P&L | **−$6,219.88** |
 | Avg Win | +$22.42 |
-| Avg Loss | -$497.28 |
+| Avg Loss | **−$480.18** |
 | Best Trade | VGK +$22.42 |
 | Worst Trade | KLAC -$965.82 (stop-out during 401 outage, 2026-10-15) |
-| Open Positions | **1** (GE 13 shares @ $360.40 entered 2026-12-28 09:47 ET market-open; **Day 3 ≥3 TD min hold completes cleanly**; UPL −$116.61 / −2.489% at EOD 12/30; early-weakness 3% gate expires untriggered) |
-| Cash | $89,368.59 (95.14%) |
-| Last Live Equity Read | **$93,937.18 @ 2026-12-30 21:16 UTC (end-of-day run)** |
+| Open Positions | **0** (GE closed 2026-12-31 12:36 ET at midday on hard 5% stop at $342.38; 13 sh filled @ $339.17 avg, realized −$275.99 / −5.89%, hold 4 TDs / 3 cal days) |
+| Cash | **$93,777.80 (100.00%)** |
+| Last Live Equity Read | **$93,777.80 @ 2026-12-31 17:37 UTC (midday run, post-close)** |
 | Week 11 (2026-12-21 → 2026-12-25) | **0 trades / $0.00 P&L / 0.00%**; cumulative zero-trade week streak = 11 closed weeks |
 | Week 11 vs SPY est. | ~−100 to −200 bps on a ~+1–2% Santa-rally tape (correct risk call; no setups cleared the gates) |
-| Week 12 (2026-12-28 → 2027-01-01) Day 3 | **1 trade placed cumulatively (GE BUY 12/28), 0 trades closed Week 12 (Day 1–3); Day-1 P&L −$15.21 / −0.016% + Day-2 P&L −$79.36 / −0.0844% + Day-3 P&L −$22.05 / −0.0235% = Week-12 cumulative −$116.62 / −0.124% (unrealized GE only)**; zero-trade week streak BROKEN on Week 12 Day 1 |
+| Week 12 (2026-12-28 → 2027-01-01) Day 4 midday | **1 trade placed + 1 trade closed cumulatively (GE BUY 12/28 → GE SELL hard-5%-stop 12/31 midday, −$275.99 realized); Week-12 realized P&L = −$275.99 / −0.293%**; daily loss limit −3% / −$2,815.94 NOT breached (buffer $2,539.95 at midday); zero-trade week streak BROKEN on Week 12 Day 1 |
 
 ---
 
 ## Trade History
+
+---
+
+### 2026-12-31 (Thursday) — Midday Scan **GE hard 5% stop fired at 12:36 ET; 13 sh closed @ $339.17 avg, realized −$275.99 / −5.89%; portfolio returns to 100% cash**
+
+| Field | Value |
+|-------|------:|
+| Firing time | 17:33 UTC = 12:33 ET |
+| `/v2/account` | **200 OK** |
+| Start-of-day equity (12/30 close) | $93,864.77 |
+| Pre-close equity (17:35 UTC) | $93,781.05 |
+| Post-close equity | **$93,777.80** |
+| Day P&L ($) | **−$86.97** |
+| Day P&L (%) | **−0.0926%** |
+| Realized P&L today | **−$275.99** (GE close) |
+| Unrealized P&L today | $0.00 (portfolio now 100% cash) |
+| Cash post-close | **$93,777.80 (100.00%)** |
+| Long market value | $0.00 |
+| Buying power | $375,111.20 |
+| Open positions post-close | **0** |
+| Open orders post-close | **0** |
+| Trades placed today | 1 (GE SELL limit-close) |
+| Positions closed today | **1 (GE)** |
+| Daily loss limit −3.00% / −$2,815.94 | **NOT breached** (realized −0.294% / buffer $2,539.95 / 2.706%) |
+| US market status | **OPEN** 09:30–13:00 ET half-day (NYSE early close for NYE) |
+
+**Closed trade — GE (hard 5% stop fired):**
+| Field | Value |
+|-------|------:|
+| Symbol | GE |
+| Side | LONG → CLOSE (limit sell) |
+| Entry date | 2026-12-28 09:47 ET |
+| Exit date | 2026-12-31 12:36 ET |
+| Hold (TDs / cal) | 4 TDs (12/28, 12/29, 12/30, 12/31) / 3 cal days |
+| Shares | 13 |
+| Entry avg | $360.40 |
+| Exit avg | $339.17 |
+| Limit price submitted | $326.93 (bid $327.75 − 0.25%) |
+| **Realized P&L** | **−$275.99** |
+| **Realized P&L %** | **−5.89%** |
+| Exit trigger | Hard 5% stop at $342.38 (strategy.md Exit Criteria / CLAUDE.md Non-Negotiable Risk Rules); routine Step 3A text (≥7%) is stale vs CLAUDE.md — CLAUDE.md wins |
+| Buy order id | a2784fd4-24b5-407d-a661-db80641f48b3 (12/28 safe-buy) |
+| Sell order id | 88f2b540-e36d-4724-a44e-290e8883967c (12/31 limit-close) |
+| Trailing stop cancelled | d4c50a02-d4be-4ad4-9402-b0646ce13136 (15% GTC HWM $360.68 / stop $306.578) |
+| Thesis at exit | Structurally intact (Dec aerospace orderflow; MA stack bullish $15 gap; RSI 52.91 neutral; earnings 13 TDs out; fresh positive 12/31 US Army $169.9M contract). Loss from broad-tape risk-off drift on NYE half-day, not thesis break. |
+| Patroonanalyse check | **No pattern repeated** — #1 NO (stop on time), #2 NO (HIGH confidence, specific thesis), #3 NO (single position), #4 marginal ($360 < $500 cap), #5 NO (specific thesis), #6 NO (+13.6% 1M momentum at entry), #7 NO (first GE trade), #8 N/A |
+
+**Trailing-stop final state:** 12/28 placement HWM $360.26 → 12/28 EOD HWM $360.68 (walked once); unchanged every subsequent read through 12/31 midday. Cancelled at 17:36 UTC as pre-requisite to the limit-close. HWM never walked past $360.68 after 12/28 open.
+
+**UPL trajectory full trade:** 12/28 EOD −$15.21 → 12/29 EOD −$94.56 → 12/30 EOD −$116.61 → 12/31 pre-mkt −$189.02 → mkt-open −$216.71 → midday **−$272.74 → realized −$275.99** (post-fill). Trade ran −5.89% from entry to stop fill.
+
+**Hard 5% stop trajectory:** buffer walked 1.00% at 12/31 pre-market → 0.39% at market-open routine close → 0.18% at intra-routine low 14:46 UTC ($343.01) → **TRIGGERED at 17:34 UTC midday ($339.42, 0.86% through)**. The gate did exactly what it was designed to do when the Day-4 drift exceeded the operative risk control.
+
+**Macro at midday:** SPY bar 12/30 $736.27 > MA50 $735.34 by $0.93 (gate PASSED at last bar close); live 17:37 UTC SPY $719.90 **BELOW MA20 $721.26 by $1.36 AND BELOW MA50 $734.66 by $14.76 / −2.01%** — first session this week where live breaks both MAs. Simultaneous GE hard-stop fire + SPY break is consistent with broad-tape risk-off NYE drift. Half-day 13:00 ET close owns operative MA50 check; **moot** since portfolio is 100% cash.
+
+**STX / WDC:** unchanged NO_TRADE (Rule #10 + Pattern — same stack as market-open). No new shadow rows at midday (position-management routine only).
+
+**Decision:** GE CLOSED on hard 5% stop (realized −$275.99); NO_TRADE on STX/WDC; portfolio 100% cash entering Thursday's half-day close + Friday's full-close NYE.
+
+**Mandatory post-close admin:** lesson block appended to top of `memory/lessons.md` (Patroonanalyse checked — no pattern repeated; stop fired on time); Summary Statistics updated (Total Closed 13→14, Losing 12→13, Win Rate 7.7%→7.1%, Total Realized −$5,943.89 → −$6,219.88, Avg Loss −$497.28 → −$480.18); this trade-history entry added; shadow log unchanged this session.
+
+**Next routine:** End-of-Day Thursday 2026-12-31 16:15 ET. Owns: SPY MA50 half-day bar close (operative macro check — moot given cash portfolio), full closed-trade reflection, Week 12 close summary, +5d shadow review on TSLA/GE 12/24 pre-market rows (5 session closes at 12/24, 12/28, 12/29, 12/30, 12/31).
 
 ---
 
