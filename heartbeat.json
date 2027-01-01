@@ -1,22 +1,22 @@
 {
-  "last_routine": "nightly-screener",
-  "last_run_utc": "2027-01-01T00:06:00Z",
-  "last_run_et": "2026-12-31 19:06 ET",
-  "last_run_cet": "2027-01-01 01:06 CET",
+  "last_routine": "pre-market",
+  "last_run_utc": "2027-01-01T14:02:00Z",
+  "last_run_et": "2027-01-01 09:02 ET",
+  "last_run_cet": "2027-01-01 15:02 CET",
   "status": "success",
-  "status_reason": "Nightly Screener Friday 2027-01-01 00:05 UTC / 01:05 CET. Alpaca /v2/account 200 OK at 00:06 UTC; equity $93,777.80 (100% cash) unchanged vs 2026-12-31 EOD close (NYSE full-close 01/01 NYE so no overnight re-mark). Screener produced ZERO Phase-D survivors: Phase B=1 (TSLA only), Phase C=0, Phase D=0. TSLA Bull regime / signal +0.018 / Bull% 41.9% / Sharpe +0.561 BUT Mom 1M -8.2% < 0% fails Phase C AND RSI 79.9 at exit-cap. Material universe shift vs 2026-12-31 nightly: both storage/semi survivors regime-flipped Bull -> Bear in a single session -- STX (signal +0.168 -> +0.094, Bull% 47.6% -> 47.4%, regime Bull -> Bear) and WDC (signal +0.131 -> +0.096, Bull% 47.2% -> 47.0%, regime Bull -> Bear). The Rule #10 gate that blocked both at 12/31 pre-mkt/mkt-open/midday is now MOOT -- Markov universe filter caught up at the regime level. Universe-wide blocker remains Stationary Bull% >= 40%: highest-Markov-signal Bull-regime names (XOM 38.4%, CVX 38.8%, GLD 37.7%, ACN 37.3%) all below the 40% floor; only TSLA clears regime floor but fails Phase C. SPY macro: yfinance bar-built current_price $723.41 > MA20 $720.61 by $2.80 (Entry #5 PASSES); < MA50 $733.79 by $10.38 / -1.41% (strict stack FAILS); trend mixed; RSI 61.72 neutral. Last tick $742.78 stale after-hours on full-close NYE; operative read is 12/31 bar close $723.07 which remains below both MAs -- macro-reversal-exit condition remains active but MOOT (portfolio 100% cash). NYSE full-close 01/01 NYE: no pre-mkt/mkt-open/midday/EOD live routines fire today. Monday 2027-01-05 09:00 ET is the first live 2027 session. News scan: two fresh 2026-12-31 late-evening NVDA headlines -- Starcloud FCC approval 22:32 UTC (positive, generic) AND Cannon v. NVIDIA securities class action filed 21:31 UTC (negative, material); 48h-catalyst window rolls off ~21:31 UTC Sat 01/02, well before Mon 01/05 09:30 ET so Entry #4 should clear at pre-mkt Monday barring fresh Jan 2-4 headlines. NVDA is Bear regime anyway. WebSearch S&P 500 2027 outlook: bullish forecasts from Zacks/Citi/JPM/Jefferies 10-25% above current; main risks AI-spending pullback (JPM), recession 27-30%, monetary tightening. SPY ~10.8% below Oct 2026 record -- consistent with late-Dec correction. Nightly screener lesson block appended to top of memory/lessons.md (process note on first 2027 screener + regime-flip catch-up on STX/WDC + designed-for NO_TRADE environment). Research block written to memory/research/2027-01-01.md. Shadow-trades.md updated with NO_CANDIDATE marker row. performance.md unchanged (no trading day). MMC data-source outage persists (24th consecutive session; single-ticker; non-blocking). Operator note: Routine Step 3A >=7% hard-stop text still stale vs CLAUDE.md Non-Negotiable 5% -- recommend reconciliation at January weekly review (operator decides).",
-  "routine": "Nightly Screener",
-  "session_id": "session_01WQwb7TXdv2qrsoatusLcFr",
-  "prior_routine": "end-of-day",
-  "prior_routine_utc": "2026-12-31T21:16:00Z",
-  "alpaca_status": "200 OK (nightly live read 00:06 UTC)",
-  "portfolio_value_usd": 93777.80,
-  "cash_usd": 93777.80,
+  "status_reason": "Pre-Market Friday 2027-01-01 14:02 UTC / 09:02 ET on NYSE full-close for New Year's Day. Alpaca /v2/account 200 OK at 14:02 UTC; equity $93,777.69 (100% cash; -$0.11 rounding variance vs nightly $93,777.80, no trading day); 0 positions; 0 open orders. Step 3A reconciliation PASS (performance.md Open Positions=0 matches live 0). Step 3B carries in zero Phase-D survivors from the 02:06 CEST nightly screener: Phase B=1 (TSLA only), Phase C=0, Phase D=0; TSLA fails Phase C (Mom 1M -8.2%) and RSI 79.9 at exit-cap. Step 4 skipped (zero open positions). Step 6 SKIPPED by routine design (empty candidate list). Universe-wide Phase B blocker: Stationary Bull% >= 40% floor (XOM 38.4%, CVX 38.8%, GLD 37.7%, ACN 37.3% all below); only TSLA clears regime floor but fails Phase C. Step 5 WebSearch results: (a) 2027 S&P 500 Street outlook bullish (Jefferies 9,000 YE2027; Zacks +10%+; JPM/Citi/Goldman bullish) with risks AI-spend pullback, recession 27-30%, monetary tightening; S&P ~10.8% below Oct 2026 record; (b) FOMC 2027-01-27 priced at ~83% for 25bp hike (late-Dec 2026 market pricing); Dec 2026 dot plot hawkish (median 2 hikes 2027); EY: Jan+Mar then pause -> target 4.50-4.75%; (c) jobs report 2027-01-08 Friday first macro print of 2027. SPY macro: bar close $723.07 / current_price $723.41 > MA20 $720.61 by $2.80 (Entry #5 PASSES); < MA50 $733.79 by $10.38 / -1.41% (strict stack FAILS); RSI 61.72 neutral; macro-reversal-exit condition remains active but MOOT (100% cash). Decision: NO_TRADE (holiday + zero candidates + defensive macro). No new shadow entry rows; one NO_CANDIDATE marker row added. No +5d/+10d reviews triggered (not a review routine; NYSE full-close so no bar advance). Pre-market lesson block appended to top of memory/lessons.md. Research block appended to memory/research/2027-01-01.md. MMC data-source outage persists (25th consecutive session counted today; single-ticker; non-blocking). Yahoo crumb rate-limited HTTP 429 on SPY snapshot; non-blocking. NO STEP BLOCKED. Operator note unchanged: Routine Step 3A >=7% stale vs CLAUDE.md Non-Negotiable 5%; recommend reconciliation at first January weekly review.",
+  "routine": "Pre-Market Research",
+  "session_id": "session_01WQwb7QytuEzHmV7DFFMQhr",
+  "prior_routine": "nightly-screener",
+  "prior_routine_utc": "2027-01-01T00:06:00Z",
+  "alpaca_status": "200 OK (pre-market live read 14:02 UTC)",
+  "portfolio_value_usd": 93777.69,
+  "cash_usd": 93777.69,
   "cash_pct": 100.00,
-  "buying_power_usd": 375111.20,
-  "equity_usd": 93777.80,
+  "buying_power_usd": 375110.76,
+  "equity_usd": 93777.69,
   "last_equity_usd": 93777.80,
-  "balance_asof": "2027-01-01 00:06 UTC (nightly screener; NYSE full-close NYE)",
+  "balance_asof": "2027-01-01 14:02 UTC (pre-market; NYSE full-close NYE)",
   "day_pnl_usd": 0.00,
   "day_pnl_pct": 0.0,
   "day_realized_pnl_usd": 0.00,
@@ -32,6 +32,7 @@
   "open_orders": [],
   "closed_trades_today": [],
   "screener_run": {
+    "source": "carried in from 2027-01-01 02:06 CEST nightly screener",
     "timestamp_cest": "2027-01-01 02:06 CEST",
     "timestamp_utc": "2027-01-01 00:06 UTC",
     "universe": 95,
@@ -46,48 +47,52 @@
   },
   "screener_candidates": 0,
   "screener_top_candidates_nightly": [],
-  "material_universe_shift_vs_prior_nightly": {
-    "STX": "Bull -> Bear (signal +0.168 -> +0.094; Bull% 47.6% -> 47.4%; Mom 1M +2.3% -> +4.0%)",
-    "WDC": "Bull -> Bear (signal +0.131 -> +0.096; Bull% 47.2% -> 47.0%; Mom 1M +4.7% -> +7.1%)",
-    "note": "Both yesterday's Phase-D survivors regime-flipped to Bear in a single session. Rule #10 gate that blocked both on 12/31 is now MOOT at the universe-filter level."
+  "step_3b_earnings_gate": "not applied (zero candidates)",
+  "step_3b_rsi_refresh": "not applied (zero candidates)",
+  "step_4_stop_loss_review": "not applied (zero open positions)",
+  "step_6_deep_research": "SKIPPED by routine design (zero candidates)",
+  "step_5_macro_websearch": {
+    "sp500_2027_outlook": "bullish Street consensus (Jefferies 9000 YE2027; Zacks +10%+; JPM/Citi/Goldman bullish); risks AI-spend pullback, recession 27-30%, monetary tightening",
+    "fomc_next": "2027-01-27 decision; ~83% priced-in 25bp hike as of late-Dec 2026; Dec dot plot hawkish (median 2 hikes 2027)",
+    "jobs_report_next": "2027-01-08 Friday (first macro print of 2027, 3 TDs into first trading week)"
   },
-  "spy_macro_snapshot_nightly": {
-    "current_price_yfinance": 723.41,
-    "last_tick_stale_after_hours": 742.78,
+  "spy_macro_snapshot": {
+    "source": "yfinance bar-built MAs + snapshot",
+    "bar_close_12_31": 723.07,
+    "current_price": 723.41,
     "ma20": 720.61,
     "ma50": 733.79,
     "rsi_14": 61.72,
-    "above_ma20_at_bar_close": true,
-    "above_ma50_at_bar_close": false,
-    "ma20_diff_bar_close_usd": 2.80,
-    "ma50_diff_bar_close_usd": -10.38,
-    "ma50_diff_bar_close_pct": -1.41,
+    "above_ma20": true,
+    "above_ma50": false,
+    "ma20_diff_usd": 2.80,
+    "ma50_diff_usd": -10.38,
+    "ma50_diff_pct": -1.41,
     "entry_criterion_5_passes": true,
     "strict_stack_fails": true,
     "macro_reversal_exit_triggered_at_bar_close": true,
-    "macro_reversal_exit_action_taken": "MOOT -- portfolio is 100% cash; reduce-all-to-50% has nothing to act on.",
-    "notes": "Second consecutive session where SPY close is below MA50; condition remains active but moot on a cash portfolio. The SPY-below-MA50 persistence is consistent with the zero-survivor screener outcome (broad-tape risk-off tape)."
+    "macro_reversal_exit_action_taken": "MOOT -- portfolio is 100% cash",
+    "notes": "SPY structurally below MA50 at 12/31 bar close for second consecutive session; condition remains active but moot on a cash portfolio."
   },
-  "nyse_calendar_note": "Friday 2027-01-01 is NYSE full-close for New Year's Day -- no pre-market, market-open, midday, or EOD live routines fire today. Monday 2027-01-05 09:00 ET is the first live 2027 session and the first pre-market of the new year.",
+  "nyse_calendar_note": "Friday 2027-01-01 is NYSE full-close for New Year's Day -- no pre-market, market-open, midday, or EOD live routines fire today (even though market-open routine at 09:45 ET will fire on schedule, it has no live session to act on). Monday 2027-01-05 09:00 ET is the first live 2027 session.",
   "data_errors": [
-    "MMC: only 0 bars after yahoo + yahoo-direct failures (24th consecutive session; yahoo 401 + yahoo-direct 404; single-ticker; non-blocking)",
-    "BRK-B: Alpaca 400 Bad Request -- fell through to yfinance fallback which completed successfully (non-blocking)",
-    "Yahoo crumb fetch rate-limited (HTTP 429) on market_data.py snapshot calls; non-blocking (snapshot returned without crumb)"
+    "MMC: only 0 bars after yahoo + yahoo-direct failures (25th consecutive session counted today; yahoo 401 + yahoo-direct 404; single-ticker; non-blocking)",
+    "Yahoo crumb fetch rate-limited (HTTP 429) on SPY snapshot call; non-blocking (fallback returned without crumb)"
   ],
   "shadow_trades_logged_this_session": [
-    "2027-01-01 (nightly) | -- (zero candidates) | NO_CANDIDATE marker row (universe-wide Phase B / Phase C blocker) | no symbol to track"
+    "2027-01-01 (pre-market) | -- (zero candidates) | NO_CANDIDATE marker row (screener-carry from nightly, empty candidate list, NYSE holiday) | no symbol to track"
   ],
   "shadow_trades_review_due_this_session": "None -- NYSE full-close today, no bar advance. Next review windows: TSLA pre-mkt 12/24 +10d on 2027-01-07 EOD; TSLA mkt-open 12/24 +10d on 2027-01-07 EOD; GE pre-mkt 12/24 +10d on 2027-01-07 EOD; GE mkt-open 12/24 +10d on 2027-01-07 EOD; GOOGL 12/28 +5d on 2027-01-05 EOD; STX/AMD/ARM 12/29 +5d on 2027-01-05 EOD / +10d on 2027-01-12 EOD; STX/WDC 12/31 +5d on 2027-01-07 EOD / +10d on 2027-01-14 EOD.",
   "lessons_written_this_session": [
-    "nightly_screener_process_note_2027-01-01_first_2027_screener_zero_survivors_regime_flip_catchup_on_stx_and_wdc_spy_below_ma50_persistence_designed_for_no_trade_environment"
+    "pre_market_process_note_2027-01-01_holiday_firing_zero_phase_d_survivors_spy_below_ma50_persistent_fomc_jan27_83pct_priced_hike_material_gate_for_week_of_01-05"
   ],
   "performance_log_updated": false,
   "performance_summary_stats_updated": [],
   "pr_number": null,
   "pr_merged": false,
   "merge_failed": null,
-  "operator_action_required": "None immediate. Friday 2027-01-01 is NYSE full-close -- no live routines fire today. Portfolio 100% cash at $93,777.80. Monday 2027-01-05 09:00 ET is the first live 2027 session. Routine Step 3A >=7% hard-stop threshold reconciliation vs CLAUDE.md Non-Negotiable 5% recommended at January weekly review (operator decides; unchanged from 12/31 EOD).",
-  "next_session": "Pre-Market Monday 2027-01-05 09:00 ET. No live routines fire Friday 2027-01-01 (NYSE full-close for New Year's Day). Next nightly screener runs Sun 2027-01-03 ~01:05 CET.",
+  "operator_action_required": "None immediate. Friday 2027-01-01 is NYSE full-close -- no live routines fire today (market-open, midday and EOD routines will fire on schedule but have no live session to act on). Portfolio 100% cash at $93,777.69. Monday 2027-01-05 09:00 ET is the first live 2027 session. FOMC 2027-01-27 hike priced at ~83% is the primary macro risk gate for the week of 01-05. Routine Step 3A >=7% hard-stop threshold reconciliation vs CLAUDE.md Non-Negotiable 5% recommended at first January weekly review (operator decides; unchanged from 12/31 EOD).",
+  "next_session": "Market-Open Friday 2027-01-01 09:45 ET firing on NYSE full-close (will book NO_TRADE on no-session); Midday 12:30 ET and EOD 16:15 ET same. Monday 2027-01-05 09:00 ET is the first live 2027 session.",
   "push_notification_sent": true,
-  "push_reason": "Run Footer: notify.py research dispatched the 5-8 line nightly screener digest with link to memory/research/2027-01-01.md; notify.py summary dispatched one-line run summary."
+  "push_reason": "Run Footer: notify.py research dispatched the 5-8 line pre-market digest with link to memory/research/2027-01-01.md; notify.py summary dispatched one-line run summary."
 }
