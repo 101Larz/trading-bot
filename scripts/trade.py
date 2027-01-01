@@ -133,24 +133,25 @@ def safe_buy(
 
     order = place_limit_order(symbol, qty, "buy", limit_price)
 
-    # Attempt trailing stop after fill (poll up to 30 s)
-    fill_status, _ = _wait_for_fill(order["id"], max_wait=30)
+    # After the fill, place a resting 5% GTC stop at the broker (poll up to 30 s)
+    fill_status, filled = _wait_for_fill(order["id"], max_wait=30)
     stop_result: dict = {}
     if fill_status == "filled":
+        entry = float(filled.get("filled_avg_price") or limit_price)
         try:
-            stop_result = place_trailing_stop(symbol, qty)
+            stop_result = place_hard_stop(symbol, qty, entry)
         except Exception as exc:
             stop_result = {
                 "error": str(exc),
-                "note": f"Buy filled but trailing stop FAILED — fix manually: python trade.py trail {symbol} {qty}",
+                "note": f"Buy filled but the 5% stop FAILED. Place it manually NOW (stop at {entry * 0.95:.2f}).",
             }
     else:
         stop_result = {
-            "note": f"Order status '{fill_status}' at 30 s — trailing stop not placed yet. "
-                    f"Run once filled: python trade.py trail {symbol} {qty}",
+            "note": f"Order status '{fill_status}' after 30 s. No stop placed yet. "
+                    f"Once filled run: python trade.py hard-stop {symbol} {qty} <entry_price>",
         }
 
-    return {"status": "submitted", "order": order, "risk_checks": messages, "trailing_stop": stop_result}
+    return {"status": "submitted", "order": order, "risk_checks": messages, "hard_stop": stop_result}
 
 
 def safe_sell(
@@ -230,6 +231,25 @@ def place_trailing_stop(symbol: str, qty: float, trail_percent: float = TRAILING
         "side": "sell",
         "type": "trailing_stop",
         "trail_percent": str(trail_percent),
+        "time_in_force": "gtc",
+    }
+    r = requests.post(f"{BROKER_BASE}/v2/orders", headers=_headers(), json=payload, timeout=10)
+    r.raise_for_status()
+    return r.json()
+
+
+HARD_STOP_PCT = 5.0  # resting broker-side stop (GTC), matches CLAUDE.md / strategy.md
+
+
+def place_hard_stop(symbol: str, qty: float, entry_price: float, stop_pct: float = HARD_STOP_PCT) -> dict:
+    """Place a resting GTC stop order stop_pct below entry, so the 5% rule is enforced at the broker."""
+    stop_price = round(entry_price * (1 - stop_pct / 100), 2)
+    payload = {
+        "symbol": symbol,
+        "qty": str(qty),
+        "side": "sell",
+        "type": "stop",
+        "stop_price": f"{stop_price:.2f}",
         "time_in_force": "gtc",
     }
     r = requests.post(f"{BROKER_BASE}/v2/orders", headers=_headers(), json=payload, timeout=10)
@@ -423,10 +443,21 @@ if __name__ == "__main__":
         print(json.dumps(buy(sym, shares), indent=2))
     elif action == "safe-buy" and len(sys.argv) >= 4:
         # Usage: python trade.py safe-buy SYMBOL SHARES [ASK_PRICE]
-        # ASK_PRICE is informational; buy() fetches live price internally.
+        # LIMIT order at ask +0.25% (validated by risk.py) + resting 5% GTC stop.
+        sys.path.insert(0, os.path.dirname(__file__))
+        from research import get_account, get_positions
+        from market_data import get_latest_quote
         sym = sys.argv[2].upper()
         shares = float(sys.argv[3])
-        print(json.dumps(buy(sym, shares), indent=2))
+        ask = float(sys.argv[4]) if len(sys.argv) >= 5 else float(get_latest_quote(sym).get("ap") or 0)
+        if ask <= 0:
+            print(json.dumps({"status": "rejected", "symbol": sym, "reasons": ["No ask price available"]}, indent=2))
+        else:
+            acct = get_account()
+            acct.setdefault("portfolio_value", acct.get("equity", 0))
+            print(json.dumps(safe_buy(sym, shares, ask, acct, get_positions()), indent=2))
+    elif action == "hard-stop" and len(sys.argv) == 5:
+        print(json.dumps(place_hard_stop(sys.argv[2].upper(), float(sys.argv[3]), float(sys.argv[4])), indent=2))
     elif action == "days-held" and len(sys.argv) > 2:
         print(days_held(sys.argv[2].upper()))
     else:
@@ -437,6 +468,6 @@ if __name__ == "__main__":
             "|limit-close SYMBOL SHARES BID"
             "|trail SYMBOL SHARES [TRAIL_PCT]"
             "|buy SYMBOL SHARES"
-            "|safe-buy SYMBOL SHARES [ASK_PRICE]"
+            "|safe-buy SYMBOL SHARES [ASK_PRICE]|hard-stop SYMBOL SHARES ENTRY"
             "|days-held SYMBOL]"
         )

@@ -83,7 +83,7 @@ The screener re-runs every session — check today's `memory/research/YYYY-MM-DD
 |---------|---------------|--------|
 | Hard stop-loss: position down 5% from entry | No — exits immediately | CLOSE immediately, no exceptions |
 | Early weakness stop: down 3% within first 3 days | No — exits immediately | CLOSE — trade is not working, no reason to wait for the full 5% |
-| Trailing stop: price drops 10% from running high | No — Alpaca GTC order | Auto-closed by broker |
+| Resting hard stop: 5% below entry, GTC stop order at the broker (placed by `trade.py safe-buy` right after the fill) | No — Alpaca GTC order | Auto-closed by broker |
 | RSI > 80 (overbought) | Yes — ≥3 days held | Consider full exit |
 | Trend breakdown: price < MA20 AND MA20 < MA50 | Yes — ≥3 days held | Consider full exit |
 | Profit target: position up 12% | Yes — ≥3 days held | Trim 50%; trail the rest |

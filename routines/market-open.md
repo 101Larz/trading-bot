@@ -70,7 +70,7 @@ If any are NO → log reasoning and skip, mark as NO_TRADE.
 For each open position with preliminary action "LIKELY SELL":
 
 ### 5A — Hard Stop (always exits immediately, no hold requirement)
-- Position down ≥7% from entry → close now, no questions asked
+- Position down ≥5% from entry → close now (a resting 5% broker stop is also placed at entry), no questions asked
 
 ### 5B — Signal Exits (minimum 5-day hold required)
 
