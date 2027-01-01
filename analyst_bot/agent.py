@@ -39,21 +39,21 @@ _DISPATCH = {
 }
 
 
-def _tools() -> list:
+def _tools(role: str | None = None) -> list:
     # The analyst has no rule calculator; the risk manager has it.
-    return [t for t in TOOLS if t["name"] != "check_trade"] if ROLE != "risicomanager" else TOOLS
+    return TOOLS if (role or ROLE) == "risicomanager" else [t for t in TOOLS if t["name"] != "check_trade"]
 
 
-def _system() -> str:
-    name = "instructions_risicomanager.md" if ROLE == "risicomanager" else "instructions.md"
+def _system(role: str | None = None) -> str:
+    name = "instructions_risicomanager.md" if (role or ROLE) == "risicomanager" else "instructions.md"
     text = (Path(__file__).parent / name).read_text(encoding="utf-8")
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     return text + f"\n\nVandaag is {today} (UTC)."
 
 
-def _run_tool(name: str, args: dict) -> str:
+def _run_tool(name: str, args: dict, role: str | None = None) -> str:
     fn = _DISPATCH.get(name)
-    if not fn or name not in {t["name"] for t in _tools()}:
+    if not fn or name not in {t["name"] for t in _tools(role)}:
         return f"Unknown tool {name}."
     try:
         return fn(args or {})
@@ -61,18 +61,18 @@ def _run_tool(name: str, args: dict) -> str:
         return f"Tool error: {type(exc).__name__}: {exc}"
 
 
-def answer(question: str, client=None) -> str:
+def answer(question: str, client=None, role: str | None = None) -> str:
     if client is None:
         import anthropic
         client = anthropic.Anthropic()  # reads ANTHROPIC_API_KEY from the environment
     messages = [{"role": "user", "content": question[:2000]}]
     for _ in range(MAX_ROUNDS):
-        resp = client.messages.create(model=MODEL, max_tokens=MAX_TOKENS, system=_system(), tools=_tools(), messages=messages)
+        resp = client.messages.create(model=MODEL, max_tokens=MAX_TOKENS, system=_system(role), tools=_tools(role), messages=messages)
         if resp.stop_reason != "tool_use":
             return "".join(b.text for b in resp.content if b.type == "text").strip() or "(geen antwoord)"
         messages.append({"role": "assistant", "content": resp.content})
         results = [
-            {"type": "tool_result", "tool_use_id": b.id, "content": _run_tool(b.name, b.input)}
+            {"type": "tool_result", "tool_use_id": b.id, "content": _run_tool(b.name, b.input, role)}
             for b in resp.content if b.type == "tool_use"
         ]
         messages.append({"role": "user", "content": results})

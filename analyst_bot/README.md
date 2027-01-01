@@ -23,3 +23,7 @@ It answers in the role of risk manager and gets one extra tool, `check_trade` (p
 using the latest `heartbeat.json`). It advises only; it cannot place or change orders.
 Needs its own Slack app (same scopes/events as the Analist) and its own `SLACK_BOT_TOKEN` / `SLACK_APP_TOKEN`;
 the other variables (`ANTHROPIC_API_KEY`, `GITHUB_TOKEN`, `ALLOWED_USER_IDS`) are the same as for the Analist.
+
+### Both bots in one Railway service (no extra cost for a second service)
+Leave `ROLE` unset (Analist) and add `RISK_SLACK_BOT_TOKEN` + `RISK_SLACK_APP_TOKEN` (the Risicomanager Slack app's tokens).
+The service then runs both bots. The other variables are shared.

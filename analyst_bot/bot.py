@@ -40,7 +40,7 @@ def to_slack(text: str) -> str:
     return re.sub(r"\*\*(.+?)\*\*", r"*\1*", text)
 
 
-def handle_question(text: str, user: str) -> str:
+def handle_question(text: str, user: str, role: str | None = None) -> str:
     if not _allowed(user):
         return "Sorry, ik praat alleen met Lars."
     question = re.sub(r"<@[A-Z0-9]+>", "", text).strip()
@@ -49,32 +49,44 @@ def handle_question(text: str, user: str) -> str:
     if not _rate_ok():
         return "Ik heb dit uur al veel vragen gehad. Probeer het over een poosje opnieuw."
     try:
-        return to_slack(agent.answer(question))
+        return to_slack(agent.answer(question, role=role))
     except Exception:
         log.exception("answer failed")
         return "Er ging iets mis bij het beantwoorden. Probeer het straks nog eens."
 
 
-def build_app() -> App:
-    app = App(token=os.environ["SLACK_BOT_TOKEN"])
+def build_app(token: str | None = None, role: str | None = None) -> App:
+    app = App(token=token or os.environ["SLACK_BOT_TOKEN"])
 
     @app.event("app_mention")
     def on_mention(event, say):
         if event.get("bot_id"):
             return
-        say(text=handle_question(event.get("text", ""), event.get("user", "")), thread_ts=event.get("thread_ts") or event["ts"])
+        say(text=handle_question(event.get("text", ""), event.get("user", ""), role), thread_ts=event.get("thread_ts") or event["ts"])
 
     @app.event("message")
     def on_message(event, say):
         # Direct messages only; channel chatter is ignored (channels need an @mention).
         if event.get("bot_id") or event.get("subtype") or event.get("channel_type") != "im":
             return
-        say(text=handle_question(event.get("text", ""), event.get("user", "")))
+        say(text=handle_question(event.get("text", ""), event.get("user", ""), role))
 
     return app
 
 
-if __name__ == "__main__":
+def main() -> None:
     if not ALLOWED:
         log.warning("ALLOWED_USER_IDS is not set: anyone in the workspace can ask questions.")
-    SocketModeHandler(build_app(), os.environ["SLACK_APP_TOKEN"]).start()
+    handlers = [SocketModeHandler(build_app(role=agent.ROLE), os.environ["SLACK_APP_TOKEN"])]
+    # Optional second bot in the same service: the Risicomanager (own Slack app, own tokens).
+    rb, ra = os.getenv("RISK_SLACK_BOT_TOKEN"), os.getenv("RISK_SLACK_APP_TOKEN")
+    if rb and ra:
+        handlers.append(SocketModeHandler(build_app(rb, "risicomanager"), ra))
+        log.info("Risicomanager enabled in this service.")
+    for h in handlers[:-1]:
+        h.connect()
+    handlers[-1].start()  # blocks
+
+
+if __name__ == "__main__":
+    main()
