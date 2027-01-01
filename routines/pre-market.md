@@ -144,7 +144,7 @@ Search: `"[SYMBOL] analyst rating"`
 ```
 limit_price  = ask × 1.0025
 max_shares   = floor((portfolio_value × 0.08) / limit_price)
-stop_price   = limit_price × 0.93   (–7% hard stop — fires immediately, no hold-period bypass)
+stop_price   = limit_price × 0.95   (–5% hard stop — fires immediately, no hold-period bypass)
 trail_stop   = running_high × 0.85  (–15% trailing stop from running high)
 target_price = limit_price × 1.15   (15% profit target)
 min_hold     = 5 trading days        (signal exits blocked until day 5; hard stop always active)

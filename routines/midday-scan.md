@@ -38,7 +38,7 @@ This gives current price, MA20, MA50, RSI-14.
 
 ### 3A — Hard Stop-Loss (always active — no hold period required)
 
-If any position is down ≥7% from entry price:
+If any position is down ≥5% from entry price:
 1. Close immediately: `python scripts/trade.py close [SYMBOL]`
 2. Log stop-loss execution in journal with entry price, current price, and % loss
 3. Send notification: `python scripts/notify.py risk "Stop-loss: [SYMBOL] closed midday"`
