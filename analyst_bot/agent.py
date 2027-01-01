@@ -6,6 +6,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import reader
+import risk_calc
+
+ROLE = os.getenv("ROLE", "analist")
 
 MODEL = os.getenv("ANTHROPIC_MODEL", "claude-sonnet-5-5")
 MAX_ROUNDS = 6
@@ -20,6 +23,8 @@ TOOLS = [
      "input_schema": {"type": "object", "properties": {"date": {"type": "string"}}, "required": ["date"]}},
     {"name": "get_memory_file", "description": "One bot memory file: strategy, performance, lessons, shadow-trades or watchlist-notes.",
      "input_schema": {"type": "object", "properties": {"name": {"type": "string"}}, "required": ["name"]}},
+    {"name": "check_trade", "description": "Risk check of a proposed BUY against the fixed limits, using the latest portfolio state. Returns exact numbers and per-rule pass/fail.",
+     "input_schema": {"type": "object", "properties": {"symbol": {"type": "string"}, "shares": {"type": "number"}, "price": {"type": "number"}}, "required": ["symbol", "shares", "price"]}},
     {"name": "list_days", "description": "List available dates. kind = 'research' or 'reviews'.",
      "input_schema": {"type": "object", "properties": {"kind": {"type": "string"}}}},
 ]
@@ -29,19 +34,26 @@ _DISPATCH = {
     "get_research": lambda a: reader.get_research(str(a.get("date", ""))),
     "get_review": lambda a: reader.get_review(str(a.get("date", ""))),
     "get_memory_file": lambda a: reader.get_memory_file(str(a.get("name", ""))),
+    "check_trade": lambda a: risk_calc.check_trade(str(a.get("symbol", "")), float(a.get("shares", 0)), float(a.get("price", 0))),
     "list_days": lambda a: reader.list_days(str(a.get("kind", "research"))),
 }
 
 
+def _tools() -> list:
+    # The analyst has no rule calculator; the risk manager has it.
+    return [t for t in TOOLS if t["name"] != "check_trade"] if ROLE != "risicomanager" else TOOLS
+
+
 def _system() -> str:
-    text = (Path(__file__).parent / "instructions.md").read_text(encoding="utf-8")
+    name = "instructions_risicomanager.md" if ROLE == "risicomanager" else "instructions.md"
+    text = (Path(__file__).parent / name).read_text(encoding="utf-8")
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     return text + f"\n\nVandaag is {today} (UTC)."
 
 
 def _run_tool(name: str, args: dict) -> str:
     fn = _DISPATCH.get(name)
-    if not fn:
+    if not fn or name not in {t["name"] for t in _tools()}:
         return f"Unknown tool {name}."
     try:
         return fn(args or {})
@@ -55,7 +67,7 @@ def answer(question: str, client=None) -> str:
         client = anthropic.Anthropic()  # reads ANTHROPIC_API_KEY from the environment
     messages = [{"role": "user", "content": question[:2000]}]
     for _ in range(MAX_ROUNDS):
-        resp = client.messages.create(model=MODEL, max_tokens=MAX_TOKENS, system=_system(), tools=TOOLS, messages=messages)
+        resp = client.messages.create(model=MODEL, max_tokens=MAX_TOKENS, system=_system(), tools=_tools(), messages=messages)
         if resp.stop_reason != "tool_use":
             return "".join(b.text for b in resp.content if b.type == "text").strip() or "(geen antwoord)"
         messages.append({"role": "assistant", "content": resp.content})

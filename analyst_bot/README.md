@@ -16,3 +16,10 @@ Railway service (worker, no public URL needed):
 
 Slack app needs: Socket Mode on; bot scopes app_mentions:read, chat:write, channels:history, im:history, im:write;
 events app_mention + message.im; App Home > Messages Tab enabled.
+
+## Second role: Risicomanager
+Same code, second Railway service with `ROLE=risicomanager` (default `analist`).
+It answers in the role of risk manager and gets one extra tool, `check_trade` (pure arithmetic against the fixed limits,
+using the latest `heartbeat.json`). It advises only; it cannot place or change orders.
+Needs its own Slack app (same scopes/events as the Analist) and its own `SLACK_BOT_TOKEN` / `SLACK_APP_TOKEN`;
+the other variables (`ANTHROPIC_API_KEY`, `GITHUB_TOKEN`, `ALLOWED_USER_IDS`) are the same as for the Analist.
