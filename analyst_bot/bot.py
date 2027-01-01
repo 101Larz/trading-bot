@@ -34,6 +34,12 @@ def _rate_ok() -> bool:
     return True
 
 
+def to_slack(text: str) -> str:
+    """Claude writes Markdown (**bold**); Slack wants *bold*. Headings become bold lines."""
+    text = re.sub(r"^#{1,6}\s*(.+)$", r"*\1*", text, flags=re.M)
+    return re.sub(r"\*\*(.+?)\*\*", r"*\1*", text)
+
+
 def handle_question(text: str, user: str) -> str:
     if not _allowed(user):
         return "Sorry, ik praat alleen met Lars."
@@ -43,7 +49,7 @@ def handle_question(text: str, user: str) -> str:
     if not _rate_ok():
         return "Ik heb dit uur al veel vragen gehad. Probeer het over een poosje opnieuw."
     try:
-        return agent.answer(question)
+        return to_slack(agent.answer(question))
     except Exception:
         log.exception("answer failed")
         return "Er ging iets mis bij het beantwoorden. Probeer het straks nog eens."
