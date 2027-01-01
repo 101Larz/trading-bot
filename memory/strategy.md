@@ -42,7 +42,7 @@ There is no fixed watchlist. Every pre-market session runs a live Markov + momen
 
 All candidates passing Phases B and C are then checked against:
 - Price > MA20 **and** Price > MA50 (bullish alignment)
-- RSI-14 between 35 and 70 at entry (don't chase; RSI > 70 at entry = already extended)
+- RSI-14 between 35 and 70 at entry (Lars decided 2027-01-01; don't chase; RSI > 70 at entry = already extended)
 - No earnings within the next 5 trading days
 
 Note: the **exit** RSI threshold is 80 (higher than the entry cap of 70) — this gap lets winners run from RSI 70 up to 80 before the exit signal fires.

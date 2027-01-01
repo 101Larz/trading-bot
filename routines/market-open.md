@@ -48,7 +48,7 @@ For each symbol with preliminary action "LIKELY BUY":
 
 ### Decision Checklist (answer all 5 before trading):
 1. Is price above both 20-day MA and 50-day MA? (required)
-2. Is RSI-14 between 40 and 65? (required — avoid overbought)
+2. Is RSI-14 between 35 and 70? (required — avoid overbought)
 3. Is there no negative news catalyst in the last 48h? (required)
 4. Is SPY above its own 20-day MA? (required — macro filter)
 5. Would this position fit within all risk rules in CLAUDE.md? (required)
