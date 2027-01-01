@@ -18,11 +18,11 @@ TOOLS = [
     {"name": "get_status", "description": "Latest run status of the trading bot (heartbeat): last routine, success/failure, equity, positions.",
      "input_schema": {"type": "object", "properties": {}}},
     {"name": "get_research", "description": "Research log of one trading day (routines, decisions, reasons). date = YYYY-MM-DD.",
-     "input_schema": {"type": "object", "properties": {"date": {"type": "string"}}, "required": ["date"]}},
+     "input_schema": {"type": "object", "properties": {"date": {"type": "string"}, "offset": {"type": "integer"}}, "required": ["date"]}},
     {"name": "get_review", "description": "The independent Reviewer's report for one day. date = YYYY-MM-DD.",
-     "input_schema": {"type": "object", "properties": {"date": {"type": "string"}}, "required": ["date"]}},
-    {"name": "get_memory_file", "description": "One bot memory file: strategy, performance, lessons, shadow-trades or watchlist-notes.",
-     "input_schema": {"type": "object", "properties": {"name": {"type": "string"}}, "required": ["name"]}},
+     "input_schema": {"type": "object", "properties": {"date": {"type": "string"}, "offset": {"type": "integer"}}, "required": ["date"]}},
+    {"name": "get_memory_file", "description": "One bot memory file: strategy, performance, lessons, shadow-trades or watchlist-notes. Long files come in parts of 12000 characters; the newest entries are at the top. Use offset to read the next part.",
+     "input_schema": {"type": "object", "properties": {"name": {"type": "string"}, "offset": {"type": "integer"}}, "required": ["name"]}},
     {"name": "check_trade", "description": "Risk check of a proposed BUY against the fixed limits, using the latest portfolio state. Returns exact numbers and per-rule pass/fail.",
      "input_schema": {"type": "object", "properties": {"symbol": {"type": "string"}, "shares": {"type": "number"}, "price": {"type": "number"}}, "required": ["symbol", "shares", "price"]}},
     {"name": "list_days", "description": "List available dates. kind = 'research' or 'reviews'.",
@@ -31,9 +31,9 @@ TOOLS = [
 
 _DISPATCH = {
     "get_status": lambda a: reader.get_status(),
-    "get_research": lambda a: reader.get_research(str(a.get("date", ""))),
-    "get_review": lambda a: reader.get_review(str(a.get("date", ""))),
-    "get_memory_file": lambda a: reader.get_memory_file(str(a.get("name", ""))),
+    "get_research": lambda a: reader.get_research(str(a.get("date", "")), int(a.get("offset", 0) or 0)),
+    "get_review": lambda a: reader.get_review(str(a.get("date", "")), int(a.get("offset", 0) or 0)),
+    "get_memory_file": lambda a: reader.get_memory_file(str(a.get("name", "")), int(a.get("offset", 0) or 0)),
     "check_trade": lambda a: risk_calc.check_trade(str(a.get("symbol", "")), float(a.get("shares", 0)), float(a.get("price", 0))),
     "list_days": lambda a: reader.list_days(str(a.get("kind", "research"))),
 }

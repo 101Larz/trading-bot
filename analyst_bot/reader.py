@@ -31,16 +31,21 @@ def _get(path: str):
     return r.json()
 
 
-def _read(path: str) -> str:
+def _read(path: str, offset: int = 0) -> str:
     data = _get(path)
     if data is None:
         return f"Not found on main: {path}"
     if isinstance(data, list):
         return "That path is a folder, not a file."
     text = base64.b64decode(data["content"]).decode("utf-8", errors="replace")
-    if len(text) > MAX_CHARS:
-        text = text[:MAX_CHARS] + f"\n\n[cut off after {MAX_CHARS} characters]"
-    return f"(source: {path})\n\n{text}"
+    total = len(text)
+    offset = max(0, int(offset or 0))
+    chunk = text[offset:offset + MAX_CHARS]
+    tail = ""
+    if offset + MAX_CHARS < total:
+        tail = f"\n\n[part {offset}-{offset + len(chunk)} of {total} characters. Call again with offset={offset + MAX_CHARS} for the next part.]"
+    head = f"(source: {path}, characters {offset}-{offset + len(chunk)} of {total})"
+    return f"{head}\n\n{chunk}{tail}"
 
 
 def get_status() -> str:
@@ -54,18 +59,18 @@ def get_status() -> str:
         return raw
 
 
-def get_research(date: str) -> str:
-    return "Date must look like 2027-01-01." if not _DATE.match(date) else _read(f"memory/research/{date}.md")
+def get_research(date: str, offset: int = 0) -> str:
+    return "Date must look like 2027-01-01." if not _DATE.match(date) else _read(f"memory/research/{date}.md", offset)
 
 
-def get_review(date: str) -> str:
-    return "Date must look like 2027-01-01." if not _DATE.match(date) else _read(f"memory/reviews/{date}.md")
+def get_review(date: str, offset: int = 0) -> str:
+    return "Date must look like 2027-01-01." if not _DATE.match(date) else _read(f"memory/reviews/{date}.md", offset)
 
 
-def get_memory_file(name: str) -> str:
+def get_memory_file(name: str, offset: int = 0) -> str:
     if name not in MEMORY_FILES:
         return f"Unknown file. Choose one of: {', '.join(sorted(MEMORY_FILES))}"
-    return _read(f"memory/{name}.md")
+    return _read(f"memory/{name}.md", offset)
 
 
 def list_days(kind: str = "research") -> str:
