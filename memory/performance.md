@@ -15,7 +15,7 @@
 | Worst Trade | KLAC -$965.82 (stop-out during 401 outage, 2026-10-15) |
 | Open Positions | **0** (GE closed 2026-12-31 12:36 ET at midday on hard 5% stop at $342.38; 13 sh filled @ $339.17 avg, realized −$275.99 / −5.89%, hold 4 TDs / 3 cal days) |
 | Cash | **$93,777.80 (100.00%)** |
-| Last Live Equity Read | **$93,777.80 @ 2026-12-31 21:16 UTC (EOD run; 100% cash; no change vs midday post-close read since zero trades placed between midday and EOD)** |
+| Last Live Equity Read | **$93,777.69 @ 2027-01-01 21:15 UTC (EOD run on NYSE full-close New Year's Day; 100% cash; −$0.11 rounding variance vs 2026-12-31 EOD $93,777.80; no trading day)** |
 | Week 11 (2026-12-21 → 2026-12-25) | **0 trades / $0.00 P&L / 0.00%**; cumulative zero-trade week streak = 11 closed weeks |
 | Week 11 vs SPY est. | ~−100 to −200 bps on a ~+1–2% Santa-rally tape (correct risk call; no setups cleared the gates) |
 | Week 12 (2026-12-28 → 2026-12-31; Fri 01/01 full-close) CLOSED | **1 trade placed + 1 trade closed (GE BUY 12/28 → GE SELL hard-5%-stop 12/31 midday, −$275.99 / −5.89% realized); Week-12 realized P&L = −$276.00 / −0.293%**; daily loss limit never breached (max −0.0926% on 12/31); zero-trade-week streak **BROKEN on Week 12 Day 1**; SPY Week 12 −2.32% → bot outperformed by ~200 bps on relative basis by being mostly cash on a down week |
@@ -23,6 +23,42 @@
 ---
 
 ## Trade History
+
+---
+
+### 2027-01-01 (Friday) — End of Day **NYSE full-close for New Year's Day; zero trades; equity unchanged at $93,777.69; 100% cash; fourth 2027-01-01 routine all NO_TRADE / status="skipped"**
+
+| Field | Value |
+|-------|------:|
+| Firing time | 2027-01-01 21:15 UTC / 16:15 ET |
+| `/v2/account` | **200 OK** |
+| Start-of-day equity (12/31 close) | $93,777.80 |
+| End-of-day equity (21:15 UTC) | **$93,777.69** |
+| Day P&L ($) | **$0.00** (equity variance vs 12/31 is $0.11 rounding only) |
+| Day P&L (%) | **0.000%** |
+| Realized P&L today | $0.00 |
+| Unrealized P&L today | $0.00 |
+| Cash post-close | **$93,777.69 (100.00%)** |
+| Long market value | $0.00 |
+| Buying power | $375,110.76 |
+| Open positions post-close | **0** |
+| Open orders post-close | **0** |
+| Trades placed today | **0** |
+| Positions closed today | **0** |
+| Daily loss limit −3.00% / −$2,813.33 | **N/A** (NYSE full-close; no live trading window) |
+| US market status | **FULL-CLOSE** (NYSE New Year's Day 2027-01-01) |
+
+**Trades Executed:** None — market closed.
+
+**Positions Closed:** None — portfolio already 100% cash entering the holiday (GE closed 2026-12-31 12:36 ET on hard 5% stop).
+
+**Week 13 Setup (2027-01-05 → 2027-01-09):** opens Monday with 100% cash ($93,777.69 equity), zero open positions, zero open orders. First live 2027 session is Monday 2027-01-05 09:00 ET pre-market. Candidate pool will be re-built entirely by Sunday 2027-01-03 ~01:05 CET screener run. Primary macro gate for the first 4 trading weeks of 2027: FOMC 2027-01-27 hike priced at ~83% for a 25bp move. First macro print of 2027: jobs report 2027-01-08 Friday.
+
+**Shadow-trade review (Step 7c):** no +5d / +10d reviews due at today's EOD (NYSE full-close = no bar advance). Next review windows: GOOGL 12/28 rows +5d on 2027-01-05 EOD; STX/AMD/ARM 12/29 rows +5d on 2027-01-05 EOD / +10d on 2027-01-12 EOD; TSLA/GE 12/24 rows +10d on 2027-01-07 EOD; STX/WDC 12/31 rows +5d on 2027-01-07 EOD / +10d on 2027-01-14 EOD. One NO_CANDIDATE marker row appended to `memory/shadow-trades.md` for 2027-01-01 EOD (fourth such marker on 2027-01-01).
+
+**Lessons update (Step 7b):** one zero-trade process-note lesson appended to the top of `memory/lessons.md` covering the EOD holiday-halt pattern (fourth 2027-01-01 routine on the holiday).
+
+**Next routine:** Pre-Market Monday 2027-01-05 09:00 ET — first live 2027 session.
 
 ---
 
