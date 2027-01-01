@@ -1,22 +1,22 @@
 {
-  "last_routine": "market-open",
-  "last_run_utc": "2027-01-01T14:45:00Z",
-  "last_run_et": "2027-01-01 09:45 ET",
-  "last_run_cet": "2027-01-01 15:45 CET",
+  "last_routine": "midday-scan",
+  "last_run_utc": "2027-01-01T17:33:00Z",
+  "last_run_et": "2027-01-01 12:33 ET",
+  "last_run_cet": "2027-01-01 18:33 CET",
   "status": "skipped",
-  "status_reason": "Market-Open Friday 2027-01-01 14:45 UTC / 09:45 ET fired on NYSE full-close for New Year's Day. Step 1 `python scripts/trade.py open` returned 'Market is closed' so routine halted per explicit text ('If the market is closed (holiday, early close), write \"Market closed — no trades placed\" in the journal and update heartbeat with status \"skipped\". Stop here.'). Steps 2-9 SKIPPED by routine design. Alpaca /v2/account 200 OK at 14:45 UTC; equity $93,777.69 unchanged vs pre-market 14:02 UTC; 100% cash; 0 positions; 0 open orders. Zero Phase-D survivors from nightly screener would have skipped Step 6 on empty candidate list even absent the holiday halt. Market-open addendum appended to journal/2027-01-01.md. Session block appended to memory/research/2027-01-01.md. Shadow NO_CANDIDATE marker row appended for market-open 2027-01-01. Lesson block for market-open holiday-halt appended to top of memory/lessons.md Lessons section. NO STEP BLOCKED; the skip is by routine design on a NYSE full-close, not a failure. Next live routine: Pre-Market Monday 2027-01-05 09:00 ET (first live 2027 session).",
-  "routine": "Market Open Execution",
-  "session_id": "session_01WQwb7SseuM7BxhFPfZruUU",
-  "prior_routine": "pre-market",
-  "prior_routine_utc": "2027-01-01T14:02:00Z",
-  "alpaca_status": "200 OK (market-open live read 14:45 UTC)",
+  "status_reason": "Midday Scan Friday 2027-01-01 17:33 UTC / 12:33 ET fired on NYSE full-close for New Year's Day. Step 1 `python scripts/trade.py open` returned 'Market is closed' so routine halted per explicit text ('If closed, update heartbeat with status \"skipped\" and stop.'). Steps 2-8 SKIPPED by routine design. Alpaca not re-read at midday (pre-market 14:02 UTC and market-open 14:45 UTC reads earlier today both 200 OK, equity $93,777.69 carried forward; no drift possible on a NYSE full-close). Zero Phase-D survivors from the nightly screener would have skipped entry evaluation on empty candidate list even absent the holiday halt. Midday addendum appended to journal/2027-01-01.md. Session block appended to memory/research/2027-01-01.md. Shadow NO_CANDIDATE marker row appended for midday 2027-01-01. Lesson block for midday holiday-halt appended to top of memory/lessons.md Lessons section. NO STEP BLOCKED; the skip is by routine design on a NYSE full-close, not a failure. Next live routine: EOD 16:15 ET today will also fire on the holiday and book status 'skipped'; Monday 2027-01-05 09:00 ET is the first live 2027 session.",
+  "routine": "Midday Scan",
+  "session_id": "session_01WQwb7UJDJrkTCsfHbYTMFv",
+  "prior_routine": "market-open",
+  "prior_routine_utc": "2027-01-01T14:45:00Z",
+  "alpaca_status": "not re-read at midday (routine halted at Step 1; pre-market 14:02 UTC and market-open 14:45 UTC reads earlier today both 200 OK)",
   "portfolio_value_usd": 93777.69,
   "cash_usd": 93777.69,
   "cash_pct": 100.00,
   "buying_power_usd": 375110.76,
   "equity_usd": 93777.69,
   "last_equity_usd": 93777.80,
-  "balance_asof": "2027-01-01 14:45 UTC (market-open; NYSE full-close NYE)",
+  "balance_asof": "2027-01-01 14:45 UTC (market-open read carried forward; NYSE full-close NYE)",
   "day_pnl_usd": 0.00,
   "day_pnl_pct": 0.0,
   "day_realized_pnl_usd": 0.00,
@@ -34,7 +34,7 @@
   "market_open_check": {
     "command": "python scripts/trade.py open",
     "result": "Market is closed",
-    "action": "routine halted at Step 1 per explicit holiday-halt text; steps 2-9 SKIPPED by design"
+    "action": "routine halted at Step 1 per explicit holiday-halt text; steps 2-8 SKIPPED by design"
   },
   "screener_run": {
     "source": "carried in from 2027-01-01 02:06 CEST nightly screener (unchanged since pre-market)",
@@ -53,32 +53,31 @@
   "screener_candidates": 0,
   "screener_top_candidates_nightly": [],
   "step_1_market_open_check": "Market is closed - routine halted at Step 1",
-  "step_2_read_premarket_research": "SKIPPED (holiday halt at Step 1)",
+  "step_2_portfolio_snapshot": "SKIPPED (holiday halt at Step 1)",
   "step_3_stop_loss_exits": "SKIPPED (holiday halt at Step 1; also zero open positions)",
-  "step_4_buy_opportunities": "SKIPPED (holiday halt at Step 1; also zero Phase-D candidates)",
-  "step_5_sell_exits": "SKIPPED (holiday halt at Step 1; also zero open positions)",
-  "step_6_no_trade_log": "SKIPPED (holiday halt at Step 1; one NO_CANDIDATE marker row appended for consistency with pre-market)",
-  "step_7_post_trade_state": "SKIPPED (holiday halt at Step 1)",
-  "step_8_heartbeat": "UPDATED (this file)",
-  "step_9_session_block": "WRITTEN (appended to memory/research/2027-01-01.md)",
-  "nyse_calendar_note": "Friday 2027-01-01 is NYSE full-close for New Year's Day. Market-open routine at 09:45 ET fired on schedule onto no live session and correctly booked NO_TRADE / status='skipped'. Midday 12:30 ET and EOD 16:15 ET will also fire on schedule and will also correctly book NO_TRADE / status='skipped'. Monday 2027-01-05 09:00 ET is the first live 2027 session.",
+  "step_4_market_pulse": "SKIPPED (holiday halt at Step 1)",
+  "step_5_review_open_orders": "SKIPPED (holiday halt at Step 1; also zero open orders)",
+  "step_6_midday_journal_note": "WRITTEN (midday addendum appended to journal/2027-01-01.md)",
+  "step_7_heartbeat": "UPDATED (this file)",
+  "step_8_slack_test": "SKIPPED (already done in prior session; memory/slack-test-done exists)",
+  "nyse_calendar_note": "Friday 2027-01-01 is NYSE full-close for New Year's Day. Midday routine at 12:30 ET fired on schedule onto no live session and correctly booked NO_TRADE / status='skipped'. EOD 16:15 ET today will also fire on the holiday and will also correctly book NO_TRADE / status='skipped'. Monday 2027-01-05 09:00 ET is the first live 2027 session.",
   "data_errors": [
-    "MMC: only 0 bars after yahoo + yahoo-direct failures (26th consecutive session counted today; yahoo 401 + yahoo-direct 404; single-ticker; non-blocking)"
+    "MMC: only 0 bars after yahoo + yahoo-direct failures (27th consecutive session counted today; yahoo 401 + yahoo-direct 404; single-ticker; non-blocking)"
   ],
   "shadow_trades_logged_this_session": [
-    "2027-01-01 (market-open) | -- (market closed) | NO_CANDIDATE marker row (routine Step 1 holiday halt, empty candidate pool, NYSE full-close) | no symbol to track"
+    "2027-01-01 (midday) | -- (market closed) | NO_CANDIDATE marker row (routine Step 1 holiday halt, empty candidate pool, NYSE full-close) | no symbol to track"
   ],
   "shadow_trades_review_due_this_session": "None -- NYSE full-close today, no bar advance. Next review windows: TSLA pre-mkt 12/24 +10d on 2027-01-07 EOD; TSLA mkt-open 12/24 +10d on 2027-01-07 EOD; GE pre-mkt 12/24 +10d on 2027-01-07 EOD; GE mkt-open 12/24 +10d on 2027-01-07 EOD; GOOGL 12/28 +5d on 2027-01-05 EOD; STX/AMD/ARM 12/29 +5d on 2027-01-05 EOD / +10d on 2027-01-12 EOD; STX/WDC 12/31 +5d on 2027-01-07 EOD / +10d on 2027-01-14 EOD.",
   "lessons_written_this_session": [
-    "market_open_process_note_2027-01-01_holiday_halt_step_1_fired_on_nyse_full_close_steps_2_9_skipped_by_design"
+    "midday_process_note_2027-01-01_holiday_halt_step_1_fired_on_nyse_full_close_steps_2_8_skipped_by_design"
   ],
   "performance_log_updated": false,
   "performance_summary_stats_updated": [],
   "pr_number": null,
   "pr_merged": false,
   "merge_failed": null,
-  "operator_action_required": "None immediate. Friday 2027-01-01 is NYSE full-close -- no live routines fire today (market-open routine fired on schedule and correctly skipped; midday 12:30 ET and EOD 16:15 ET will do the same). Portfolio 100% cash at $93,777.69. Monday 2027-01-05 09:00 ET is the first live 2027 session. FOMC 2027-01-27 hike priced at ~83% is the primary macro risk gate for the week of 01-05. Routine Step 3A >=7% hard-stop threshold reconciliation vs CLAUDE.md Non-Negotiable 5% recommended at first January weekly review (operator decides; unchanged from 12/31 EOD and 01-01 pre-market).",
-  "next_session": "Midday Scan 12:30 ET and EOD 16:15 ET today will both fire on schedule onto the NYSE full-close and will correctly book NO_TRADE / status='skipped'. Monday 2027-01-05 09:00 ET is the first live 2027 session.",
+  "operator_action_required": "None immediate. Friday 2027-01-01 is NYSE full-close -- no live routines fire today (midday routine fired on schedule and correctly skipped; EOD 16:15 ET will do the same). Portfolio 100% cash at $93,777.69. Monday 2027-01-05 09:00 ET is the first live 2027 session. FOMC 2027-01-27 hike priced at ~83% is the primary macro risk gate for the week of 01-05. Routine Step 3A >=7% hard-stop threshold reconciliation vs CLAUDE.md Non-Negotiable 5% recommended at first January weekly review (operator decides; unchanged from prior routines).",
+  "next_session": "EOD 16:15 ET today will fire on schedule onto the NYSE full-close and will correctly book NO_TRADE / status='skipped'. Monday 2027-01-05 09:00 ET is the first live 2027 session.",
   "push_notification_sent": true,
-  "push_reason": "Run Footer notify.py summary dispatched one-line run summary ('Market Open Execution: SKIPPED (NYSE full-close New Year's Day), positions 0, equity $93,777.69, blocked: no') to Slack (SendGrid not configured; non-blocking). Market-Open is not a research routine so no notify.py research dispatch required."
+  "push_reason": "Run Footer notify.py summary dispatched one-line run summary ('Midday Scan: SKIPPED (NYSE full-close New Year's Day), positions 0, equity $93,777.69, blocked: no') to Slack (SendGrid not configured; non-blocking). Midday is not a research routine so no notify.py research dispatch required."
 }
