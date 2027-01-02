@@ -58,3 +58,27 @@ def check_trade(symbol: str, shares: float, price: float) -> str:
     res["portfolio_as_of"] = p["as_of"]
     res["source"] = "heartbeat.json + fixed risk limits"
     return json.dumps(res, indent=2)
+
+
+LIMIT_BUFFER = 0.0025  # buy limit = ask +0.25% (same rule as scripts/risk.py)
+
+
+def order_ticket(symbol: str, shares: float, ask: float) -> str:
+    """A PROPOSAL only: what the bot's safe-buy would place for this ask. Nothing is sent anywhere."""
+    if shares <= 0 or ask <= 0:
+        return "shares and ask must be positive numbers."
+    p = _portfolio()
+    limit = round(ask * (1 + LIMIT_BUFFER), 2)
+    res = evaluate(p["equity"], p["cash"], p["positions"], p["day_pnl"], symbol, float(shares), limit)
+    t = {
+        "symbol": res["symbol"], "side": "buy", "type": "limit", "time_in_force": "day",
+        "shares": shares, "ask_used": ask, "limit_price": limit,
+        "order_value": res["order_value"], "position_pct": res["position_pct"],
+        "resting_stop": {"type": "stop (GTC, placed after the fill)", "price": res["stop_price"], "note": "calculated from the limit price; the real stop is 5% below the actual fill price"},
+        "min_target_price": res["min_target_price"],
+        "max_loss_usd": res["max_loss_usd"], "max_loss_pct_of_portfolio": res["max_loss_pct_of_portfolio"],
+        "checks": res["checks"], "all_ok": res["all_ok"], "max_shares_by_size": res["max_shares_by_size"],
+        "portfolio_as_of": p["as_of"],
+        "status": "PROPOSAL ONLY - nothing was sent to Alpaca",
+    }
+    return json.dumps(t, indent=2)

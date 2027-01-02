@@ -27,3 +27,8 @@ the other variables (`ANTHROPIC_API_KEY`, `GITHUB_TOKEN`, `ALLOWED_USER_IDS`) ar
 ### Both bots in one Railway service (no extra cost for a second service)
 Leave `ROLE` unset (Analist) and add `RISK_SLACK_BOT_TOKEN` + `RISK_SLACK_APP_TOKEN` (the Risicomanager Slack app's tokens).
 The service then runs both bots. The other variables are shared.
+
+### Third role: Trader (proposals only)
+Own Slack app; variables `TRADER_SLACK_BOT_TOKEN` + `TRADER_SLACK_APP_TOKEN` in the same Railway service.
+Tool `order_ticket` builds a PROPOSED order (limit ask+0.25%, 5% stop, target, risk checks). It places nothing:
+the service has no Alpaca keys and no write access. Order placement stays with the scheduled routines (`scripts/trade.py safe-buy`).

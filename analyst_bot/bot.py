@@ -78,11 +78,12 @@ def main() -> None:
     if not ALLOWED:
         log.warning("ALLOWED_USER_IDS is not set: anyone in the workspace can ask questions.")
     handlers = [SocketModeHandler(build_app(role=agent.ROLE), os.environ["SLACK_APP_TOKEN"])]
-    # Optional second bot in the same service: the Risicomanager (own Slack app, own tokens).
-    rb, ra = os.getenv("RISK_SLACK_BOT_TOKEN"), os.getenv("RISK_SLACK_APP_TOKEN")
-    if rb and ra:
-        handlers.append(SocketModeHandler(build_app(rb, "risicomanager"), ra))
-        log.info("Risicomanager enabled in this service.")
+    # Optional extra bots in the same service, each with its own Slack app and tokens.
+    for prefix, role in (("RISK", "risicomanager"), ("TRADER", "trader")):
+        bot_t, app_t = os.getenv(f"{prefix}_SLACK_BOT_TOKEN"), os.getenv(f"{prefix}_SLACK_APP_TOKEN")
+        if bot_t and app_t:
+            handlers.append(SocketModeHandler(build_app(bot_t, role), app_t))
+            log.info("%s enabled in this service.", role.capitalize())
     for h in handlers[:-1]:
         h.connect()
     handlers[-1].start()  # blocks

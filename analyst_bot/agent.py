@@ -25,6 +25,8 @@ TOOLS = [
      "input_schema": {"type": "object", "properties": {"name": {"type": "string"}, "offset": {"type": "integer"}}, "required": ["name"]}},
     {"name": "check_trade", "description": "Risk check of a proposed BUY against the fixed limits, using the latest portfolio state. Returns exact numbers and per-rule pass/fail.",
      "input_schema": {"type": "object", "properties": {"symbol": {"type": "string"}, "shares": {"type": "number"}, "price": {"type": "number"}}, "required": ["symbol", "shares", "price"]}},
+    {"name": "order_ticket", "description": "Build a PROPOSED buy order (limit ask+0.25%, 5% stop, target, risk) for a symbol, share count and the current ask. Proposal only, nothing is placed.",
+     "input_schema": {"type": "object", "properties": {"symbol": {"type": "string"}, "shares": {"type": "number"}, "ask": {"type": "number"}}, "required": ["symbol", "shares", "ask"]}},
     {"name": "list_days", "description": "List available dates. kind = 'research' or 'reviews'.",
      "input_schema": {"type": "object", "properties": {"kind": {"type": "string"}}}},
 ]
@@ -35,17 +37,20 @@ _DISPATCH = {
     "get_review": lambda a: reader.get_review(str(a.get("date", "")), int(a.get("offset", 0) or 0)),
     "get_memory_file": lambda a: reader.get_memory_file(str(a.get("name", "")), int(a.get("offset", 0) or 0)),
     "check_trade": lambda a: risk_calc.check_trade(str(a.get("symbol", "")), float(a.get("shares", 0)), float(a.get("price", 0))),
+    "order_ticket": lambda a: risk_calc.order_ticket(str(a.get("symbol", "")), float(a.get("shares", 0)), float(a.get("ask", 0))),
     "list_days": lambda a: reader.list_days(str(a.get("kind", "research"))),
 }
 
 
 def _tools(role: str | None = None) -> list:
     # The analyst has no rule calculator; the risk manager has it.
-    return TOOLS if (role or ROLE) == "risicomanager" else [t for t in TOOLS if t["name"] != "check_trade"]
+    r = role or ROLE
+    extra = {"risicomanager": {"check_trade"}, "trader": {"order_ticket", "check_trade"}}.get(r, set())
+    return [t for t in TOOLS if t["name"] in extra or t["name"] not in {"check_trade", "order_ticket"}]
 
 
 def _system(role: str | None = None) -> str:
-    name = "instructions_risicomanager.md" if (role or ROLE) == "risicomanager" else "instructions.md"
+    name = {"risicomanager": "instructions_risicomanager.md", "trader": "instructions_trader.md"}.get(role or ROLE, "instructions.md")
     text = (Path(__file__).parent / name).read_text(encoding="utf-8")
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     return text + f"\n\nVandaag is {today} (UTC)."
